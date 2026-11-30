@@ -1,4 +1,4 @@
-# T-001 CLI 빌드와 실행 방식
+# 001 CLI 빌드와 실행 방식
 
 ## 맥락
 
@@ -17,6 +17,6 @@ esbuild, tsup, tsx 런타임을 다음 후보로 두었습니다. 첫 후보인 
 
 ## 결과
 
-산출물은 `dist/cli.js` 하나이고, 레포 밖에서 `--help`, `--list`가 동작합니다. 변환 규칙이 생기면 `vite.config.ts`의 entry에 추가합니다.
+산출물은 `dist/cli.js` 하나이고, 레포 밖에서 `--help`, `--list`가 동작합니다. 변환 규칙이 생기면 첫 규칙 PR에서 `src/transforms/*/index.ts`를 자동 수집해 entry로 넘기도록 바꿀 예정입니다.
 
 jscodeshift CLI는 `--fail-on-error`를 켜도 규칙 로드 실패와 없는 파일을 exit 0으로 끝냅니다. 그래서 실행을 구현할 때 부모가 규칙을 `require`로 먼저 확인하고, 처리한 파일 수를 대조합니다.
