@@ -113,6 +113,22 @@ describe("decisions.json", () => {
   const v2Values = new Set(map.color.v2.map((t) => t.value));
   const label = (same: boolean) => (same ? "same" : "changed");
 
+  // 결정은 auto가 없는 곳을 채운다. 문맥 없는 결정이 auto 대상(같은 값 후보 1개)과 겹치면 실패한다
+  it("문맥 없는 token 결정이 auto와 겹치지 않는다", () => {
+    for (const d of decisions.color) {
+      if (d.kind !== "token" || d.when.context) continue;
+      const candidates = (
+        map.color.v1 as Record<string, { candidates: string[] }>
+      )[d.v1]?.candidates.filter(
+        (c) => v2Colors.get(c)?.usage === d.when.usage,
+      );
+      expect(
+        candidates?.length,
+        `auto와 겹치는 결정: ${d.id}. 이 결정이 정말 필요한지 확인하세요`,
+      ).not.toBe(1);
+    }
+  });
+
   it.each(decisions.color.map((d) => [d.id, d] as const))("%s", (_, d) => {
     if (d.kind === "equivalence") {
       const from = normalizeColor(d.from);
