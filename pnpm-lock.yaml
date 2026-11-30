@@ -157,6 +157,9 @@ importers:
         specifier: ^17.4.0
         version: 17.4.0
     devDependencies:
+      '@sopt-mds/design-tokens':
+        specifier: workspace:*
+        version: link:../design-tokens
       '@sopt-mds/tsconfig':
         specifier: workspace:*
         version: link:../../configs/tsconfig

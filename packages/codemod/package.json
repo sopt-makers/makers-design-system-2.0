@@ -13,12 +13,14 @@
     "build": "vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "v1:snapshot": "node --experimental-strip-types scripts/snapshot-v1.ts"
+    "v1:snapshot": "node --experimental-strip-types scripts/snapshot-v1.ts",
+    "maps:update": "vitest run -u test/maps.test.ts"
   },
   "dependencies": {
     "jscodeshift": "^17.4.0"
   },
   "devDependencies": {
+    "@sopt-mds/design-tokens": "workspace:*",
     "@sopt-mds/tsconfig": "workspace:*",
     "@types/jscodeshift": "^17.3.0",
     "@types/node": "^22.0.0",
