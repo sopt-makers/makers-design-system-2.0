@@ -1,6 +1,10 @@
 {
   "sources": {
-    "v1": ["@sopt-makers/colors@3.0.3"],
+    "v1": [
+      "@sopt-makers/colors@3.0.3",
+      "@sopt-makers/fonts@1.0.0",
+      "@sopt-makers/fonts@2.0.2"
+    ],
     "v2": "@sopt-mds/design-tokens (workspace src)"
   },
   "color": {
@@ -1073,5 +1077,601 @@
         "names": ["backgroundDimmed", "grayAlpha800"]
       }
     ]
+  },
+  "typography": {
+    "v2": [
+      {
+        "token": "heading1",
+        "fontWeight": 700,
+        "fontSize": 32,
+        "lineHeight": 48,
+        "letterSpacing": -0.02
+      },
+      {
+        "token": "heading2",
+        "fontWeight": 700,
+        "fontSize": 24,
+        "lineHeight": 36,
+        "letterSpacing": -0.02
+      },
+      {
+        "token": "heading3",
+        "fontWeight": 700,
+        "fontSize": 20,
+        "lineHeight": 30,
+        "letterSpacing": -0.02
+      },
+      {
+        "token": "heading4",
+        "fontWeight": 700,
+        "fontSize": 16,
+        "lineHeight": 24,
+        "letterSpacing": -0.015
+      },
+      {
+        "token": "title1",
+        "fontWeight": 600,
+        "fontSize": 28,
+        "lineHeight": 42,
+        "letterSpacing": -0.02
+      },
+      {
+        "token": "title2",
+        "fontWeight": 600,
+        "fontSize": 24,
+        "lineHeight": 36,
+        "letterSpacing": -0.02
+      },
+      {
+        "token": "title3",
+        "fontWeight": 600,
+        "fontSize": 20,
+        "lineHeight": 30,
+        "letterSpacing": -0.02
+      },
+      {
+        "token": "title4",
+        "fontWeight": 600,
+        "fontSize": 18,
+        "lineHeight": 26,
+        "letterSpacing": -0.02
+      },
+      {
+        "token": "title5",
+        "fontWeight": 600,
+        "fontSize": 16,
+        "lineHeight": 24,
+        "letterSpacing": -0.015
+      },
+      {
+        "token": "body1",
+        "fontWeight": 400,
+        "fontSize": 16,
+        "lineHeight": 26,
+        "letterSpacing": -0.015
+      },
+      {
+        "token": "body2",
+        "fontWeight": 400,
+        "fontSize": 14,
+        "lineHeight": 22,
+        "letterSpacing": -0.015
+      },
+      {
+        "token": "body3",
+        "fontWeight": 400,
+        "fontSize": 12,
+        "lineHeight": 18,
+        "letterSpacing": -0.015
+      },
+      {
+        "token": "label1",
+        "fontWeight": 600,
+        "fontSize": 18,
+        "lineHeight": 24,
+        "letterSpacing": -0.02
+      },
+      {
+        "token": "label2",
+        "fontWeight": 600,
+        "fontSize": 16,
+        "lineHeight": 22,
+        "letterSpacing": -0.02
+      },
+      {
+        "token": "label3",
+        "fontWeight": 600,
+        "fontSize": 14,
+        "lineHeight": 18,
+        "letterSpacing": -0.02
+      },
+      {
+        "token": "label4",
+        "fontWeight": 600,
+        "fontSize": 12,
+        "lineHeight": 16,
+        "letterSpacing": -0.02
+      }
+    ],
+    "v1": {
+      "fonts@1.0.0": {
+        "HEADING_48_B": {
+          "fontWeight": 700,
+          "fontSize": 48,
+          "lineHeight": 72,
+          "letterSpacing": -0.02,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["fontSize", "lineHeight"]
+        },
+        "HEADING_32_B": {
+          "fontWeight": 700,
+          "fontSize": 32,
+          "lineHeight": 48,
+          "letterSpacing": -0.02,
+          "class": "same-one",
+          "candidates": ["heading1"]
+        },
+        "HEADING_28_B": {
+          "fontWeight": 700,
+          "fontSize": 28,
+          "lineHeight": 42,
+          "letterSpacing": -0.02,
+          "class": "no-same-value",
+          "candidates": []
+        },
+        "HEADING_24_B": {
+          "fontWeight": 700,
+          "fontSize": 24,
+          "lineHeight": 36,
+          "letterSpacing": -0.02,
+          "class": "same-one",
+          "candidates": ["heading2"]
+        },
+        "HEADING_20_B": {
+          "fontWeight": 700,
+          "fontSize": 20,
+          "lineHeight": 30,
+          "letterSpacing": -0.02,
+          "class": "same-one",
+          "candidates": ["heading3"]
+        },
+        "HEADING_18_B": {
+          "fontWeight": 700,
+          "fontSize": 18,
+          "lineHeight": 28,
+          "letterSpacing": -0.02,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["lineHeight"]
+        },
+        "HEADING_16_B": {
+          "fontWeight": 700,
+          "fontSize": 16,
+          "lineHeight": 24,
+          "letterSpacing": -0.02,
+          "class": "no-same-value",
+          "candidates": []
+        },
+        "TITLE_32_SB": {
+          "fontWeight": 600,
+          "fontSize": 32,
+          "lineHeight": 48,
+          "letterSpacing": -0.02,
+          "class": "no-same-value",
+          "candidates": []
+        },
+        "TITLE_28_SB": {
+          "fontWeight": 600,
+          "fontSize": 28,
+          "lineHeight": 42,
+          "letterSpacing": -0.02,
+          "class": "same-one",
+          "candidates": ["title1"]
+        },
+        "TITLE_24_SB": {
+          "fontWeight": 600,
+          "fontSize": 24,
+          "lineHeight": 36,
+          "letterSpacing": -0.02,
+          "class": "same-one",
+          "candidates": ["title2"]
+        },
+        "TITLE_20_SB": {
+          "fontWeight": 600,
+          "fontSize": 20,
+          "lineHeight": 30,
+          "letterSpacing": -0.02,
+          "class": "same-one",
+          "candidates": ["title3"]
+        },
+        "TITLE_18_SB": {
+          "fontWeight": 600,
+          "fontSize": 18,
+          "lineHeight": 28,
+          "letterSpacing": -0.02,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["lineHeight"]
+        },
+        "TITLE_16_SB": {
+          "fontWeight": 600,
+          "fontSize": 16,
+          "lineHeight": 24,
+          "letterSpacing": -0.015,
+          "class": "same-one",
+          "candidates": ["title5"]
+        },
+        "TITLE_14_SB": {
+          "fontWeight": 600,
+          "fontSize": 14,
+          "lineHeight": 20,
+          "letterSpacing": -0.015,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["lineHeight"]
+        },
+        "BODY_18_M": {
+          "fontWeight": 500,
+          "fontSize": 18,
+          "lineHeight": 30,
+          "letterSpacing": -0.015,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["fontWeight"]
+        },
+        "BODY_16_M": {
+          "fontWeight": 500,
+          "fontSize": 16,
+          "lineHeight": 26,
+          "letterSpacing": -0.015,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["fontWeight"]
+        },
+        "BODY_16_R": {
+          "fontWeight": 400,
+          "fontSize": 16,
+          "lineHeight": 26,
+          "letterSpacing": -0.015,
+          "class": "same-one",
+          "candidates": ["body1"]
+        },
+        "BODY_14_M": {
+          "fontWeight": 500,
+          "fontSize": 14,
+          "lineHeight": 22,
+          "letterSpacing": -0.015,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["fontWeight"]
+        },
+        "BODY_14_R": {
+          "fontWeight": 400,
+          "fontSize": 14,
+          "lineHeight": 22,
+          "letterSpacing": -0.015,
+          "class": "same-one",
+          "candidates": ["body2"]
+        },
+        "BODY_14_L": {
+          "fontWeight": 300,
+          "fontSize": 14,
+          "lineHeight": 22,
+          "letterSpacing": -0.015,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["fontWeight"]
+        },
+        "BODY_13_M": {
+          "fontWeight": 500,
+          "fontSize": 13,
+          "lineHeight": 20,
+          "letterSpacing": -0.015,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["fontWeight", "fontSize", "lineHeight"]
+        },
+        "BODY_13_R": {
+          "fontWeight": 400,
+          "fontSize": 13,
+          "lineHeight": 20,
+          "letterSpacing": -0.015,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["fontSize", "lineHeight"]
+        },
+        "BODY_13_L": {
+          "fontWeight": 300,
+          "fontSize": 13,
+          "lineHeight": 20,
+          "letterSpacing": -0.015,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["fontWeight", "fontSize", "lineHeight"]
+        },
+        "LABEL_18_SB": {
+          "fontWeight": 600,
+          "fontSize": 18,
+          "lineHeight": 24,
+          "letterSpacing": -0.02,
+          "class": "same-one",
+          "candidates": ["label1"]
+        },
+        "LABEL_16_SB": {
+          "fontWeight": 600,
+          "fontSize": 16,
+          "lineHeight": 22,
+          "letterSpacing": -0.02,
+          "class": "same-one",
+          "candidates": ["label2"]
+        },
+        "LABEL_14_SB": {
+          "fontWeight": 600,
+          "fontSize": 14,
+          "lineHeight": 18,
+          "letterSpacing": -0.02,
+          "class": "same-one",
+          "candidates": ["label3"]
+        },
+        "LABEL_12_SB": {
+          "fontWeight": 600,
+          "fontSize": 12,
+          "lineHeight": 16,
+          "letterSpacing": -0.02,
+          "class": "same-one",
+          "candidates": ["label4"]
+        },
+        "LABEL_11_SB": {
+          "fontWeight": 600,
+          "fontSize": 11,
+          "lineHeight": 14,
+          "letterSpacing": -0.02,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["fontSize", "lineHeight"]
+        }
+      },
+      "fonts@2.0.2": {
+        "HEADING_1_48_B": {
+          "fontWeight": 700,
+          "fontSize": 48,
+          "lineHeight": 72,
+          "letterSpacing": -0.02,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["fontSize", "lineHeight"]
+        },
+        "HEADING_2_32_B": {
+          "fontWeight": 700,
+          "fontSize": 32,
+          "lineHeight": 48,
+          "letterSpacing": -0.02,
+          "class": "same-one",
+          "candidates": ["heading1"]
+        },
+        "HEADING_3_28_B": {
+          "fontWeight": 700,
+          "fontSize": 28,
+          "lineHeight": 42,
+          "letterSpacing": -0.02,
+          "class": "no-same-value",
+          "candidates": []
+        },
+        "HEADING_4_24_B": {
+          "fontWeight": 700,
+          "fontSize": 24,
+          "lineHeight": 36,
+          "letterSpacing": -0.02,
+          "class": "same-one",
+          "candidates": ["heading2"]
+        },
+        "HEADING_5_20_B": {
+          "fontWeight": 700,
+          "fontSize": 20,
+          "lineHeight": 30,
+          "letterSpacing": -0.02,
+          "class": "same-one",
+          "candidates": ["heading3"]
+        },
+        "HEADING_6_18_B": {
+          "fontWeight": 700,
+          "fontSize": 18,
+          "lineHeight": 28,
+          "letterSpacing": -0.02,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["lineHeight"]
+        },
+        "HEADING_7_16_B": {
+          "fontWeight": 700,
+          "fontSize": 16,
+          "lineHeight": 24,
+          "letterSpacing": -0.02,
+          "class": "no-same-value",
+          "candidates": []
+        },
+        "TITLE_1_32_SB": {
+          "fontWeight": 600,
+          "fontSize": 32,
+          "lineHeight": 48,
+          "letterSpacing": -0.02,
+          "class": "no-same-value",
+          "candidates": []
+        },
+        "TITLE_2_28_SB": {
+          "fontWeight": 600,
+          "fontSize": 28,
+          "lineHeight": 42,
+          "letterSpacing": -0.02,
+          "class": "same-one",
+          "candidates": ["title1"]
+        },
+        "TITLE_3_24_SB": {
+          "fontWeight": 600,
+          "fontSize": 24,
+          "lineHeight": 36,
+          "letterSpacing": -0.02,
+          "class": "same-one",
+          "candidates": ["title2"]
+        },
+        "TITLE_4_20_SB": {
+          "fontWeight": 600,
+          "fontSize": 20,
+          "lineHeight": 30,
+          "letterSpacing": -0.02,
+          "class": "same-one",
+          "candidates": ["title3"]
+        },
+        "TITLE_5_18_SB": {
+          "fontWeight": 600,
+          "fontSize": 18,
+          "lineHeight": 28,
+          "letterSpacing": -0.02,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["lineHeight"]
+        },
+        "TITLE_6_16_SB": {
+          "fontWeight": 600,
+          "fontSize": 16,
+          "lineHeight": 24,
+          "letterSpacing": -0.015,
+          "class": "same-one",
+          "candidates": ["title5"]
+        },
+        "TITLE_7_14_SB": {
+          "fontWeight": 600,
+          "fontSize": 14,
+          "lineHeight": 20,
+          "letterSpacing": -0.015,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["lineHeight"]
+        },
+        "BODY_1_18_M": {
+          "fontWeight": 500,
+          "fontSize": 18,
+          "lineHeight": 30,
+          "letterSpacing": -0.015,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["fontWeight"]
+        },
+        "BODY_2_16_M": {
+          "fontWeight": 500,
+          "fontSize": 16,
+          "lineHeight": 26,
+          "letterSpacing": -0.015,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["fontWeight"]
+        },
+        "BODY_2_16_R": {
+          "fontWeight": 400,
+          "fontSize": 16,
+          "lineHeight": 26,
+          "letterSpacing": -0.015,
+          "class": "same-one",
+          "candidates": ["body1"]
+        },
+        "BODY_3_14_M": {
+          "fontWeight": 500,
+          "fontSize": 14,
+          "lineHeight": 22,
+          "letterSpacing": -0.015,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["fontWeight"]
+        },
+        "BODY_3_14_R": {
+          "fontWeight": 400,
+          "fontSize": 14,
+          "lineHeight": 22,
+          "letterSpacing": -0.015,
+          "class": "same-one",
+          "candidates": ["body2"]
+        },
+        "BODY_3_14_L": {
+          "fontWeight": 300,
+          "fontSize": 14,
+          "lineHeight": 22,
+          "letterSpacing": -0.015,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["fontWeight"]
+        },
+        "BODY_4_13_M": {
+          "fontWeight": 500,
+          "fontSize": 13,
+          "lineHeight": 20,
+          "letterSpacing": -0.015,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["fontWeight", "fontSize", "lineHeight"]
+        },
+        "BODY_4_13_R": {
+          "fontWeight": 400,
+          "fontSize": 13,
+          "lineHeight": 20,
+          "letterSpacing": -0.015,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["fontSize", "lineHeight"]
+        },
+        "BODY_4_13_L": {
+          "fontWeight": 300,
+          "fontSize": 13,
+          "lineHeight": 20,
+          "letterSpacing": -0.015,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["fontWeight", "fontSize", "lineHeight"]
+        },
+        "LABEL_1_18_SB": {
+          "fontWeight": 600,
+          "fontSize": 19,
+          "lineHeight": 24,
+          "letterSpacing": -0.02,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["fontSize"],
+          "note": "이름은 18px, 패키지 값은 19px. 맵은 실제 렌더 값을 쓴다"
+        },
+        "LABEL_2_16_SB": {
+          "fontWeight": 600,
+          "fontSize": 16,
+          "lineHeight": 22,
+          "letterSpacing": -0.02,
+          "class": "same-one",
+          "candidates": ["label2"]
+        },
+        "LABEL_3_14_SB": {
+          "fontWeight": 600,
+          "fontSize": 14,
+          "lineHeight": 18,
+          "letterSpacing": -0.02,
+          "class": "same-one",
+          "candidates": ["label3"]
+        },
+        "LABEL_4_12_SB": {
+          "fontWeight": 600,
+          "fontSize": 12,
+          "lineHeight": 16,
+          "letterSpacing": -0.02,
+          "class": "same-one",
+          "candidates": ["label4"]
+        },
+        "LABEL_5_11_SB": {
+          "fontWeight": 600,
+          "fontSize": 11,
+          "lineHeight": 14,
+          "letterSpacing": -0.02,
+          "class": "no-counterpart",
+          "candidates": [],
+          "notInScale": ["fontSize", "lineHeight"]
+        }
+      }
+    }
   }
 }

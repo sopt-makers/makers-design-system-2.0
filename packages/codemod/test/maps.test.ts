@@ -1,10 +1,16 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { typography } from "@sopt-mds/design-tokens";
 import { describe, expect, it } from "vitest";
 import {
   buildTokenMap,
   normalizeColor,
+  normalizeTypoValue,
   renderTokenMap,
   stateOf,
 } from "../src/maps/build.ts";
+import decisionsJson from "../src/maps/decisions.json";
+import { decisionsSchema } from "../src/maps/decisions.schema.ts";
 
 describe("normalizeColor", () => {
   it.each([
@@ -75,4 +81,119 @@ it("값으로 묶은 v1 별칭 그룹이 알려진 7개와 같다", () => {
   expect(sorted(buildTokenMap().color.v1Aliases.map((a) => a.names))).toEqual(
     sorted(EXPECTED_ALIASES),
   );
+});
+
+describe("normalizeTypoValue", () => {
+  it.each([
+    ["fontWeight", "500", 500],
+    ["fontWeight", 400, 400],
+    ["fontSize", "13px", 13],
+    ["lineHeight", "20px", 20],
+    ["letterSpacing", "-1.5%", -0.015],
+    ["letterSpacing", "-2%", -0.02],
+    ["letterSpacing", "-0.015em", -0.015],
+  ] as const)("%s %s → %s", (attr, input, output) => {
+    expect(normalizeTypoValue(attr, input)).toBe(output);
+  });
+
+  it.each([
+    ["fontSize", "1rem"],
+    ["fontWeight", "bold"],
+    ["letterSpacing", "-1px"],
+  ] as const)("%s %s는 던진다", (attr, input) => {
+    expect(() => normalizeTypoValue(attr, input)).toThrow();
+  });
+});
+
+describe("decisions.json", () => {
+  const map = buildTokenMap();
+  const decisions = decisionsSchema.parse(decisionsJson);
+  const v2Colors = new Map(map.color.v2.map((t) => [t.token, t]));
+  const v1Colors = map.color.v1 as Record<string, { value: string }>;
+  const v2Values = new Set(map.color.v2.map((t) => t.value));
+  const label = (same: boolean) => (same ? "same" : "changed");
+
+  it.each(decisions.color.map((d) => [d.id, d] as const))("%s", (_, d) => {
+    if (d.kind === "equivalence") {
+      const from = normalizeColor(d.from);
+      expect(Object.values(v1Colors).some((t) => t.value === from)).toBe(true);
+      expect(v2Values.has(normalizeColor(d.to))).toBe(true);
+      expect(d.value).toBe(label(from === normalizeColor(d.to)));
+      return;
+    }
+    const v1 = v1Colors[d.v1];
+    const v2 = v2Colors.get(d.v2);
+    expect(v1, `v1 ${d.v1}`).toBeDefined();
+    expect(v2, `v2 ${d.v2}`).toBeDefined();
+    expect(v2?.usage).toBe(d.when.usage);
+    expect(d.value).toBe(label(v1?.value === v2?.value));
+  });
+
+  it.each(decisions.typography.map((d) => [d.id, d] as const))("%s", (_, d) => {
+    const v1Values = Object.values(map.typography.v1).flatMap((styles) =>
+      Object.values(styles).map((s) => s[d.attribute]),
+    );
+    const scale = {
+      fontWeight: typography.weight,
+      fontSize: typography.size,
+      lineHeight: typography.lineHeight,
+      letterSpacing: typography.letterSpacing,
+    }[d.attribute];
+    const v2Values = Object.values(scale).map((v) =>
+      normalizeTypoValue(d.attribute, v),
+    );
+    expect(v1Values).toContain(d.from);
+    expect(v2Values).toContain(d.to);
+    expect(d.value).toBe(label(d.from === d.to));
+  });
+
+  it("v2 아이콘 이름이 @sopt-mds/icons에서 export된다", () => {
+    const index = readFileSync(
+      resolve(import.meta.dirname, "../../icons/src/index.ts"),
+      "utf8",
+    );
+    for (const d of decisions.icon) {
+      if (d.kind === "rename") expect(index).toContain(`as ${d.v2} }`);
+    }
+  });
+
+  it.each([
+    [
+      "알 수 없는 문맥",
+      {
+        color: [
+          {
+            ...decisionsJson.color[1],
+            when: { usage: "fg", context: "hover" },
+          },
+        ],
+      },
+    ],
+    [
+      "같은 조건 중복",
+      {
+        color: [
+          decisionsJson.color[1],
+          { ...decisionsJson.color[1], id: "c-dup" },
+        ],
+      },
+    ],
+    [
+      "정규화되지 않은 equivalence 값",
+      { color: [{ ...decisionsJson.color[0], from: "#ffffff" }] },
+    ],
+    [
+      "이어지는 속성 규칙",
+      {
+        typography: [
+          decisionsJson.typography[1],
+          { ...decisionsJson.typography[1], id: "t-dup", from: 14, to: 16 },
+        ],
+      },
+    ],
+  ])("스키마가 %s를 막는다", (_, patch) => {
+    expect(
+      decisionsSchema.safeParse({ ...decisionsJson, ...patch }).success,
+    ).toBe(false);
+  });
 });
