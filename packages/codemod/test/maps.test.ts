@@ -62,7 +62,7 @@ describe("생성 파일", () => {
   });
 });
 
-// 진혁이 준 v1 별칭 그룹. 다르면 목록이나 생성기를 맞추지 말고 실제 그룹을 보고한다.
+// v1 colors 안에서 값이 같은 이름 묶음(별칭). 묶음이 바뀌면 실패한다.
 const EXPECTED_ALIASES = [
   ["blue400", "success"],
   ["green400", "information"],
@@ -198,7 +198,7 @@ describe("decisions.json", () => {
   });
 });
 
-// base 색 TS(맵의 기준)와 color.css가 어긋난 이름. 진혁의 수정 PR 뒤에는 빈 목록으로 바꾼다.
+// base 색 TS(맵의 기준)와 color.css가 어긋난 이름. design-tokens에서 고치면 빈 목록으로 바꾼다.
 const KNOWN_BASE_MISMATCH = ["blue50", "green200"];
 
 it("base 색 TS와 CSS의 불일치가 알려진 목록과 정확히 같다", async () => {

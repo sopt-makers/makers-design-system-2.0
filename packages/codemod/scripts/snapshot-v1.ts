@@ -101,7 +101,7 @@ write("fonts@2.0.2.json", {
     ...fonts2.source,
     export: "fontsObject",
     identicalTo: ["2.0.0", "2.0.1"],
-    note: "fontsString은 fontStr(fontObj(...)) 구조라 '13pxpx', '-1.5%%'를 낸다. 제품 사용 0건이라 fontsObject를 기준으로 한다 [측정]",
+    note: "fontsString은 fontStr(fontObj(...)) 구조라 '13pxpx', '-1.5%%' 같은 잘못된 CSS를 낸다. 값의 기준은 fontsObject다",
   },
   // fontObj가 만드는 값과 같은 문자열로 저장한다
   tokens: parse(

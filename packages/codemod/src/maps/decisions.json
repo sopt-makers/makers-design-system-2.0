@@ -111,7 +111,7 @@
       "when": { "usage": "bg" },
       "v2": "bg.dim.default",
       "value": "changed",
-      "note": "디자이너 답: backgroundDimmed = grayAlpha800"
+      "note": "backgroundDimmed와 같은 값의 이름"
     },
     {
       "id": "c-gray900-gradient",
@@ -151,7 +151,7 @@
       "from": 13,
       "to": 14,
       "value": "changed",
-      "note": "디자이너: 일단 적용하고 이상한 부분은 후작업"
+      "note": "값이 달라지는 것을 승인함. 어색한 곳은 적용 후 따로 고친다"
     },
     {
       "id": "t-size-11",
@@ -161,7 +161,7 @@
       "from": 11,
       "to": 12,
       "value": "changed",
-      "note": "디자이너: 일단 적용하고 이상한 부분은 후작업"
+      "note": "값이 달라지는 것을 승인함. 어색한 곳은 적용 후 따로 고친다"
     }
   ],
   "icon": [
@@ -182,7 +182,7 @@
     }
   ],
   "notes": [
-    "Q5 hover 규칙(기본 배경 토큰과 짝이 되는 hover 토큰)은 판정 규칙이라 다음 PR에서 구현한다",
-    "미결: grayAlpha700(디자이너 답 대기), gray700/gray600 글자의 용도, 제목 스타일 6종(Q11 답 대기), blue400 글자(fg.secondary.default와 fg.information.default가 같은 값)"
+    "Q5 hover 규칙(기본 배경 토큰과 짝이 되는 hover 토큰)은 판정 규칙이라 classify에서 구현한다",
+    "미결: grayAlpha700, gray700/gray600 글자의 용도, 제목 스타일 6종(Q11), blue400 글자(fg.secondary.default와 fg.information.default가 같은 값)"
   ]
 }

@@ -1,4 +1,4 @@
-// decisions.json(디자이너 결정)의 형식. 다음 PR의 classify가 런타임에 이 스키마로 검증한다.
+// decisions.json(디자이너 결정)의 형식. classify가 런타임에 이 스키마로 검증한다.
 // design-tokens를 import하지 않는다(CLI 번들에 들어가도 되도록).
 import { z } from "zod";
 
@@ -11,7 +11,7 @@ export const TYPO_ATTRS = [
 
 const common = {
   id: z.string().regex(/^[a-z][a-z0-9-]*$/),
-  /** 노션 질문 번호 */
+  /** 디자이너 질문 번호 */
   source: z.string().regex(/^Q\d+$/),
   note: z.string().optional(),
 };

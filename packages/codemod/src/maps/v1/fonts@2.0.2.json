@@ -7,7 +7,7 @@
     "command": "pnpm --filter @sopt-mds/codemod v1:snapshot",
     "export": "fontsObject",
     "identicalTo": ["2.0.0", "2.0.1"],
-    "note": "fontsString은 fontStr(fontObj(...)) 구조라 '13pxpx', '-1.5%%'를 낸다. 제품 사용 0건이라 fontsObject를 기준으로 한다 [측정]"
+    "note": "fontsString은 fontStr(fontObj(...)) 구조라 '13pxpx', '-1.5%%' 같은 잘못된 CSS를 낸다. 값의 기준은 fontsObject다"
   },
   "tokens": {
     "HEADING_1_48_B": {
