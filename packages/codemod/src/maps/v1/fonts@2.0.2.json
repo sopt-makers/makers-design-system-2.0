@@ -1,0 +1,182 @@
+{
+  "source": {
+    "package": "@sopt-makers/fonts",
+    "version": "2.0.2",
+    "integrity": "sha512-OOZteF6aXuhSOLXDG9XSyXTiYbpM5f4mgBkLGsJQBJpO3HpkWceLHMCdwaT+CTOp5IQMDhCHGNBs1IZYZ6hfsg==",
+    "file": "dist/index.mjs",
+    "command": "pnpm --filter @sopt-mds/codemod v1:snapshot",
+    "export": "fontsObject",
+    "identicalTo": ["2.0.0", "2.0.1"],
+    "note": "fontsString은 fontStr(fontObj(...)) 구조라 '13pxpx', '-1.5%%'를 낸다. 제품 사용 0건이라 fontsObject를 기준으로 한다 [측정]"
+  },
+  "tokens": {
+    "HEADING_1_48_B": {
+      "fontWeight": "700",
+      "fontSize": "48px",
+      "lineHeight": "72px",
+      "letterSpacing": "-2%"
+    },
+    "HEADING_2_32_B": {
+      "fontWeight": "700",
+      "fontSize": "32px",
+      "lineHeight": "48px",
+      "letterSpacing": "-2%"
+    },
+    "HEADING_3_28_B": {
+      "fontWeight": "700",
+      "fontSize": "28px",
+      "lineHeight": "42px",
+      "letterSpacing": "-2%"
+    },
+    "HEADING_4_24_B": {
+      "fontWeight": "700",
+      "fontSize": "24px",
+      "lineHeight": "36px",
+      "letterSpacing": "-2%"
+    },
+    "HEADING_5_20_B": {
+      "fontWeight": "700",
+      "fontSize": "20px",
+      "lineHeight": "30px",
+      "letterSpacing": "-2%"
+    },
+    "HEADING_6_18_B": {
+      "fontWeight": "700",
+      "fontSize": "18px",
+      "lineHeight": "28px",
+      "letterSpacing": "-2%"
+    },
+    "HEADING_7_16_B": {
+      "fontWeight": "700",
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "letterSpacing": "-2%"
+    },
+    "TITLE_1_32_SB": {
+      "fontWeight": "600",
+      "fontSize": "32px",
+      "lineHeight": "48px",
+      "letterSpacing": "-2%"
+    },
+    "TITLE_2_28_SB": {
+      "fontWeight": "600",
+      "fontSize": "28px",
+      "lineHeight": "42px",
+      "letterSpacing": "-2%"
+    },
+    "TITLE_3_24_SB": {
+      "fontWeight": "600",
+      "fontSize": "24px",
+      "lineHeight": "36px",
+      "letterSpacing": "-2%"
+    },
+    "TITLE_4_20_SB": {
+      "fontWeight": "600",
+      "fontSize": "20px",
+      "lineHeight": "30px",
+      "letterSpacing": "-2%"
+    },
+    "TITLE_5_18_SB": {
+      "fontWeight": "600",
+      "fontSize": "18px",
+      "lineHeight": "28px",
+      "letterSpacing": "-2%"
+    },
+    "TITLE_6_16_SB": {
+      "fontWeight": "600",
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "letterSpacing": "-1.5%"
+    },
+    "TITLE_7_14_SB": {
+      "fontWeight": "600",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "letterSpacing": "-1.5%"
+    },
+    "BODY_1_18_M": {
+      "fontWeight": "500",
+      "fontSize": "18px",
+      "lineHeight": "30px",
+      "letterSpacing": "-1.5%"
+    },
+    "BODY_2_16_M": {
+      "fontWeight": "500",
+      "fontSize": "16px",
+      "lineHeight": "26px",
+      "letterSpacing": "-1.5%"
+    },
+    "BODY_2_16_R": {
+      "fontWeight": "400",
+      "fontSize": "16px",
+      "lineHeight": "26px",
+      "letterSpacing": "-1.5%"
+    },
+    "BODY_3_14_M": {
+      "fontWeight": "500",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "letterSpacing": "-1.5%"
+    },
+    "BODY_3_14_R": {
+      "fontWeight": "400",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "letterSpacing": "-1.5%"
+    },
+    "BODY_3_14_L": {
+      "fontWeight": "300",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "letterSpacing": "-1.5%"
+    },
+    "BODY_4_13_M": {
+      "fontWeight": "500",
+      "fontSize": "13px",
+      "lineHeight": "20px",
+      "letterSpacing": "-1.5%"
+    },
+    "BODY_4_13_R": {
+      "fontWeight": "400",
+      "fontSize": "13px",
+      "lineHeight": "20px",
+      "letterSpacing": "-1.5%"
+    },
+    "BODY_4_13_L": {
+      "fontWeight": "300",
+      "fontSize": "13px",
+      "lineHeight": "20px",
+      "letterSpacing": "-1.5%"
+    },
+    "LABEL_1_18_SB": {
+      "fontWeight": "600",
+      "fontSize": "19px",
+      "lineHeight": "24px",
+      "letterSpacing": "-2%"
+    },
+    "LABEL_2_16_SB": {
+      "fontWeight": "600",
+      "fontSize": "16px",
+      "lineHeight": "22px",
+      "letterSpacing": "-2%"
+    },
+    "LABEL_3_14_SB": {
+      "fontWeight": "600",
+      "fontSize": "14px",
+      "lineHeight": "18px",
+      "letterSpacing": "-2%"
+    },
+    "LABEL_4_12_SB": {
+      "fontWeight": "600",
+      "fontSize": "12px",
+      "lineHeight": "16px",
+      "letterSpacing": "-2%"
+    },
+    "LABEL_5_11_SB": {
+      "fontWeight": "600",
+      "fontSize": "11px",
+      "lineHeight": "14px",
+      "letterSpacing": "-2%"
+    }
+  }
+}

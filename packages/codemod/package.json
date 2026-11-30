@@ -12,7 +12,8 @@
   "scripts": {
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "v1:snapshot": "node --experimental-strip-types scripts/snapshot-v1.ts"
   },
   "dependencies": {
     "jscodeshift": "^17.4.0"
