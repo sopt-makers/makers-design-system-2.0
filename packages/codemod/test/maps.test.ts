@@ -197,3 +197,25 @@ describe("decisions.json", () => {
     ).toBe(false);
   });
 });
+
+// base 색 TS(맵의 기준)와 color.css가 어긋난 이름. 진혁의 수정 PR 뒤에는 빈 목록으로 바꾼다.
+const KNOWN_BASE_MISMATCH = ["blue50", "green200"];
+
+it("base 색 TS와 CSS의 불일치가 알려진 목록과 정확히 같다", async () => {
+  const { colors } = await import("@sopt-mds/design-tokens");
+  const css = readFileSync(
+    resolve(import.meta.dirname, "../../design-tokens/src/color/color.css"),
+    "utf8",
+  );
+  const cssBase = new Map(
+    [...css.matchAll(/--color-base-(\w+):\s*([^;]+);/g)].map((m) => [
+      m[1],
+      normalizeColor(m[2] ?? ""),
+    ]),
+  );
+  expect([...cssBase.keys()].sort()).toEqual(Object.keys(colors.base).sort());
+  const mismatch = Object.entries(colors.base)
+    .filter(([name, value]) => cssBase.get(name) !== normalizeColor(value))
+    .map(([name]) => name);
+  expect(mismatch).toEqual(KNOWN_BASE_MISMATCH);
+});
