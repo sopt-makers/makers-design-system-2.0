@@ -37,7 +37,7 @@ it("템플릿 셀렉터 &:not(:disabled) 안의 참조는 바꾸지 않는다", 
     'import { colors } from "@sopt-makers/colors";',
     "const a = css`",
     "  &:not(:disabled) {",
-    "    background-color: ${colors.gray800};",
+    `    background-color: \${colors.gray800};`,
     "  }",
     "`;",
   ].join("\n");
@@ -47,5 +47,5 @@ it("템플릿 셀렉터 &:not(:disabled) 안의 참조는 바꾸지 않는다", 
     { path: "x.tsx", source },
     { parser: "tsx" },
   );
-  expect(out).toContain("${colors.gray800}");
+  expect(out).toContain(`\${colors.gray800}`);
 });
