@@ -4,6 +4,15 @@ import { brief, itemsOf, statuses } from "../../../../test/fixture-report.ts";
 import * as rule from "../index.ts";
 
 const FIXTURES = ["emotion-template", "emotion-object", "stitches-object"];
+const IMPORT_FIXTURES = [
+  "imports-partial",
+  "imports-existing-v2",
+  "imports-merge",
+];
+
+for (const fixture of IMPORT_FIXTURES) {
+  defineTest(import.meta.dirname, "index.ts", null, fixture, { parser: "tsx" });
+}
 
 for (const fixture of FIXTURES) {
   defineTest(import.meta.dirname, "index.ts", null, fixture, { parser: "tsx" });

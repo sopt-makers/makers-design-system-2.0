@@ -17,6 +17,7 @@ import {
 } from "../../core/ast.ts";
 import { isV1Color, judge } from "../../core/classify.ts";
 import { inGradient, usageOf } from "../../core/css.ts";
+import { ensureV2Colors, print } from "../../core/imports.ts";
 import type { Item, ManualReason, Site } from "../../core/site.ts";
 
 export const parser = "tsx";
@@ -60,6 +61,12 @@ export default function transform(file: FileInfo, api: API): string {
     const root = j(file.source);
     const items: Item[] = [];
     let changed = false;
+    // v2 이름은 처음 바꿀 때 정한다. v1 colors import가 남아 있으면(color-import가 다 못 바꿈) 별칭을 쓴다
+    let local: string | undefined;
+    const v2Name = () => {
+      local ??= ensureV2Colors(j, root, true);
+      return local;
+    };
 
     /** 텍스트 조각들에서 v1 토큰을 찾아 판정하고, 바꿀 토큰은 식 조각으로 나눈다 */
     const visit = (path: ASTPath, parts: Part[]): Part[] | undefined => {
@@ -102,8 +109,7 @@ export default function transform(file: FileInfo, api: API): string {
           items.push(item);
           if (item.status !== "auto" && item.status !== "decided") continue;
           pieces.push({ text: part.text.slice(last, at) });
-          // ponytail: import 처리 전에는 v2 이름을 colors로 둔다(5단계에서 imports.ts가 정한다)
-          pieces.push({ expr: memberOf(j, "colors", item.v2) });
+          pieces.push({ expr: memberOf(j, v2Name(), item.v2) });
           last = at + m[0].length;
           touched = true;
         }
@@ -183,6 +189,9 @@ export default function transform(file: FileInfo, api: API): string {
       }
     });
 
-    return { items, source: changed ? root.toSource() : file.source };
+    return {
+      items,
+      source: changed ? print(j, root) : file.source,
+    };
   });
 }

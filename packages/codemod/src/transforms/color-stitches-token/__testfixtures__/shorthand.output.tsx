@@ -1,4 +1,5 @@
 import { styled } from "stitches.config";
+import { colors } from "@sopt-mds/design-tokens";
 
 export const Modal = styled("div", {
   borderBottom: `1px solid ${colors.stroke.neutral.subtle}`,

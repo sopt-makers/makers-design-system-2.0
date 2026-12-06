@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { brief, itemsOf, statuses } from "../../../../test/fixture-report.ts";
 import * as rule from "../index.ts";
 
-const FIXTURES = ["basic", "shorthand", "states", "manual"];
+const FIXTURES = ["basic", "shorthand", "states", "manual", "imports"];
 
 for (const fixture of FIXTURES) {
   defineTest(import.meta.dirname, "index.ts", null, fixture, { parser: "tsx" });

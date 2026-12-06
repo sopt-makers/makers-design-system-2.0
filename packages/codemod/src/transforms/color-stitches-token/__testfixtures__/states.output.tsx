@@ -1,4 +1,5 @@
 import { styled } from "stitches.config";
+import { colors } from "@sopt-mds/design-tokens";
 
 export const Button = styled("button", {
   backgroundColor: colors.bg.neutral.default,

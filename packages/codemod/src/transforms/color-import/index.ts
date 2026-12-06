@@ -15,6 +15,12 @@ import {
   templateContext,
   usageOf,
 } from "../../core/css.ts";
+import {
+  ensureV2Colors,
+  pruneV1Colors,
+  print,
+  v1Locals,
+} from "../../core/imports.ts";
 import type { Item, ManualReason, Site } from "../../core/site.ts";
 
 export const parser = "tsx";
@@ -22,7 +28,6 @@ export const description =
   "v1 colors import 참조(colors.gray10)를 v2 colors 값으로 바꿔요";
 
 const RULE = "color-import";
-const V1_SOURCE = "@sopt-makers/colors";
 
 type AnyNode = { type: string; [key: string]: unknown };
 type Position = Omit<Site, "line" | "v1">;
@@ -106,11 +111,7 @@ export default function transform(file: FileInfo, api: API): string {
   return withRecord(RULE, file.path, () => {
     const j = api.jscodeshift;
     const root = j(file.source);
-    const locals = root
-      .find(j.ImportDeclaration, { source: { value: V1_SOURCE } })
-      .find(j.ImportSpecifier, { imported: { name: "colors" } })
-      .nodes()
-      .map((s) => (s.local?.name ?? s.imported.name) as string);
+    const locals = v1Locals(j, root);
     const items: Item[] = [];
     if (locals.length === 0) return { items, source: file.source };
 
@@ -160,13 +161,16 @@ export default function transform(file: FileInfo, api: API): string {
         }
       });
 
-    // ponytail: import 처리 전에는 v2 이름을 colors로 둔다(5단계에서 imports.ts가 정한다)
+    if (changes.length === 0) return { items, source: file.source };
+    // 바꾸지 못한 참조가 있으면 v1 colors import가 남는다
+    const v1Remains = items.some(
+      (i) => i.status !== "auto" && i.status !== "decided",
+    );
+    const local = ensureV2Colors(j, root, v1Remains);
     for (const [member, token] of changes) {
-      member.replace(memberOf(j, "colors", token));
+      member.replace(memberOf(j, local, token));
     }
-    return {
-      items,
-      source: changes.length ? root.toSource() : file.source,
-    };
+    pruneV1Colors(j, root);
+    return { items, source: print(j, root) };
   });
 }

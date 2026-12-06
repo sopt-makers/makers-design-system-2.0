@@ -1,4 +1,5 @@
 import { styled } from "stitches.config";
+import { colors } from "@sopt-mds/design-tokens";
 
 export const Card = styled("div", {
   color: colors.fg.neutral.bold,

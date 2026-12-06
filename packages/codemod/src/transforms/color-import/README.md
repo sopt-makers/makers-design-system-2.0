@@ -10,4 +10,10 @@ v1 `import { colors } from "@sopt-makers/colors"`의 참조(`colors.gray10`)를 
 
 다음은 바꾸지 않고 manual로 남깁니다: 삼항·논리식, 함수 보간과 함수 인자, 변수에 담은 값, `colors[key]`, JSX prop, `box-shadow` 같은 용도 미정 속성.
 
-fixture: `emotion-template`, `emotion-object`, `stitches-object`
+import 처리(`src/core/imports.ts`, color-stitches-token도 같이 씀)
+
+- v2 `import { colors } from "@sopt-mds/design-tokens"`를 추가합니다. 이미 v2 `colors`를 import했으면 그 이름을 쓰고, 기존 design-tokens import 문이 있으면 거기에 합칩니다
+- 바꾸지 못한 v1 참조가 남아 `colors` 이름이 겹치면 v2를 `colors as mdsColors`로 가져옵니다
+- 참조가 모두 사라진 v1 `colors` 지정자만 지우고, 남는 지정자가 없을 때 import 문을 지웁니다
+
+fixture: `emotion-template`, `emotion-object`, `stitches-object`, `imports-partial`, `imports-existing-v2`, `imports-merge`

@@ -12,6 +12,12 @@ exports[`basic 판정 1`] = `
 ]
 `;
 
+exports[`imports 판정 1`] = `
+[
+  "5 gray10 auto same-value fg.neutral.bold",
+]
+`;
+
 exports[`manual 판정 1`] = `
 [
   "9 grayAlpha800 manual conditional",
