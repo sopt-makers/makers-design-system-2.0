@@ -1,6 +1,6 @@
 # codemod 계약 (초안)
 
-토큰 명령과 나중에 추가될 수 있는 컴포넌트 명령이 함께 지킬 약속입니다. 아직 구현하지 않았고, **미결**로 표시한 항목은 바뀔 수 있습니다.
+토큰 명령과 나중에 추가될 수 있는 컴포넌트 명령이 함께 지킬 약속입니다. `token` 명령과 리포트는 구현했고, **미결**로 표시한 항목은 바뀔 수 있습니다.
 
 ## 1. 마커 주석 (선택 기능)
 
@@ -24,6 +24,7 @@ mds-migrate(<rule>): <사유 코드> [<결정 id>]
   "repo": "owner/name",
   "commit": "<sha>",
   "generatedAt": "<ISO 8601>",
+  "dry": true,
   "summary": { "auto": 0, "decided": 0, "undecided": 0, "manual": 0 },
   "items": [
     {
@@ -64,22 +65,30 @@ mds-migrate(<rule>): <사유 코드> [<결정 id>]
 ## 3. CLI
 
 ```
-mds-migrate <scan|token> <경로> [--dry] [--print] [--report <파일>] [--only <규칙>] [--list]
+mds-migrate token <경로> [--dry] [--report <파일>]
+mds-migrate --list
 ```
 
 예시
 
 ```
-mds-migrate scan ./src --report ~/mds-report/scan.json
 mds-migrate token ./src --dry --report ~/mds-report/token.json
 ```
 
-터미널 요약은 옵션과 관계없이 항상 출력합니다.
+터미널 요약은 옵션과 관계없이 항상 출력합니다. 규칙별 처리·변경 파일 수, status별 건수와 다음 담당, 값이 바뀌는 decided 건수, undecided/manual 사유별 건수를 보여 줍니다.
+
+`token`은 `src/transforms`의 규칙을 이름순으로 모두 실행합니다. jscodeshift 기본 옵션은 `--parser=tsx --extensions=js,jsx,ts,tsx`이고, `**/*.d.ts`와 `**/node_modules/**`는 제외합니다.
 
 | 옵션 | 동작 | 상태 |
 |---|---|---|
-| `--dry` | 소스 파일을 쓰지 않습니다. `--report` 파일은 씁니다 | |
-| `--print` | 소스 파일을 쓰지 않고 변환 결과를 출력합니다 | 미결 |
-| `--report <파일>` | 리포트 JSON을 저장합니다 | |
-| `--only <규칙>` | 지정한 규칙만 실행합니다 | |
+| `--dry` | 소스 파일을 쓰지 않습니다. `--report` 파일은 씁니다 | 구현됨 |
+| `--report <파일>` | 리포트 JSON을 저장합니다 | 구현됨 |
 | `--list` | 규칙 목록을 출력합니다 | 구현됨 |
+| `--print` | 소스 파일을 쓰지 않고 변환 결과를 출력합니다 | 필요할 때 추가 |
+| `--only <규칙>` | 지정한 규칙만 실행합니다 | 필요할 때 추가 |
+
+| 종료 코드 | 뜻 |
+|---|---|
+| 0 | 정상. undecided, manual이 있어도 0입니다 |
+| 1 | 규칙 오류(파싱 실패 포함), 처리 파일 수와 기록 수 불일치, 잘못된 명령 |
+| 2 | 경로가 없거나 규칙을 불러오지 못함 |

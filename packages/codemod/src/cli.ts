@@ -1,16 +1,17 @@
 #!/usr/bin/env node
 import { parseArgs } from "node:util";
 import { resolve } from "node:path";
+import { runToken } from "./run.ts";
 import { collectRules, loadRule } from "./transforms/collect.ts";
 
 const TRANSFORMS = resolve(import.meta.dirname, "transforms");
 
 const COMMANDS: Record<string, string> = {
-  scan: "v1 토큰 사용처를 판정해 리포트를 만들어요 (미구현)",
-  token: "v1 색/글자 토큰을 v2로 바꿔요 (미구현)",
+  token: "v1 색 토큰을 판정해 v2로 바꾸고 결과를 요약해요",
 };
 
-const HELP = `사용법: mds-migrate <${Object.keys(COMMANDS).join("|")}> <경로> [옵션]
+const HELP = `사용법: mds-migrate token <경로> [--dry] [--report <파일>]
+       mds-migrate --list
 
 명령
 ${Object.entries(COMMANDS)
@@ -18,12 +19,12 @@ ${Object.entries(COMMANDS)
   .join("\n")}
 
 옵션
-  --dry            소스 파일을 쓰지 않고 요약만 출력해요 (미구현)
-  --print          변환 결과를 출력해요 (미구현)
-  --report <파일>  리포트 JSON을 저장해요 (미구현)
-  --only <규칙>    지정한 규칙만 실행해요 (미구현)
+  --dry            소스 파일을 쓰지 않아요. --report 파일은 써요
+  --report <파일>  리포트 JSON을 저장해요(대상 레포 밖 경로를 권해요)
   --list           규칙 목록을 출력해요
-  -h, --help       도움말을 출력해요`;
+  -h, --help       도움말을 출력해요
+
+종료 코드: 0 정상(undecided, manual이 있어도 0), 1 규칙 오류·개수 불일치, 2 경로나 규칙 확인 실패`;
 
 const main = (args: string[]): number => {
   const { values, positionals } = parseArgs({
@@ -31,9 +32,7 @@ const main = (args: string[]): number => {
     allowPositionals: true,
     options: {
       dry: { type: "boolean" },
-      print: { type: "boolean" },
       report: { type: "string" },
-      only: { type: "string" },
       list: { type: "boolean" },
       help: { type: "boolean", short: "h" },
     },
@@ -56,18 +55,24 @@ const main = (args: string[]): number => {
     return 0;
   }
 
-  const [command] = positionals;
+  const [command, target] = positionals;
   if (!command) {
     console.error(HELP);
     return 1;
   }
-
-  console.error(
-    Object.hasOwn(COMMANDS, command)
-      ? `${command} 명령은 아직 구현되지 않았어요.`
-      : `알 수 없는 명령이에요: ${command}`,
-  );
-  return 1;
+  if (command !== "token") {
+    console.error(`알 수 없는 명령이에요: ${command}`);
+    return 1;
+  }
+  if (!target) {
+    console.error("경로를 지정해 주세요: mds-migrate token <경로>");
+    return 1;
+  }
+  return runToken(target, {
+    dry: values.dry ?? false,
+    report: values.report,
+    transforms: TRANSFORMS,
+  });
 };
 
 try {

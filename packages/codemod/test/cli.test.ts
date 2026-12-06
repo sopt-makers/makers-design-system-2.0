@@ -1,32 +1,139 @@
 import { spawnSync } from "node:child_process";
-import { resolve } from "node:path";
+import {
+  copyFileSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const CLI = resolve(import.meta.dirname, "../src/cli.ts");
 const run = (...args: string[]) =>
   spawnSync(process.execPath, [CLI, ...args], { encoding: "utf8" });
 
+const FIXTURE = (rule: string, name: string) =>
+  resolve(
+    import.meta.dirname,
+    `../src/transforms/${rule}/__testfixtures__/${name}`,
+  );
+
+/** emotion 템플릿 1개, stitches 1개, 제외돼야 하는 .d.ts와 node_modules 파일 */
+const makeTarget = () => {
+  const dir = mkdtempSync(join(tmpdir(), "mds-cli-"));
+  mkdirSync(join(dir, "src/node_modules/x"), { recursive: true });
+  copyFileSync(
+    FIXTURE("color-import", "emotion-template.input.tsx"),
+    join(dir, "src/a.tsx"),
+  );
+  copyFileSync(
+    FIXTURE("color-stitches-token", "basic.input.tsx"),
+    join(dir, "src/b.tsx"),
+  );
+  copyFileSync(join(dir, "src/b.tsx"), join(dir, "src/types.d.ts"));
+  copyFileSync(join(dir, "src/b.tsx"), join(dir, "src/node_modules/x/c.tsx"));
+  return dir;
+};
+
 describe("mds-migrate", () => {
   it("--help는 사용법을 출력하고 0으로 끝난다", () => {
     const { status, stdout } = run("--help");
     expect(status).toBe(0);
-    expect(stdout).toContain("mds-migrate <scan|token> <경로>");
+    expect(stdout).toContain("mds-migrate token <경로>");
   });
 
   it("--list는 src/transforms의 규칙 폴더를 모두 출력하고 0으로 끝난다", () => {
     const { status, stdout } = run("--list");
     expect(status).toBe(0);
     expect(stdout).toContain("color-import  ");
+    expect(stdout).toContain("color-stitches-token  ");
   });
 
   it.each([
     [[]],
-    [["token", "src"]],
     [["nope"]],
-    [["--bogus"]],
-  ])("%j는 0이 아닌 코드로 끝난다", (args) => {
+    [["token"]],
+    [["scan", "src"]],
+    [["--print"]],
+  ])("%j는 1로 끝난다", (args) => {
     const { status, stderr } = run(...args);
     expect(status).toBe(1);
     expect(stderr).not.toBe("");
+  });
+
+  it("없는 경로는 2로 끝난다", () => {
+    expect(run("token", join(tmpdir(), "mds-no-such-dir")).status).toBe(2);
+  });
+});
+
+describe("mds-migrate token", () => {
+  it("--dry --report는 소스를 쓰지 않고 리포트를 쓴다", () => {
+    const dir = makeTarget();
+    const before = readFileSync(join(dir, "src/a.tsx"), "utf8");
+    const report = join(dir, "out/report.json");
+    const { status, stdout } = run(
+      "token",
+      join(dir, "src"),
+      "--dry",
+      "--report",
+      report,
+    );
+
+    expect(status).toBe(0);
+    expect(stdout).toContain("디자이너 결정 필요");
+    expect(readFileSync(join(dir, "src/a.tsx"), "utf8")).toBe(before);
+    const json = JSON.parse(readFileSync(report, "utf8"));
+    expect(Object.keys(json)).toEqual(
+      expect.arrayContaining([
+        "tool",
+        "version",
+        "repo",
+        "commit",
+        "generatedAt",
+        "summary",
+        "items",
+      ]),
+    );
+    expect(json.summary).toEqual({
+      auto: 7,
+      decided: 3,
+      undecided: 2,
+      manual: 4,
+    });
+    // .d.ts와 node_modules는 처리하지 않는다
+    const files = [...new Set(json.items.map((i: { file: string }) => i.file))];
+    expect(
+      files.map((f) => String(f).split("/").slice(-2).join("/")).sort(),
+    ).toEqual(["src/a.tsx", "src/b.tsx"]);
+    for (const i of json.items) {
+      if (i.status === "decided")
+        expect(["same", "changed"]).toContain(i.value);
+    }
+  });
+
+  it("--report가 없으면 리포트 파일을 만들지 않고, 적용 결과가 fixture output과 같다", () => {
+    const dir = makeTarget();
+    const { status, stdout } = run("token", join(dir, "src"));
+    expect(status).toBe(0);
+    expect(stdout).not.toContain("리포트:");
+    expect(readFileSync(join(dir, "src/a.tsx"), "utf8")).toBe(
+      readFileSync(
+        FIXTURE("color-import", "emotion-template.output.tsx"),
+        "utf8",
+      ),
+    );
+    expect(readFileSync(join(dir, "src/b.tsx"), "utf8")).toBe(
+      readFileSync(FIXTURE("color-stitches-token", "basic.output.tsx"), "utf8"),
+    );
+  });
+
+  it("파싱하지 못하는 파일이 있으면 1로 끝나고 실패를 보여 준다", () => {
+    const dir = makeTarget();
+    writeFileSync(join(dir, "src/broken.tsx"), "const = ;");
+    const { status, stdout } = run("token", join(dir, "src"), "--dry");
+    expect(status).toBe(1);
+    expect(stdout).toContain("실패");
   });
 });
