@@ -112,6 +112,17 @@ describe("값 보존 (모든 v1 × 용도 × 상태 × 문맥)", () => {
   });
 });
 
+// 도달하지 않는 결정(auto가 같은 자리를 먼저 잡는 결정)이 생기면 실패한다
+it("모든 token 결정이 판정 표에 decisionId로 한 번 이상 나온다", () => {
+  const reached = new Set(
+    all.flatMap(({ r }) => (r.status === "decided" ? [r.decisionId] : [])),
+  );
+  const unreached = decisionsJson.color
+    .filter((d) => d.kind === "token" && !reached.has(d.id))
+    .map((d) => d.id);
+  expect(unreached).toEqual([]);
+});
+
 // 소스를 바꾸는 판정(auto, decided) 전체. 바뀌면 리뷰에서 diff로 보인다
 it("판정 표", async () => {
   const rows = all

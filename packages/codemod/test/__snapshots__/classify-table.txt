@@ -146,4 +146,5 @@ information fg default gradient auto fg.success.default
 orangeAlpha200 bg default - decided bg.brand.ghost c-orangealpha200-bg changed
 orangeAlpha300 bg default - decided bg.brand.ghost c-orangealpha300-bg changed
 blueAlpha200 bg default - decided bg.secondary.subtle c-bluealpha200-bg changed
+grayAlpha700 bg default - decided bg.dim.default c-grayalpha700-bg changed
 grayAlpha800 bg default - decided bg.dim.default c-grayalpha800-bg changed
