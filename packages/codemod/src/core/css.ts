@@ -63,9 +63,8 @@ export const stateOf = (selectors: string[]): State | null => {
 
 /**
  * 선언 값 안에서 아직 닫히지 않은 *-gradient( 안인지.
- * 지금은 문맥이 gradient인 결정이 없어서 판정 결과를 바꾸지 않는다(gray800/900 그라데이션 결정은
- * 상태 판정 뒤 auto와 결과가 같아 지웠다). 리포트 항목의 context로만 남고, 디자이너가 그라데이션 전용
- * 결정을 추가하면 다시 쓰인다(decisions.schema.ts의 when.context)
+ * 문맥이 gradient인 결정이 없으면 판정 결과를 바꾸지 않고 리포트 항목의 context로만 남는다.
+ * 그라데이션 전용 결정(decisions.schema.ts의 when.context)이 있으면 판정에 쓰인다
  */
 export const inGradient = (valueBefore: string): boolean => {
   const at = valueBefore.lastIndexOf("gradient(");
