@@ -6,6 +6,6 @@
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true
   },
-  "include": ["src", "test", "vite.config.ts"],
+  "include": ["src", "test", "scripts", "vite.config.ts"],
   "exclude": ["**/__testfixtures__"]
 }
