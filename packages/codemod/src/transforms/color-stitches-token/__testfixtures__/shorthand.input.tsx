@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { styled } from "stitches.config";
 
 export const Modal = styled("div", {

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { colors } from '@sopt-makers/colors';
 import { styled } from 'stitches.config';
 import { colors as mdsColors } from '@sopt-mds/design-tokens';

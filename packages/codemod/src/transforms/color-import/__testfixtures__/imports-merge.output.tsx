@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { palette } from "@sopt-makers/colors";
 import { spacing, colors } from "@sopt-mds/design-tokens";
 import { styled } from "stitches.config";

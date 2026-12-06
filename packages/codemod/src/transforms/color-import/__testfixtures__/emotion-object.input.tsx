@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { css } from "@emotion/react";
 import { colors } from "@sopt-makers/colors";
 

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { styled } from "stitches.config";
 
 declare const Arrow: (props: {
