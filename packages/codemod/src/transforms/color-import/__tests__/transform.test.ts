@@ -1,4 +1,4 @@
-import { defineTest } from "jscodeshift/src/testUtils.js";
+import { applyTransform, defineTest } from "jscodeshift/src/testUtils.js";
 import { expect, it } from "vitest";
 import { brief, itemsOf, statuses } from "../../../../test/fixture-report.ts";
 import * as rule from "../index.ts";
@@ -29,4 +29,23 @@ for (const fixture of FIXTURES) {
 
 it.each(FIXTURES)("%s 판정", (fixture) => {
   expect(brief(itemsOf(rule, import.meta.dirname, fixture))).toMatchSnapshot();
+});
+
+it("템플릿 셀렉터 &:not(:disabled) 안의 참조는 바꾸지 않는다", () => {
+  const source = [
+    'import { css } from "@emotion/react";',
+    'import { colors } from "@sopt-makers/colors";',
+    "const a = css`",
+    "  &:not(:disabled) {",
+    "    background-color: ${colors.gray800};",
+    "  }",
+    "`;",
+  ].join("\n");
+  const out = applyTransform(
+    rule,
+    {},
+    { path: "x.tsx", source },
+    { parser: "tsx" },
+  );
+  expect(out).toContain("${colors.gray800}");
 });

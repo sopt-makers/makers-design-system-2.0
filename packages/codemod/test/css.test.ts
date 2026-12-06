@@ -69,3 +69,19 @@ describe("templateContext", () => {
     expect(templateContext("& ").prop).toBeUndefined();
   });
 });
+
+// :not(...) 안의 상태는 "그 상태가 아닐 때"라서 상태를 정할 수 없다 → null(mixed-state)
+describe(":not(...) 셀렉터", () => {
+  it.each([
+    ["&:not(:disabled)"],
+    ["&:not([disabled])"],
+    ["&:not(:hover)"],
+  ])("객체 키 %s → null", (key) => {
+    expect(stateOf([key])).toBeNull();
+  });
+
+  it("템플릿 셀렉터 &:not(:disabled) { → null", () => {
+    const ctx = templateContext("&:not(:disabled) {\n  background-color: ");
+    expect(stateOf(ctx.selectors)).toBeNull();
+  });
+});

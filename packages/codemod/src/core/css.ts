@@ -49,8 +49,10 @@ const STATE_PATTERNS: [RegExp, State][] = [
   [/:focus(-visible|-within)?\b/, "focused"],
 ];
 
-/** 감싸는 셀렉터들 → 상태. 상태가 둘 이상이면 null(manual) */
+/** 감싸는 셀렉터들 → 상태. 상태가 둘 이상이거나 :not(...)이 있으면 null(manual mixed-state) */
 export const stateOf = (selectors: string[]): State | null => {
+  // :not(:disabled)는 "disabled가 아닐 때"라 상태를 정할 수 없다
+  if (selectors.some((s) => s.includes(":not("))) return null;
   const found = new Set<State>();
   for (const s of selectors) {
     for (const [re, state] of STATE_PATTERNS) if (re.test(s)) found.add(state);

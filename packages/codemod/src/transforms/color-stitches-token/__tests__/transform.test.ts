@@ -1,4 +1,4 @@
-import { defineTest } from "jscodeshift/src/testUtils.js";
+import { applyTransform, defineTest } from "jscodeshift/src/testUtils.js";
 import { expect, it } from "vitest";
 import { brief, itemsOf, statuses } from "../../../../test/fixture-report.ts";
 import * as rule from "../index.ts";
@@ -20,4 +20,17 @@ it("basic: 네 status가 모두 나온다", () => {
 
 it.each(FIXTURES)("%s 판정", (fixture) => {
   expect(brief(itemsOf(rule, import.meta.dirname, fixture))).toMatchSnapshot();
+});
+
+it("stitches 객체 키 '&:not(:disabled)' 안의 토큰은 manual(mixed-state)", () => {
+  const out = applyTransform(
+    rule,
+    {},
+    {
+      path: "x.tsx",
+      source: `const A = styled("button", { "&:not(:disabled)": { backgroundColor: "$gray800" } });`,
+    },
+    { parser: "tsx" },
+  );
+  expect(out).toContain('"$gray800"');
 });
