@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import {
   copyFileSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -135,5 +136,64 @@ describe("mds-migrate token", () => {
     const { status, stdout } = run("token", join(dir, "src"), "--dry");
     expect(status).toBe(1);
     expect(stdout).toContain("실패");
+  });
+});
+
+// 제품에서는 빌드 산출물(dist/cli.js)을 쓴다. 산출물이 있을 때만 src 실행과 결과가 같은지 본다.
+// 실패하면 dist가 src보다 오래된 것일 수 있으니 pnpm --filter @sopt-mds/codemod build 뒤 다시 돌린다
+const DIST = resolve(import.meta.dirname, "../dist/cli.js");
+
+describe.skipIf(!existsSync(DIST))("dist/cli.js 스모크", () => {
+  const runWith = (cli: string, ...args: string[]) =>
+    spawnSync(process.execPath, [cli, ...args], { encoding: "utf8" });
+  const strip = (json: Record<string, unknown>) => {
+    const { generatedAt: _, ...rest } = json;
+    return rest;
+  };
+
+  it("--list, --dry --report, 실제 적용 결과가 src 실행과 같다", () => {
+    expect(runWith(DIST, "--list").stdout).toBe(runWith(CLI, "--list").stdout);
+
+    const [a, b] = [makeTarget(), makeTarget()];
+    const dryA = runWith(
+      DIST,
+      "token",
+      join(a, "src"),
+      "--dry",
+      "--report",
+      join(a, "r.json"),
+    );
+    const dryB = runWith(
+      CLI,
+      "token",
+      join(b, "src"),
+      "--dry",
+      "--report",
+      join(b, "r.json"),
+    );
+    expect(dryA.status).toBe(0);
+    expect(dryB.status).toBe(0);
+    const report = (dir: string) =>
+      strip(JSON.parse(readFileSync(join(dir, "r.json"), "utf8")));
+    const items = (dir: string) =>
+      (report(dir).items as { file: string }[]).map((i) => ({
+        ...i,
+        file: i.file.split("/src/").at(-1),
+      }));
+    expect(items(a)).toEqual(items(b));
+    expect(report(a).summary).toEqual(report(b).summary);
+
+    expect(runWith(DIST, "token", join(a, "src")).status).toBe(0);
+    expect(runWith(CLI, "token", join(b, "src")).status).toBe(0);
+    for (const f of [
+      "src/a.tsx",
+      "src/b.tsx",
+      "src/types.d.ts",
+      "src/node_modules/x/c.tsx",
+    ]) {
+      expect(readFileSync(join(a, f), "utf8")).toBe(
+        readFileSync(join(b, f), "utf8"),
+      );
+    }
   });
 });

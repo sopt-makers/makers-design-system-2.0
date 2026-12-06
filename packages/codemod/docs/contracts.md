@@ -77,6 +77,8 @@ mds-migrate token ./src --dry --report ~/mds-report/token.json
 
 터미널 요약은 옵션과 관계없이 항상 출력합니다. 규칙별 처리·변경 파일 수, status별 건수와 다음 담당, 값이 바뀌는 decided 건수, undecided/manual 사유별 건수를 보여 줍니다.
 
+Node 22.12 이상이 필요합니다. 빌드된 규칙(`dist/transforms/*/index.js`)이 ES 모듈이고 jscodeshift가 `require`로 읽기 때문입니다(22.11에서는 `require() of ES Module` 오류).
+
 `token`은 `src/transforms`의 규칙을 이름순으로 모두 실행합니다. jscodeshift 기본 옵션은 `--parser=tsx --extensions=js,jsx,ts,tsx`이고, `**/*.d.ts`와 `**/node_modules/**`는 제외합니다.
 
 | 옵션 | 동작 | 상태 |
