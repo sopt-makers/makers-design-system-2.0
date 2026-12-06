@@ -16,7 +16,7 @@ const USAGE: Record<string, Usage> = {
   background: "bg",
   backgroundColor: "bg",
 };
-/** 색이 들어가지만 용도를 아직 정하지 않은 속성(T-020: 횟수를 센 뒤 정한다) */
+/** 색이 들어가지만 용도를 아직 정하지 않은 속성. 제품에서 쓰는 횟수를 센 뒤 정한다 */
 const AMBIGUOUS = new Set([
   "fill",
   "stroke",

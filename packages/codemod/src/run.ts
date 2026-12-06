@@ -23,7 +23,7 @@ import {
 
 const require = createRequire(import.meta.url);
 
-/** jscodeshift 기본 옵션. 파서는 실행당 하나라 tsx로 고정한다(T-004 후속 결정) */
+/** jscodeshift 기본 옵션. 파서는 실행당 하나만 고를 수 있어 tsx로 고정하고, 파싱에 실패한 파일은 exit 1로 드러난다 */
 export const JSCODESHIFT_ARGS = [
   "--no-babel",
   "--fail-on-error",
@@ -68,7 +68,7 @@ const runRule = (rule: LoadedRule, target: string, dry: boolean): RuleRun => {
         .filter(Boolean)
         .map((line) => JSON.parse(line) as FileRecord)
     : [];
-  // ponytail: 처리 파일 수를 jscodeshift 출력 문구에서 읽는다(문구가 바뀌면 개수 대조가 실패로 드러난다)
+  // 처리 파일 수는 jscodeshift 출력 문구에서 읽는다. 문구가 바뀌면 개수 대조가 실패로 드러난다(ADR 001)
   const processed = Number(output.match(/Processing (\d+) files/)?.[1] ?? 0);
   return {
     rule: rule.name,

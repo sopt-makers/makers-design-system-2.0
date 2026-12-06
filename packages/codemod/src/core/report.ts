@@ -12,6 +12,6 @@ export type FileRecord = {
 
 export const record = (row: FileRecord): void => {
   const out = process.env.MDS_LOG;
-  // 한 번의 append로 쓴다. 워커 여러 개가 같은 파일에 써도 줄이 섞이지 않는다 [측정 T-004-c, macOS]
+  // 한 번의 append로 쓴다. 워커 여러 개가 같은 파일에 써도 줄이 섞이지 않는 것을 macOS에서 확인했다(ADR 001)
   if (out) appendFileSync(out, `${JSON.stringify(row)}\n`);
 };
