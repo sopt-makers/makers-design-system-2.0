@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 import { parseArgs } from "node:util";
-import { rules } from "./transforms/index.ts";
+import { resolve } from "node:path";
+import { collectRules, loadRule } from "./transforms/collect.ts";
+
+const TRANSFORMS = resolve(import.meta.dirname, "transforms");
 
 const COMMANDS: Record<string, string> = {
   scan: "v1 토큰 사용처를 판정해 리포트를 만들어요 (미구현)",
@@ -42,6 +45,7 @@ const main = (args: string[]): number => {
   }
 
   if (values.list) {
+    const rules = collectRules(TRANSFORMS).map(loadRule);
     console.log(
       rules.length === 0
         ? "등록된 규칙이 없어요."
