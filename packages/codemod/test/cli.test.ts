@@ -13,10 +13,10 @@ describe("mds-migrate", () => {
     expect(stdout).toContain("mds-migrate <scan|token> <경로>");
   });
 
-  it("--list는 규칙이 없다고 출력하고 0으로 끝난다", () => {
+  it("--list는 src/transforms의 규칙 폴더를 모두 출력하고 0으로 끝난다", () => {
     const { status, stdout } = run("--list");
     expect(status).toBe(0);
-    expect(stdout.trim()).toBe("등록된 규칙이 없어요.");
+    expect(stdout).toContain("color-import  ");
   });
 
   it.each([

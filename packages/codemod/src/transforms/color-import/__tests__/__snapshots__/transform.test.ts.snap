@@ -1,0 +1,42 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`emotion-object 판정 1`] = `
+[
+  "7 gray10 auto same-value fg.neutral.bold",
+  "8 gray400 decided decision fg.neutral.subtle c-gray400-fg changed",
+  "9 success auto same-value bg.secondary.default",
+  "10 gray700 auto same-value stroke.neutral.subtle",
+  "12 gray500 auto same-value bg.neutral.defaultHover",
+  "15 gray700 auto same-value fg.neutral.ghostDisabled",
+  "18 blue400 undecided no-candidate",
+  "20 colors[key] manual dynamic",
+]
+`;
+
+exports[`emotion-template 판정 1`] = `
+[
+  "6 gray10 auto same-value fg.neutral.bold",
+  "7 gray600 auto same-value stroke.neutral.default",
+  "8 gray900 auto same-value bg.layer.default",
+  "10 gray600 auto same-value bg.neutral.subtleHover",
+  "15 gray400 decided decision fg.neutral.subtle c-gray400-fg changed",
+  "16 orangeAlpha100 undecided no-counterpart",
+  "17 gray800 manual ambiguous-property",
+  "18 gray10 manual conditional",
+  "18 gray500 manual conditional",
+]
+`;
+
+exports[`stitches-object 판정 1`] = `
+[
+  "5 blue400 auto same-value bg.secondary.default",
+  "6 blue600 undecided many-candidates",
+  "8 blue500 auto same-value bg.secondary.defaultHover",
+  "12 blue600 auto same-value bg.secondary.defaultPressed",
+  "16 grayAlpha800 decided decision bg.dim.default c-grayalpha800-bg changed",
+  "17 grayAlpha100 undecided no-counterpart",
+  "23 success decided decision fg.secondary.default c-success-fg same",
+  "24 gray500 auto same-value fg.neutral.ghost",
+  "25 gray10 manual unsupported-position",
+]
+`;
