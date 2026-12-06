@@ -17,7 +17,7 @@ import {
 } from "../../core/css.ts";
 import {
   ensureV2Colors,
-  pruneV1Colors,
+  removeV1Colors,
   print,
   v1Locals,
 } from "../../core/imports.ts";
@@ -170,7 +170,7 @@ export default function transform(file: FileInfo, api: API): string {
     for (const [member, token] of changes) {
       member.replace(memberOf(j, local, token));
     }
-    pruneV1Colors(j, root);
+    if (!v1Remains) removeV1Colors(j, root);
     return { items, source: print(j, root) };
   });
 }
