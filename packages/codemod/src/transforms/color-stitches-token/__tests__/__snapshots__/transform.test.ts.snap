@@ -1,0 +1,49 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`basic 판정 1`] = `
+[
+  "4 gray10 auto same-value fg.neutral.bold",
+  "5 gray800 auto same-value bg.neutral.ghost",
+  "6 gray600 auto same-value stroke.neutral.default",
+  "8 gray400 decided decision fg.neutral.subtle c-gray400-fg changed",
+  "10 gray800 manual ambiguous-property",
+  "14 white decided equivalence fg.neutral.bold c-white-eq changed",
+  "16 orangeAlpha100 undecided no-counterpart",
+]
+`;
+
+exports[`manual 판정 1`] = `
+[
+  "9 grayAlpha800 manual conditional",
+  "10 gray200 manual unsupported-position",
+  "14 gray600 manual unsupported-position",
+  "17 gray10 manual ambiguous-property",
+  "19 gray10 manual dynamic",
+]
+`;
+
+exports[`shorthand 판정 1`] = `
+[
+  "4 gray700 auto same-value stroke.neutral.subtle",
+  "5 blue600 undecided many-candidates",
+  "6 gray600 auto same-value stroke.neutral.default",
+  "7 gray200 undecided no-candidate",
+  "8 gray900 auto same-value bg.layer.default",
+  "8 gray800 auto same-value bg.neutral.ghost",
+  "9 gray500 undecided no-candidate",
+]
+`;
+
+exports[`states 판정 1`] = `
+[
+  "4 gray600 auto same-value bg.neutral.default",
+  "6 gray600 auto same-value bg.neutral.subtleHover",
+  "9 gray500 auto same-value bg.neutral.defaultPressed",
+  "10 white undecided no-candidate",
+  "13 gray800 auto same-value bg.neutral.defaultDisabled",
+  "14 gray500 auto same-value fg.neutral.defaultDisabled",
+  "17 gray200 auto same-value stroke.neutral.defaultFocused",
+  "20 gray10 manual mixed-state",
+  "25 gray800 undecided many-candidates",
+]
+`;

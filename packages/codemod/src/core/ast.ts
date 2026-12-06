@@ -4,6 +4,8 @@ import { stateOf } from "./css.ts";
 import { record } from "./report.ts";
 import type { Item, State } from "./site.ts";
 
+const byLine = (a: Item, b: Item) => a.line - b.line;
+
 type AnyNode = { type: string; [key: string]: unknown };
 
 /** 객체 키 이름. 계산된 키(동적)면 undefined */
@@ -22,9 +24,11 @@ export const isProperty = (node: AnyNode): boolean =>
 
 /**
  * 값이 들어 있는 속성보다 바깥에 있는 객체 키들('&:hover', variants 이름 등)로 상태를 정한다.
- * 상태가 둘 이상이면 null
+ * 상태가 둘 이상이면 mixed-state, 바깥 키가 계산된 키면 셀렉터를 알 수 없어 dynamic
  */
-export const objectState = (path: ASTPath): State | null => {
+export const objectState = (
+  path: ASTPath,
+): State | "mixed-state" | "dynamic" => {
   const keys: string[] = [];
   let p: ASTPath | null = path.parent;
   let first = true;
@@ -32,12 +36,16 @@ export const objectState = (path: ASTPath): State | null => {
     const node = p.node as unknown as AnyNode;
     if (isProperty(node)) {
       // 첫 속성은 값이 직접 들어 있는 속성(color 등)이라 셀렉터가 아니다
-      if (!first) keys.push(keyName(node) ?? "");
+      if (!first) {
+        const key = keyName(node);
+        if (key === undefined) return "dynamic";
+        keys.push(key);
+      }
       first = false;
     }
     p = p.parent;
   }
-  return stateOf(keys);
+  return stateOf(keys) ?? "mixed-state";
 };
 
 /** `local.fg.neutral.bold` 같은 멤버 식 */
@@ -61,7 +69,7 @@ export const withRecord = (
 ): string => {
   try {
     const { items, source } = run();
-    record({ file, rule, items });
+    record({ file, rule, items: items.sort(byLine) });
     return source;
   } catch (error) {
     record({

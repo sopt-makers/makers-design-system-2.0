@@ -95,7 +95,7 @@ const propertyPosition = (
   const key = keyName(prop);
   if (key === undefined) return manual("dynamic");
   const state = objectState(valuePath);
-  if (!state) return manual("mixed-state");
+  if (state === "mixed-state" || state === "dynamic") return manual(state);
   return fromProperty(key, {
     state,
     ...(inGradient(valueBefore) ? { context: "gradient" } : {}),
