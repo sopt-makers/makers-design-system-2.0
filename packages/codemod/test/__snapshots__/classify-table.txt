@@ -1,0 +1,149 @@
+white fg default - decided fg.neutral.bold c-white-eq changed
+white fg default gradient decided fg.neutral.bold c-white-eq changed
+white bg default - decided bg.neutral.inverse c-white-eq changed
+white bg default gradient decided bg.neutral.inverse c-white-eq changed
+white stroke default - decided stroke.neutral.inverse c-white-eq changed
+white stroke default gradient decided stroke.neutral.inverse c-white-eq changed
+gray10 fg default - auto fg.neutral.bold
+gray10 fg default gradient auto fg.neutral.bold
+gray10 bg default - auto bg.neutral.inverse
+gray10 bg default gradient auto bg.neutral.inverse
+gray10 stroke default - auto stroke.neutral.inverse
+gray10 stroke default gradient auto stroke.neutral.inverse
+gray50 fg default - decided fg.neutral.bold c-gray50-fg changed
+gray100 fg default - auto fg.neutral.default
+gray100 fg default gradient auto fg.neutral.default
+gray100 bg hover - auto bg.neutral.inverseHover
+gray100 bg hover gradient auto bg.neutral.inverseHover
+gray100 bg pressed - auto bg.neutral.inversePressed
+gray100 bg pressed gradient auto bg.neutral.inversePressed
+gray200 fg default - decided fg.neutral.default c-gray200-fg changed
+gray200 stroke focused - auto stroke.neutral.defaultFocused
+gray200 stroke focused gradient auto stroke.neutral.defaultFocused
+gray300 fg default - auto fg.neutral.subtle
+gray300 fg default gradient auto fg.neutral.subtle
+gray400 fg default - decided fg.neutral.subtle c-gray400-fg changed
+gray500 fg default - auto fg.neutral.ghost
+gray500 fg default gradient auto fg.neutral.ghost
+gray500 fg disabled - auto fg.neutral.defaultDisabled
+gray500 fg disabled gradient auto fg.neutral.defaultDisabled
+gray500 bg default - auto bg.neutral.bold
+gray500 bg default gradient auto bg.neutral.bold
+gray500 bg hover - auto bg.neutral.defaultHover
+gray500 bg hover gradient auto bg.neutral.defaultHover
+gray500 bg pressed - auto bg.neutral.defaultPressed
+gray500 bg pressed gradient auto bg.neutral.defaultPressed
+gray600 bg default - auto bg.neutral.default
+gray600 bg default gradient auto bg.neutral.default
+gray600 bg hover - auto bg.neutral.subtleHover
+gray600 bg hover gradient auto bg.neutral.subtleHover
+gray600 bg pressed - auto bg.neutral.subtlePressed
+gray600 bg pressed gradient auto bg.neutral.subtlePressed
+gray600 stroke default - auto stroke.neutral.default
+gray600 stroke default gradient auto stroke.neutral.default
+gray700 fg disabled - auto fg.neutral.ghostDisabled
+gray700 fg disabled gradient auto fg.neutral.ghostDisabled
+gray700 bg default - auto bg.neutral.subtle
+gray700 bg default gradient auto bg.neutral.subtle
+gray700 bg hover - auto bg.neutral.ghostHover
+gray700 bg hover gradient auto bg.neutral.ghostHover
+gray700 bg pressed - auto bg.neutral.ghostPressed
+gray700 bg pressed gradient auto bg.neutral.ghostPressed
+gray700 bg disabled - auto bg.neutral.boldDisabled
+gray700 bg disabled gradient auto bg.neutral.boldDisabled
+gray700 stroke default - auto stroke.neutral.subtle
+gray700 stroke default gradient auto stroke.neutral.subtle
+gray700 stroke disabled - auto stroke.neutral.defaultDisabled
+gray700 stroke disabled gradient auto stroke.neutral.defaultDisabled
+gray800 fg default - decided fg.neutral.inverse c-gray800-fg changed
+gray800 bg default - auto bg.neutral.ghost
+gray800 bg default gradient auto bg.neutral.ghost
+gray800 bg disabled - auto bg.neutral.defaultDisabled
+gray800 bg disabled gradient auto bg.neutral.defaultDisabled
+gray800 stroke default - auto stroke.neutral.ghost
+gray800 stroke default gradient auto stroke.neutral.ghost
+gray900 bg default - auto bg.layer.default
+gray900 bg default gradient auto bg.layer.default
+gray950 fg default - auto fg.neutral.inverse
+gray950 fg default gradient auto fg.neutral.inverse
+gray950 bg default - auto bg.layer.basement
+gray950 bg default gradient auto bg.layer.basement
+black fg default - decided fg.neutral.inverse c-black-fg changed
+blue400 bg default - auto bg.secondary.default
+blue400 bg default gradient auto bg.secondary.default
+blue400 stroke default - auto stroke.secondary.default
+blue400 stroke default gradient auto stroke.secondary.default
+blue500 bg hover - auto bg.secondary.defaultHover
+blue500 bg hover gradient auto bg.secondary.defaultHover
+blue600 fg default - auto fg.information.subtle
+blue600 fg default gradient auto fg.information.subtle
+blue600 bg pressed - auto bg.secondary.defaultPressed
+blue600 bg pressed gradient auto bg.secondary.defaultPressed
+blue900 bg default - auto bg.secondary.subtle
+blue900 bg default gradient auto bg.secondary.subtle
+red100 fg default - auto fg.danger.bold
+red100 fg default gradient auto fg.danger.bold
+red400 fg default - auto fg.danger.default
+red400 fg default gradient auto fg.danger.default
+red400 bg default - auto bg.danger.default
+red400 bg default gradient auto bg.danger.default
+red400 stroke default - auto stroke.danger.default
+red400 stroke default gradient auto stroke.danger.default
+red500 bg hover - auto bg.danger.defaultHover
+red500 bg hover gradient auto bg.danger.defaultHover
+red600 fg default - auto fg.danger.subtle
+red600 fg default gradient auto fg.danger.subtle
+red600 bg pressed - auto bg.danger.defaultPressed
+red600 bg pressed gradient auto bg.danger.defaultPressed
+green100 fg default - auto fg.success.bold
+green100 fg default gradient auto fg.success.bold
+green400 fg default - auto fg.success.default
+green400 fg default gradient auto fg.success.default
+green600 fg default - auto fg.success.subtle
+green600 fg default gradient auto fg.success.subtle
+yellow200 fg default - auto fg.attention.bold
+yellow200 fg default gradient auto fg.attention.bold
+yellow400 fg default - auto fg.attention.default
+yellow400 fg default gradient auto fg.attention.default
+yellow600 fg default - auto fg.attention.subtle
+yellow600 fg default gradient auto fg.attention.subtle
+orange400 fg default - auto fg.brand.default
+orange400 fg default gradient auto fg.brand.default
+orange400 bg default - auto bg.brand.default
+orange400 bg default gradient auto bg.brand.default
+orange400 stroke default - auto stroke.brand.default
+orange400 stroke default gradient auto stroke.brand.default
+orange600 stroke default - auto stroke.brand.subtle
+orange600 stroke default gradient auto stroke.brand.subtle
+orange700 bg default - auto bg.brand.subtle
+orange700 bg default gradient auto bg.brand.subtle
+attention fg default - auto fg.attention.default
+attention fg default gradient auto fg.attention.default
+error fg default - auto fg.danger.default
+error fg default gradient auto fg.danger.default
+error bg default - auto bg.danger.default
+error bg default gradient auto bg.danger.default
+error stroke default - auto stroke.danger.default
+error stroke default gradient auto stroke.danger.default
+background fg default - auto fg.neutral.inverse
+background fg default gradient auto fg.neutral.inverse
+background bg default - auto bg.layer.basement
+background bg default gradient auto bg.layer.basement
+backgroundDimmed bg default - decided bg.dim.default c-backgrounddimmed-bg changed
+secondary fg default - auto fg.brand.default
+secondary fg default gradient auto fg.brand.default
+secondary bg default - auto bg.brand.default
+secondary bg default gradient auto bg.brand.default
+secondary stroke default - auto stroke.brand.default
+secondary stroke default gradient auto stroke.brand.default
+success fg default - decided fg.secondary.default c-success-fg same
+success bg default - auto bg.secondary.default
+success bg default gradient auto bg.secondary.default
+success stroke default - auto stroke.secondary.default
+success stroke default gradient auto stroke.secondary.default
+information fg default - auto fg.success.default
+information fg default gradient auto fg.success.default
+orangeAlpha200 bg default - decided bg.brand.ghost c-orangealpha200-bg changed
+orangeAlpha300 bg default - decided bg.brand.ghost c-orangealpha300-bg changed
+blueAlpha200 bg default - decided bg.secondary.subtle c-bluealpha200-bg changed
+grayAlpha800 bg default - decided bg.dim.default c-grayalpha800-bg changed
