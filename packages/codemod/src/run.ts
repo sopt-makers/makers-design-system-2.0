@@ -14,7 +14,7 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import pkg from "../package.json" with { type: "json" };
 import type { FileRecord } from "./core/report.ts";
-import { STATUS_LABEL, STATUSES, type Status } from "./core/site.ts";
+import { REASON_LABEL, STATUSES, type Status } from "./core/site.ts";
 import {
   collectRules,
   type LoadedRule,
@@ -32,6 +32,9 @@ export const JSCODESHIFT_ARGS = [
   "--ignore-pattern=**/*.d.ts",
   "--ignore-pattern=**/node_modules/**",
 ];
+
+/** 터미널에 파일:줄로 보여 주는 undecided, manual 최대 개수 */
+const SHOWN = 5;
 
 type RuleRun = {
   rule: string;
@@ -140,33 +143,103 @@ export const runToken = (
     STATUSES.map((s) => [s, items.filter((i) => i.status === s).length]),
   ) as Record<Status, number>;
 
-  // 터미널 요약: 옵션과 관계없이 항상
-  const lines = [
-    `mds-migrate token ${targetArg}${options.dry ? " (--dry: 소스를 쓰지 않음)" : ""}`,
-    ...runs.map(
-      (r) =>
-        `  ${r.rule}: 파일 ${r.processed}개 처리, ${r.changed}개 ${options.dry ? "변경 예정" : "변경"}`,
-    ),
-    ...STATUSES.map(
-      (s) =>
-        `  ${s.padEnd(10)} ${String(summary[s]).padStart(5)}  ${STATUS_LABEL[s]}`,
-    ),
-  ];
+  // 터미널 요약: 옵션과 관계없이 항상. 색은 터미널이고 NO_COLOR가 없을 때만
+  const color = process.stdout.isTTY && !process.env.NO_COLOR;
+  const paint = (code: number, text: string) =>
+    color ? `\x1b[${code}m${text}\x1b[0m` : text;
+  const green = (t: string) => paint(32, t);
+  const yellow = (t: string) => paint(33, t);
+  const red = (t: string) => paint(31, t);
+  const dim = (t: string) => paint(2, t);
+
+  const total = items.length;
+  const pct = (n: number) => (total ? Math.round((n / total) * 100) : 0);
+  const done = summary.auto + summary.decided;
+  const row = (icon: string, label: string, n: number) =>
+    `  ${icon} ${label}  ${String(n).padStart(4)}건  ${String(pct(n)).padStart(3)}%`;
   const changed = items.filter(
     (i) => i.status === "decided" && i.value === "changed",
   );
-  if (changed.length)
-    lines.push(`  값이 바뀌는 decided: ${changed.length}건 (화면 확인 필요)`);
-  const reasons = new Map<string, number>();
-  for (const i of items) {
-    if (i.status === "undecided" || i.status === "manual") {
-      const key = `${i.status} ${i.reason}`;
-      reasons.set(key, (reasons.get(key) ?? 0) + 1);
+  const lines = [
+    `mds-migrate token ${targetArg}${options.dry ? dim("  (--dry: 파일은 바뀌지 않음)") : ""}`,
+    "",
+    "규칙별 파일 처리",
+    ...runs.map(
+      (r) =>
+        `  ${r.rule}  검사한 파일 ${r.processed}개 · ${options.dry ? "변경 예정 파일" : "변경한 파일"} ${r.changed}개`,
+    ),
+    "",
+    green(row("✔", "자동으로 변환된 항목", done)),
+    yellow(row("?", "디자이너가 결정할 항목", summary.undecided)),
+    red(row("⚠", "직접 확인할 항목", summary.manual)),
+    dim("  ──────────────────────"),
+    `    합계  ${String(total).padStart(4)}건`,
+  ];
+
+  if (done) {
+    lines.push("", green("✔ 변환됨"));
+    lines.push(
+      `    자동 ${summary.auto}건 · 디자이너 결정대로 ${summary.decided}건`,
+    );
+    if (changed.length)
+      lines.push(
+        `    ⚠ 이 중 ${changed.length}건은 화면 색이 바뀌어요. 눈으로 확인하세요`,
+      );
+  }
+
+  // 사람이 처리할 사유: status별로 묶고 건수 많은 순, 위 3개만
+  const sections = [
+    ["undecided", "?", "디자이너 결정 필요", yellow],
+    ["manual", "⚠", "직접 고쳐야 함", red],
+  ] as const;
+  for (const [status, icon, title, tint] of sections) {
+    const count = new Map<string, number>();
+    for (const i of items) {
+      if (i.status === status)
+        count.set(i.reason, (count.get(i.reason) ?? 0) + 1);
+    }
+    if (count.size === 0) continue;
+    const sorted = [...count].sort((a, b) => b[1] - a[1]);
+    lines.push("", tint(`${icon} ${title} (${summary[status]}건)`));
+    for (const [reason, n] of sorted.slice(0, 3)) {
+      lines.push(
+        `  ${String(n).padStart(4)}건  ${REASON_LABEL[reason as keyof typeof REASON_LABEL]}`,
+      );
+    }
+    const rest = sorted.slice(3).reduce((sum, [, n]) => sum + n, 0);
+    if (rest) lines.push(`  ${String(rest).padStart(4)}건  그 외`);
+  }
+
+  // stitches.config의 `...colors`는 마지막에 손으로 지우는 줄이라 목록에서 뺀다
+  const todo = items
+    .filter(
+      (i) =>
+        (i.status === "undecided" || i.status === "manual") &&
+        i.v1 !== "colors",
+    )
+    .sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
+  if (todo.length) {
+    lines.push(
+      "",
+      `확인할 곳 (${todo.length}건 중 ${Math.min(SHOWN, todo.length)}건)`,
+    );
+    for (const i of todo.slice(0, SHOWN)) {
+      const tag = i.status === "undecided" ? "결정 필요" : "직접 수정";
+      lines.push(`    ${i.file}:${i.line}  ${i.v1}  ${dim(tag)}`);
     }
   }
-  for (const [key, n] of [...reasons].sort((a, b) => b[1] - a[1])) {
-    lines.push(`    ${key} ${n}`);
-  }
+
+  const next = [
+    ...(options.report
+      ? []
+      : [
+          `--report 파일.json 으로 ${summary.undecided + summary.manual}건 전체 목록 저장`,
+        ]),
+    ...(options.dry ? [`--dry 빼고 실행하면 변환 ${done}건이 적용돼요`] : []),
+  ];
+  if (next.length)
+    lines.push("", "다음 단계", ...next.map((n, k) => `    ${k + 1}. ${n}`));
+  lines.push("", dim("var(--colors-*)와 hex 값은 이 도구가 보지 않아요"));
 
   // 실패: 규칙 오류(exit≠0), 파일별 오류, 처리 수와 기록 수 불일치(로드 실패, 워커 급사)
   const failures = runs.flatMap((r) => [

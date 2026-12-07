@@ -44,6 +44,24 @@ export const STATUS_LABEL: Record<Status, string> = {
   manual: "코드 직접 확인",
 };
 
+/** 터미널 요약에 보이는 사유 설명 (undecided, manual) */
+export const REASON_LABEL: Record<
+  Extract<Verdict, { status: "undecided" | "manual" }>["reason"],
+  string
+> = {
+  "many-candidates": "같은 값의 v2 색이 여러 개라 고를 수 없어요",
+  "no-candidate": "이 용도·상태에 맞는 같은 값의 v2 색이 없어요",
+  "no-counterpart": "v2에 같은 값의 색이 전혀 없어요",
+  "unknown-token": "v1에 없는 색 이름이에요",
+  "unknown-property": "색 속성이 아니거나 속성을 찾지 못했어요",
+  "ambiguous-property": "fill, box-shadow처럼 용도를 정할 수 없는 속성이에요",
+  "mixed-state": "셀렉터에 상태(hover 등)가 둘 이상 섞여 있어요",
+  dynamic: "colors[key]처럼 키가 동적이라 읽을 수 없어요",
+  indirect: "변수나 함수 인자를 거쳐서 읽을 수 없어요",
+  conditional: "삼항·논리식 안이라 바꾸지 않았어요",
+  "unsupported-position": "JSX prop, 기본 인자 등 스타일 밖에 쓰였어요",
+};
+
 export type Verdict =
   | { status: "auto"; reason: "same-value"; v2: string }
   | {
