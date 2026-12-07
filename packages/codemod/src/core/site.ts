@@ -36,14 +36,6 @@ export type Site = {
 export const STATUSES = ["auto", "decided", "undecided", "manual"] as const;
 export type Status = (typeof STATUSES)[number];
 
-/** 터미널 요약에 보이는 이름: 다음에 누가 무엇을 하나 */
-export const STATUS_LABEL: Record<Status, string> = {
-  auto: "자동 변환",
-  decided: "디자이너 결정대로 변환",
-  undecided: "디자이너 결정 필요",
-  manual: "코드 직접 확인",
-};
-
 /** 터미널 요약에 보이는 사유 설명 (undecided, manual) */
 export const REASON_LABEL: Record<
   Extract<Verdict, { status: "undecided" | "manual" }>["reason"],
