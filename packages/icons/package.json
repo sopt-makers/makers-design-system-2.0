@@ -2,6 +2,11 @@
   "name": "@sopt-mds/icons",
   "version": "0.2.0",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sopt-makers/makers-design-system-2.0.git",
+    "directory": "packages/icons"
+  },
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
