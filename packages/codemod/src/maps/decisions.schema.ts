@@ -1,0 +1,114 @@
+// decisions.json(디자이너 결정)의 형식. classify가 런타임에 이 스키마로 검증한다.
+// design-tokens를 import하지 않는다(CLI 번들에 들어가도 되도록).
+import { z } from "zod";
+
+export const TYPO_ATTRS = [
+  "fontWeight",
+  "fontSize",
+  "lineHeight",
+  "letterSpacing",
+] as const;
+
+const common = {
+  id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+  /** 디자이너 질문 번호 */
+  source: z.string().regex(/^Q\d+$/),
+  note: z.string().optional(),
+};
+/** 실제 픽셀 값이 그대로인지(same) 바뀌는지(changed) */
+const value = z.enum(["same", "changed"]);
+
+/** 맵과 같은 정규화 형식: 대문자 6자리 hex 또는 공백 없는 rgba(r,g,b,a) */
+const normalizedColor = z
+  .string()
+  .regex(/^(#[0-9A-F]{6}|rgba\(\d{1,3},\d{1,3},\d{1,3},(0|1|0?\.\d+)\))$/);
+
+const colorDecision = z.discriminatedUnion("kind", [
+  /** from 값을 to 값과 같은 값으로 본다(Q1). 정확히 같은 값만 대상이다 */
+  z.strictObject({
+    ...common,
+    kind: z.literal("equivalence"),
+    from: normalizedColor,
+    to: normalizedColor,
+    value,
+  }),
+  /** v1 토큰을 조건(용도, 문맥)에서 v2 토큰으로 바꾼다 */
+  z.strictObject({
+    ...common,
+    kind: z.literal("token"),
+    v1: z.string(),
+    when: z.strictObject({
+      usage: z.enum(["fg", "bg", "stroke"]),
+      context: z.enum(["gradient"]).optional(),
+    }),
+    v2: z.string(),
+    value,
+  }),
+]);
+
+/** 속성 하나를 바꾸는 규칙. 적용 뒤 4개 속성이 v2 스타일과 정확히 같을 때만 decision이다 */
+const typographyDecision = z.strictObject({
+  ...common,
+  kind: z.literal("attribute"),
+  attribute: z.enum(TYPO_ATTRS),
+  from: z.number(),
+  to: z.number(),
+  value,
+});
+
+const iconDecision = z.discriminatedUnion("kind", [
+  z.strictObject({
+    ...common,
+    kind: z.literal("style"),
+    to: z.literal("Outlined"),
+  }),
+  z.strictObject({
+    ...common,
+    kind: z.literal("rename"),
+    v1: z.string(),
+    v2: z.string(),
+  }),
+]);
+
+const dupes = (keys: string[]) =>
+  keys.filter((key, i) => keys.indexOf(key) !== i);
+
+export const decisionsSchema = z
+  .strictObject({
+    color: z.array(colorDecision),
+    typography: z.array(typographyDecision),
+    icon: z.array(iconDecision),
+    notes: z.array(z.string()),
+  })
+  .superRefine((d, ctx) => {
+    const issue = (message: string) =>
+      ctx.addIssue({ code: "custom", message });
+    const ids = [...d.color, ...d.typography, ...d.icon].map((x) => x.id);
+    for (const id of dupes(ids)) issue(`id 중복: ${id}`);
+    // classify가 (v1, usage, context) 한 번 조회로 결정을 찾을 수 있어야 한다
+    const tokenKeys = d.color.flatMap((x) =>
+      x.kind === "token"
+        ? [`${x.v1}|${x.when.usage}|${x.when.context ?? ""}`]
+        : [],
+    );
+    for (const key of dupes(tokenKeys)) issue(`같은 조건의 결정 중복: ${key}`);
+    const equivFrom = d.color.flatMap((x) =>
+      x.kind === "equivalence" ? [x.from] : [],
+    );
+    for (const key of dupes(equivFrom)) issue(`equivalence from 중복: ${key}`);
+    // 속성 규칙은 한꺼번에 적용한다. 같은 (속성, from)이 둘이거나
+    // 한 규칙의 to가 다른 규칙의 from이면 적용 순서가 결과를 바꾸므로 막는다
+    const ruleKeys = d.typography.map((x) => `${x.attribute}|${x.from}`);
+    for (const key of dupes(ruleKeys)) issue(`속성 규칙 중복: ${key}`);
+    for (const x of d.typography) {
+      if (ruleKeys.includes(`${x.attribute}|${x.to}`)) {
+        issue(`속성 규칙이 이어진다: ${x.id}`);
+      }
+    }
+    const renames = d.icon.flatMap((x) => (x.kind === "rename" ? [x.v1] : []));
+    for (const key of dupes(renames)) issue(`아이콘 rename 중복: ${key}`);
+  });
+
+export type Decisions = z.infer<typeof decisionsSchema>;
+export type ColorDecision = Decisions["color"][number];
+export type TypographyDecision = Decisions["typography"][number];

@@ -2,6 +2,11 @@
   "name": "@sopt-mds/design-tokens",
   "version": "1.0.7",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sopt-makers/makers-design-system-2.0.git",
+    "directory": "packages/design-tokens"
+  },
   "sideEffects": [
     "*.css"
   ],

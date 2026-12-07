@@ -1,0 +1,188 @@
+{
+  "color": [
+    {
+      "id": "c-white-eq",
+      "source": "Q1",
+      "kind": "equivalence",
+      "from": "#FFFFFF",
+      "to": "#FCFCFC",
+      "value": "changed",
+      "note": "디자이너는 같은 값으로 본다. 실제 픽셀 값은 다르다. #000000은 대상이 아니다"
+    },
+    {
+      "id": "c-gray800-fg",
+      "source": "Q2",
+      "kind": "token",
+      "v1": "gray800",
+      "when": { "usage": "fg" },
+      "v2": "fg.neutral.inverse",
+      "value": "changed"
+    },
+    {
+      "id": "c-black-fg",
+      "source": "Q2",
+      "kind": "token",
+      "v1": "black",
+      "when": { "usage": "fg" },
+      "v2": "fg.neutral.inverse",
+      "value": "changed"
+    },
+    {
+      "id": "c-gray400-fg",
+      "source": "Q3",
+      "kind": "token",
+      "v1": "gray400",
+      "when": { "usage": "fg" },
+      "v2": "fg.neutral.subtle",
+      "value": "changed"
+    },
+    {
+      "id": "c-gray200-fg",
+      "source": "Q3",
+      "kind": "token",
+      "v1": "gray200",
+      "when": { "usage": "fg" },
+      "v2": "fg.neutral.default",
+      "value": "changed"
+    },
+    {
+      "id": "c-gray50-fg",
+      "source": "Q3",
+      "kind": "token",
+      "v1": "gray50",
+      "when": { "usage": "fg" },
+      "v2": "fg.neutral.bold",
+      "value": "changed"
+    },
+    {
+      "id": "c-success-fg",
+      "source": "Q4",
+      "kind": "token",
+      "v1": "success",
+      "when": { "usage": "fg" },
+      "v2": "fg.secondary.default",
+      "value": "same",
+      "note": "success 이름에만 적용한다. 같은 값인 blue400 글자는 fg.secondary.default와 fg.information.default 중 미결"
+    },
+    {
+      "id": "c-orangealpha200-bg",
+      "source": "Q6",
+      "kind": "token",
+      "v1": "orangeAlpha200",
+      "when": { "usage": "bg" },
+      "v2": "bg.brand.ghost",
+      "value": "changed",
+      "note": "반투명에서 불투명으로 바뀐다"
+    },
+    {
+      "id": "c-orangealpha300-bg",
+      "source": "Q6",
+      "kind": "token",
+      "v1": "orangeAlpha300",
+      "when": { "usage": "bg" },
+      "v2": "bg.brand.ghost",
+      "value": "changed",
+      "note": "반투명에서 불투명으로 바뀐다"
+    },
+    {
+      "id": "c-bluealpha200-bg",
+      "source": "Q6",
+      "kind": "token",
+      "v1": "blueAlpha200",
+      "when": { "usage": "bg" },
+      "v2": "bg.secondary.subtle",
+      "value": "changed"
+    },
+    {
+      "id": "c-backgrounddimmed-bg",
+      "source": "Q6",
+      "kind": "token",
+      "v1": "backgroundDimmed",
+      "when": { "usage": "bg" },
+      "v2": "bg.dim.default",
+      "value": "changed",
+      "note": "rgba(15,15,18,0.8) → rgba(15,16,18,0.8)"
+    },
+    {
+      "id": "c-grayalpha800-bg",
+      "source": "Q6",
+      "kind": "token",
+      "v1": "grayAlpha800",
+      "when": { "usage": "bg" },
+      "v2": "bg.dim.default",
+      "value": "changed",
+      "note": "backgroundDimmed와 같은 값의 이름"
+    },
+    {
+      "id": "c-gray900-gradient",
+      "source": "Q6",
+      "kind": "token",
+      "v1": "gray900",
+      "when": { "usage": "bg", "context": "gradient" },
+      "v2": "bg.layer.default",
+      "value": "same"
+    },
+    {
+      "id": "c-gray800-gradient",
+      "source": "Q6",
+      "kind": "token",
+      "v1": "gray800",
+      "when": { "usage": "bg", "context": "gradient" },
+      "v2": "bg.neutral.ghost",
+      "value": "same",
+      "note": "같은 값 후보가 여럿이라 그라데이션 안에서만 쓴다"
+    }
+  ],
+  "typography": [
+    {
+      "id": "t-weight-500",
+      "source": "Q8",
+      "kind": "attribute",
+      "attribute": "fontWeight",
+      "from": 500,
+      "to": 400,
+      "value": "changed"
+    },
+    {
+      "id": "t-size-13",
+      "source": "Q9",
+      "kind": "attribute",
+      "attribute": "fontSize",
+      "from": 13,
+      "to": 14,
+      "value": "changed",
+      "note": "값이 달라지는 것을 승인함. 어색한 곳은 적용 후 따로 고친다"
+    },
+    {
+      "id": "t-size-11",
+      "source": "Q9",
+      "kind": "attribute",
+      "attribute": "fontSize",
+      "from": 11,
+      "to": 12,
+      "value": "changed",
+      "note": "값이 달라지는 것을 승인함. 어색한 곳은 적용 후 따로 고친다"
+    }
+  ],
+  "icon": [
+    { "id": "i-outlined", "source": "Q10", "kind": "style", "to": "Outlined" },
+    {
+      "id": "i-message-square",
+      "source": "Q12",
+      "kind": "rename",
+      "v1": "IconMessageSquare",
+      "v2": "IconMessageOutlined"
+    },
+    {
+      "id": "i-birthday-secondary",
+      "source": "Q12",
+      "kind": "rename",
+      "v1": "IconBirthdaySecondary",
+      "v2": "IconBirthOutlined"
+    }
+  ],
+  "notes": [
+    "Q5 hover 규칙(기본 배경 토큰과 짝이 되는 hover 토큰)은 판정 규칙이라 classify에서 구현한다",
+    "미결: grayAlpha700, gray700/gray600 글자의 용도, 제목 스타일 6종(Q11), blue400 글자(fg.secondary.default와 fg.information.default가 같은 값)"
+  ]
+}
