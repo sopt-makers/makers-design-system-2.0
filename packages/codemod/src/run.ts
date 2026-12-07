@@ -113,7 +113,19 @@ export const runToken = (
 
   const dir = statSync(target).isDirectory() ? target : dirname(target);
   const root = git(dir, "rev-parse", "--show-toplevel") ?? process.cwd();
-  const runs = rules.map((rule) => runRule(rule, target, options.dry));
+  // 규칙마다 오래 걸릴 수 있어 진행 상황을 stderr로 알린다 (터미널일 때만)
+  const progress = process.stderr.isTTY;
+  const runs = rules.map((rule, i) => {
+    const step = `[${i + 1}/${rules.length}] ${rule.name}`;
+    if (progress) process.stderr.write(`${step} 실행 중...\n`);
+    const start = Date.now();
+    const run = runRule(rule, target, options.dry);
+    if (progress)
+      process.stderr.write(
+        `${step} 완료 (${((Date.now() - start) / 1000).toFixed(1)}초)\n`,
+      );
+    return run;
+  });
 
   const items = runs.flatMap((r) =>
     r.records.flatMap((rec) =>
