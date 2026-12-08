@@ -5,6 +5,7 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  rmSync,
   readFileSync,
   statSync,
   writeFileSync,
@@ -47,7 +48,20 @@ type RuleRun = {
 };
 
 const runRule = (rule: LoadedRule, target: string, dry: boolean): RuleRun => {
-  const log = join(mkdtempSync(join(tmpdir(), "mds-migrate-")), "items.jsonl");
+  const dir = mkdtempSync(join(tmpdir(), "mds-migrate-"));
+  try {
+    return runRuleIn(rule, target, dry, join(dir, "items.jsonl"));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+};
+
+const runRuleIn = (
+  rule: LoadedRule,
+  target: string,
+  dry: boolean,
+  log: string,
+): RuleRun => {
   const child = spawnSync(
     process.execPath,
     [
