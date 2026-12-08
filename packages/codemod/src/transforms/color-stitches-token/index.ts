@@ -25,7 +25,8 @@ export const description =
   "stitches 테마 토큰 문자열('$gray10')을 v2 colors 값으로 바꿔요";
 
 const RULE = "color-stitches-token";
-const TOKEN = /\$([A-Za-z][\w-]*)/g;
+// $$name(지역 토큰)과 $scale$name의 두 번째 $는 토큰이 아니다
+const TOKEN = /(?<![\w$-])\$([A-Za-z][\w-]*)/g;
 const HAS_TOKEN = /\$[A-Za-z]/;
 
 type AnyNode = { type: string; [key: string]: unknown };

@@ -18,3 +18,8 @@ export const Label = styled("span", {
   backgroundColor: "$orangeAlpha100",
   padding: "$4 $8",
 });
+
+export const Scoped = styled("div", {
+  color: "$$gray10",
+  borderColor: "$colors$gray600",
+});
