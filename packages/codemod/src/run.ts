@@ -215,7 +215,7 @@ export const runToken = (
     .filter(
       (i) =>
         (i.status === "undecided" || i.status === "manual") &&
-        i.v1 !== "colors",
+        !(i.v1 === "colors" && /(^|\/)stitches\.config\.[jt]sx?$/.test(i.file)),
     )
     .sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
   if (todo.length) {
