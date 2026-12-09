@@ -9,6 +9,7 @@ import {
   renderTokenMap,
   stateOf,
 } from "../src/maps/build.ts";
+import { classify } from "../src/core/classify.ts";
 import decisionsJson from "../src/maps/decisions.json";
 import { decisionsSchema } from "../src/maps/decisions.schema.ts";
 
@@ -113,19 +114,16 @@ describe("decisions.json", () => {
   const v2Values = new Set(map.color.v2.map((t) => t.value));
   const label = (same: boolean) => (same ? "same" : "changed");
 
-  // 결정은 auto가 없는 곳을 채운다. 문맥 없는 결정이 auto 대상(같은 값 후보 1개)과 겹치면 실패한다
+  // 결정은 auto가 없는 곳을 채운다. 문맥 없는 결정은 기본 상태에서 classify가 실제로 그 결정을 골라야 한다.
+  // auto(값·용도·상태가 맞는 같은 값 후보 1개)가 먼저 잡으면 실패한다
   it("문맥 없는 token 결정이 auto와 겹치지 않는다", () => {
     for (const d of decisions.color) {
       if (d.kind !== "token" || d.when.context) continue;
-      const candidates = (
-        map.color.v1 as Record<string, { candidates: string[] }>
-      )[d.v1]?.candidates.filter(
-        (c) => v2Colors.get(c)?.usage === d.when.usage,
-      );
+      const r = classify({ v1: d.v1, usage: d.when.usage, state: "default" });
       expect(
-        candidates?.length,
+        r.status === "decided" && r.decisionId,
         `auto와 겹치는 결정: ${d.id}. 이 결정이 정말 필요한지 확인하세요`,
-      ).not.toBe(1);
+      ).toBe(d.id);
     }
   });
 
