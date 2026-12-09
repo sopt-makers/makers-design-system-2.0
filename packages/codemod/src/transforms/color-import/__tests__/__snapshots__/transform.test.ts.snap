@@ -1,5 +1,18 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`conditional 판정 1`] = `
+[
+  "6 gray10 auto same-value fg.neutral.bold",
+  "6 gray500 auto same-value fg.neutral.ghost",
+  "7 gray700 auto same-value bg.neutral.subtle",
+  "8 gray600 auto same-value stroke.neutral.default",
+  "9 gray10 manual conditional",
+  "13 gray10 auto same-value fg.neutral.bold",
+  "16 gray10 manual unsupported-position",
+  "16 gray400 manual unsupported-position",
+]
+`;
+
 exports[`emotion-object 판정 1`] = `
 [
   "8 gray10 auto same-value fg.neutral.bold",
@@ -22,8 +35,8 @@ exports[`emotion-template 판정 1`] = `
   "16 gray400 decided decision fg.neutral.subtle c-gray400-fg changed",
   "17 orangeAlpha100 undecided no-counterpart",
   "18 gray800 manual ambiguous-property",
-  "19 gray10 manual conditional",
-  "19 gray500 manual conditional",
+  "19 gray10 auto same-value fg.neutral.bold",
+  "19 gray500 auto same-value fg.neutral.ghost",
 ]
 `;
 

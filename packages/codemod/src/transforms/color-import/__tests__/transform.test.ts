@@ -4,6 +4,11 @@ import { brief, itemsOf, statuses } from "../../../../test/fixture-report.ts";
 import * as rule from "../index.ts";
 
 const FIXTURES = ["emotion-template", "emotion-object", "stitches-object"];
+const CONDITIONAL = "conditional";
+defineTest(import.meta.dirname, "index.ts", null, CONDITIONAL, { parser: "tsx" });
+it("conditional 판정", () => {
+  expect(brief(itemsOf(rule, import.meta.dirname, CONDITIONAL))).toMatchSnapshot();
+});
 const IMPORT_FIXTURES = [
   "imports-partial",
   "imports-existing-v2",

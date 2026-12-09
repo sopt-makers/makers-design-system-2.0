@@ -98,10 +98,10 @@ describe("mds-migrate token", () => {
       ]),
     );
     expect(json.summary).toEqual({
-      auto: 7,
+      auto: 9,
       decided: 3,
       undecided: 2,
-      manual: 4,
+      manual: 2,
     });
     // .d.ts와 node_modules는 처리하지 않는다
     const files = [...new Set(json.items.map((i: { file: string }) => i.file))];

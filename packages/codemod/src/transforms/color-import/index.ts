@@ -42,7 +42,31 @@ const fromProperty = (prop: string, extra: Position = {}): Position => {
 };
 
 /** 값이 놓인 자리에서 용도, 상태, 문맥을 읽는다 */
-const positionOf = (path: ASTPath<MemberExpression>): Position => {
+const positionOf = (start: ASTPath<MemberExpression>): Position => {
+  // 삼항·논리식의 값 쪽(조건 쪽 제외)이면 식 전체가 놓인 자리로 올라간다
+  let path: ASTPath = start;
+  for (;;) {
+    const p = path.parent.node as AnyNode;
+    const isBranch =
+      (p.type === "ConditionalExpression" && p.test !== path.node) ||
+      (p.type === "LogicalExpression" &&
+        (p.operator !== "&&" || p.right === path.node));
+    if (!isBranch) break;
+    path = path.parent;
+  }
+  // 템플릿 보간의 화살표 함수 `${(p) => ...}`는 함수가 놓인 자리로 본다
+  const fn = path.parent.node as AnyNode;
+  if (
+    fn.type === "ArrowFunctionExpression" &&
+    fn.body === path.node &&
+    (path.parent.parent.node as AnyNode).type === "TemplateLiteral"
+  ) {
+    path = path.parent;
+  }
+  return positionAt(path);
+};
+
+const positionAt = (path: ASTPath): Position => {
   const parent = path.parent.node as AnyNode;
   const node = path.node;
 

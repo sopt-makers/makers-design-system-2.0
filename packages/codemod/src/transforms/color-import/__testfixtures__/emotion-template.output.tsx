@@ -17,5 +17,5 @@ export const box = css`
   color: ${mdsColors.fg.neutral.subtle};
   background-color: ${colors.orangeAlpha100};
   box-shadow: 0 0 4px ${colors.gray800};
-  color: ${(p: { on: boolean }) => (p.on ? colors.gray10 : colors.gray500)};
+  color: ${(p: { on: boolean }) => (p.on ? mdsColors.fg.neutral.bold : mdsColors.fg.neutral.ghost)};
 `;
