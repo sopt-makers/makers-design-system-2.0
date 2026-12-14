@@ -15,3 +15,4 @@
 - [002 테스트 러너](./002-test-runner.md)
 - [003 이름, 위치, 배포](./003-package-name.md)
 - [004 토큰 맵과 디자이너 결정 파일 형식](./004-token-map-and-decisions.md)
+- [006 컴포넌트 맵과 디자이너 결정 파일 형식](./006-component-map-and-decisions.md)
