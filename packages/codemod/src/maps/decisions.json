@@ -181,6 +181,7 @@
       "v2": "IconBirthOutlined"
     }
   ],
+  "component": [],
   "notes": [
     "Q5 hover 규칙(기본 배경 토큰과 짝이 되는 hover 토큰)은 판정 규칙이라 classify에서 구현한다",
     "미결: grayAlpha700, gray700/gray600 글자의 용도, 제목 스타일 6종(Q11), blue400 글자(fg.secondary.default와 fg.information.default가 같은 값)"
