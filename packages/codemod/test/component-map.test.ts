@@ -70,7 +70,7 @@ describe("v1 참조가 스냅샷에 있다", () => {
 it("디자이너 결정이 맵과 겹치지 않는다", () => {
   const overlaps = componentDecisions.flatMap((d) => {
     const entry = componentMap.components[d.component];
-    if (!entry || "manual" in entry) return [d.id];
+    if (!entry || !("props" in entry)) return [d.id];
     const p = entry.props[d.prop];
     if (!p) return [];
     if ("manual" in p || !p.values) return [d.id];
@@ -98,7 +98,7 @@ describe("v2 대상이 @sopt-mds/ui 타입을 통과한다", () => {
     element: boolean | undefined,
     label: string,
   ) => {
-    if (!to) return;
+    if (!to || to === "keep-v1") return;
     const P = `React.ComponentProps<typeof ${component}>`;
     checks.push({
       label,
@@ -119,7 +119,7 @@ describe("v2 대상이 @sopt-mds/ui 타입을 통과한다", () => {
   };
 
   for (const [name, entry] of entries) {
-    if ("manual" in entry) continue;
+    if (!("props" in entry)) continue;
     const v2 = entry.to ?? name;
     v2Names.add(v2);
     for (const [prop, p] of Object.entries(entry.props)) {
@@ -192,9 +192,11 @@ it("판정 표", async () => {
   const show = (to: PropTarget) =>
     to === null
       ? "(지움)"
-      : to.value === undefined
-        ? to.prop
-        : `${to.prop}=${to.value}`;
+      : to === "keep-v1"
+        ? "(v1 유지)"
+        : to.value === undefined
+          ? to.prop
+          : `${to.prop}=${to.value}`;
   const cell = (r: PropLookup) => {
     if (r.status === "auto")
       return `auto       ${show(r.to)}${r.element ? " (요소로 감쌈)" : ""}`;
@@ -211,7 +213,9 @@ it("판정 표", async () => {
       rows.push(
         c.status === "manual"
           ? `${name}  manual  ${c.reason}${c.note ? `  ${c.note}` : ""}`
-          : `${name}  undecided  v2 대응 컴포넌트 없음`,
+          : c.status === "keep"
+            ? `${name}  keep  ${c.note ?? ""}`.trimEnd()
+            : `${name}  undecided  v2 대응 컴포넌트 없음`,
       );
       continue;
     }
@@ -259,6 +263,7 @@ describe("decisions.json component 스키마", () => {
       parse([
         { ...base, from: "white" },
         { ...base, id: "x-b", prop: "rounded", to: null },
+        { ...base, id: "x-c", prop: "variant", to: "keep-v1" },
       ]),
     ).toBe(true);
   });

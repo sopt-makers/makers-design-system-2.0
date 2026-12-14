@@ -1,9 +1,9 @@
-BottomAddon  undecided  v2 대응 컴포넌트 없음
-BottomSheetActionButton  undecided  v2 대응 컴포넌트 없음
-BottomSheetBody  undecided  v2 대응 컴포넌트 없음
-BottomSheetContent  undecided  v2 대응 컴포넌트 없음
-BottomSheetRoot  undecided  v2 대응 컴포넌트 없음
-BottomSheetTrigger  undecided  v2 대응 컴포넌트 없음
+BottomAddon  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+BottomSheetActionButton  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+BottomSheetBody  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+BottomSheetContent  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+BottomSheetRoot  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+BottomSheetTrigger  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
 Button → ActionButton
   children               auto       children
   className              auto       className
@@ -48,9 +48,9 @@ desktopVariables  manual  other  CSS 변수 객체. 글자 토큰으로 옮긴�
 Dialog  manual  compound  isOpen/onClose → open/onOpenChange, Footer → Actions로 구조가 바뀐다
 DialogContext  manual  hook
 DialogProvider  manual  hook  v2 Dialog는 Provider 없이 open 상태로 연다
-FieldBox  undecided  v2 대응 컴포넌트 없음
-FieldBoxErrorMessage  undecided  v2 대응 컴포넌트 없음
-FieldBoxLabel  undecided  v2 대응 컴포넌트 없음
+FieldBox  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+FieldBoxErrorMessage  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+FieldBoxLabel  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
 mobileVariables  manual  other  CSS 변수 객체. 글자 토큰으로 옮긴다
 Radio
   label                  auto       label
@@ -66,7 +66,7 @@ SearchField
   disableEnterSubmit     manual     logic  v2에 없음. Enter 처리는 onKeyDown으로 제품 코드에서 한다
 Select  manual  compound  v2 Select(#109)로 옮긴다. options 배열이 Select.Item 하위 컴포넌트로 바뀐다
 SelectV2  manual  compound  v2 Select(#109)로 옮긴다. 하위 구성(Root, Trigger, TriggerContent, Menu, MenuItem)이 Select, Trigger, Menu, Item으로 바뀌고 visibleOptions는 maxHeight가 된다
-Skeleton  undecided  v2 대응 컴포넌트 없음
+Skeleton  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
 Tab  manual  compound  tabItems 배열이 v2 Tabs의 하위 컴포넌트로 바뀐다
 Tag
   children               auto       children
@@ -111,8 +111,8 @@ ToastProvider  manual  hook  v2는 SnackBarProvider
 Toggle
   size=lg                auto       size=large  (v1 기본값: 생략한 요소에도 prop을 씀)
   size=sm                auto       size=small
-Tooltip  undecided  v2 대응 컴포넌트 없음
-TopAddon  undecided  v2 대응 컴포넌트 없음
+Tooltip  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+TopAddon  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
 useDialog  manual  hook  v2 Dialog는 open 상태로 연다
-UserMention  undecided  v2 대응 컴포넌트 없음
+UserMention  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
 useToast  manual  hook  v2는 useSnackBar

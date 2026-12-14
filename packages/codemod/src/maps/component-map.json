@@ -299,6 +299,58 @@
     "Select": {
       "manual": "compound",
       "note": "v2 Select(#109)로 옮긴다. options 배열이 Select.Item 하위 컴포넌트로 바뀐다"
+    },
+    "Skeleton": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "Tooltip": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "UserMention": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "FieldBox": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "FieldBoxLabel": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "FieldBoxErrorMessage": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "TopAddon": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "BottomAddon": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "BottomSheetRoot": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "BottomSheetTrigger": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "BottomSheetContent": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "BottomSheetBody": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "BottomSheetActionButton": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
     }
   }
 }

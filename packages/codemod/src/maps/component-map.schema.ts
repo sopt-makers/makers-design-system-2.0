@@ -29,6 +29,9 @@ const prop = z.union([
   manual,
 ]);
 
+/** v2에 대응이 없어 v1을 그대로 쓴다. 도구는 바꾸지 않고 v1 유지로 보고한다 */
+const keep = z.strictObject({ keep: z.literal(true), note });
+
 const component = z.union([
   z.strictObject({
     /** v2 컴포넌트 이름. 없으면 같은 이름 */
@@ -40,6 +43,7 @@ const component = z.union([
     note,
   }),
   manual,
+  keep,
 ]);
 
 export const componentMapSchema = z.strictObject({

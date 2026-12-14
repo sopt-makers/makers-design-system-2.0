@@ -2,6 +2,7 @@
 // (1) component-map.json에 있으면 auto(manual로 적은 것은 manual)
 // (2) 없으면 조건이 맞는 디자이너 결정(decided)
 // (3) 둘 다 없으면 undecided
+// v2에 대응이 없는 컴포넌트는 keep(v1 유지)이다
 
 import mapJson from "./component-map.json" with { type: "json" };
 import {
@@ -14,12 +15,13 @@ import { decisionsSchema } from "./decisions.schema.ts";
 const map = componentMapSchema.parse(mapJson);
 const decisions = decisionsSchema.parse(decisionsJson).component;
 
-/** v2 prop과 값. 값이 없으면 v1 값을 그대로 쓴다. null이면 prop을 지운다 */
-export type PropTarget = { prop: string; value?: string } | null;
+/** v2 prop과 값. 값이 없으면 v1 값을 그대로 쓴다. null이면 prop을 지우고, "keep-v1"이면 요소를 v1으로 둔다 */
+export type PropTarget = { prop: string; value?: string } | null | "keep-v1";
 
 export type ComponentLookup =
   | { status: "auto"; to: string }
   | { status: "manual"; reason: ComponentManual; note?: string }
+  | { status: "keep"; note?: string }
   | { status: "undecided" };
 
 export type PropLookup =
@@ -38,6 +40,7 @@ export const lookupComponent = (name: string): ComponentLookup => {
   if (!entry) return { status: "undecided" };
   if ("manual" in entry)
     return { status: "manual", reason: entry.manual, note: entry.note };
+  if ("keep" in entry) return { status: "keep", note: entry.note };
   return { status: "auto", to: entry.to ?? name };
 };
 
@@ -87,8 +90,9 @@ export const v1Defaults = (component: string) => {
 /** v1 기본값을 옮긴 결과가 v2 기본값과 같아 prop을 쓰지 않아도 되는지 */
 export const isV2Default = (component: string, to: PropTarget): boolean => {
   const entry = map.components[component];
-  if (!entry || !("props" in entry) || !to || to.value === undefined)
+  if (!entry || !("props" in entry) || typeof to !== "object" || !to)
     return false;
+  if (to.value === undefined) return false;
   return entry.v2Defaults?.[to.prop] === to.value;
 };
 

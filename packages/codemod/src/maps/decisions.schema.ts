@@ -72,7 +72,7 @@ const iconDecision = z.discriminatedUnion("kind", [
 
 /**
  * 컴포넌트 prop을 디자이너가 정한 v2 prop·값으로 바꾼다. from이 없으면 그 prop의 모든 값에 적용한다.
- * to가 null이면 prop을 지운다. component, prop, from은 v1 이름이다
+ * to가 null이면 prop을 지우고, "keep-v1"이면 그 요소를 v1 컴포넌트로 둔다. component, prop, from은 v1 이름이다
  */
 const componentDecision = z.strictObject({
   ...common,
@@ -80,9 +80,11 @@ const componentDecision = z.strictObject({
   component: z.string(),
   prop: z.string(),
   from: z.string().optional(),
-  to: z
-    .strictObject({ prop: z.string(), value: z.string().optional() })
-    .nullable(),
+  to: z.union([
+    z.strictObject({ prop: z.string(), value: z.string().optional() }),
+    z.null(),
+    z.literal("keep-v1"),
+  ]),
   value,
 });
 
