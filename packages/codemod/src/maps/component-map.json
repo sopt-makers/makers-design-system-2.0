@@ -195,6 +195,9 @@
         "disableEnterSubmit": {
           "manual": "logic",
           "note": "v2에 없음. Enter 처리는 onKeyDown으로 제품 코드에서 한다"
+        },
+        "rightAddon": {
+          "note": "v2 TextArea에도 rightAddon이 있다. v1의 객체 형태({ buttonContent, onClick })는 변환할 때 manual로 남긴다"
         }
       }
     },
@@ -283,6 +286,14 @@
     "Test": {
       "manual": "other",
       "note": "v1 내부 테스트용 export"
+    },
+    "SelectV2": {
+      "manual": "compound",
+      "note": "v2 Select(#109)로 옮긴다. 하위 구성(Root, Trigger, TriggerContent, Menu, MenuItem)이 Select, Trigger, Menu, Item으로 바뀌고 visibleOptions는 maxHeight가 된다"
+    },
+    "Select": {
+      "manual": "compound",
+      "note": "v2 Select(#109)로 옮긴다. options 배열이 Select.Item 하위 컴포넌트로 바뀐다"
     }
   }
 }

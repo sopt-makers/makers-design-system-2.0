@@ -59,8 +59,8 @@ SearchField
   onSubmit               auto       onSearch
   onReset                auto       onClear
   disableEnterSubmit     manual     logic  v2에 없음. Enter 처리는 onKeyDown으로 제품 코드에서 한다
-Select  undecided  v2 대응 컴포넌트 없음
-SelectV2  undecided  v2 대응 컴포넌트 없음
+Select  manual  compound  v2 Select(#109)로 옮긴다. options 배열이 Select.Item 하위 컴포넌트로 바뀐다
+SelectV2  manual  compound  v2 Select(#109)로 옮긴다. 하위 구성(Root, Trigger, TriggerContent, Menu, MenuItem)이 Select, Trigger, Menu, Item으로 바뀌고 visibleOptions는 maxHeight가 된다
 Skeleton  undecided  v2 대응 컴포넌트 없음
 Tab  manual  compound  tabItems 배열이 v2 Tabs의 하위 컴포넌트로 바뀐다
 Tag
@@ -80,7 +80,7 @@ Test  manual  other  v1 내부 테스트용 export
 TextArea
   className              auto       className
   topAddon               manual     structure  { labelText, descriptionText } 객체가 label, description prop으로 바뀐다
-  rightAddon             undecided
+  rightAddon             auto       rightAddon
   isError                auto       error
   validationFn           manual     logic  검증 결과를 error로 넘기도록 제품 코드에서 옮긴다
   errorMessage           undecided
