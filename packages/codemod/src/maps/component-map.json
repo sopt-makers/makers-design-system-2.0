@@ -198,6 +198,11 @@
         },
         "rightAddon": {
           "note": "v2 TextArea에도 rightAddon이 있다. v1의 객체 형태({ buttonContent, onClick })는 변환할 때 manual로 남긴다"
+        },
+        "maxHeight": {
+          "default": "130",
+          "values": {},
+          "note": "v1은 생략하면 130px까지 늘어난다. v2 TextArea에는 maxHeight가 없어 디자이너 결정(Q19)이 필요하다"
         }
       }
     },
