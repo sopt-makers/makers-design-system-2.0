@@ -1,4 +1,9 @@
 BottomAddon  undecided  v2 대응 컴포넌트 없음
+BottomSheetActionButton  undecided  v2 대응 컴포넌트 없음
+BottomSheetBody  undecided  v2 대응 컴포넌트 없음
+BottomSheetContent  undecided  v2 대응 컴포넌트 없음
+BottomSheetRoot  undecided  v2 대응 컴포넌트 없음
+BottomSheetTrigger  undecided  v2 대응 컴포넌트 없음
 Button → ActionButton
   children               auto       children
   className              auto       className

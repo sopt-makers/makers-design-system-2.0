@@ -14,7 +14,7 @@ import {
 } from "../src/maps/component.ts";
 import decisionsJson from "../src/maps/decisions.json";
 import { decisionsSchema } from "../src/maps/decisions.schema.ts";
-import v1Json from "../src/maps/v1/ui@2.10.2.json";
+import v1Json from "../src/maps/v1/ui@2.11.0.json";
 
 type V1Export = {
   kind: string;

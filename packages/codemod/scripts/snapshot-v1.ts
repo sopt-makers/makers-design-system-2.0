@@ -183,7 +183,8 @@ const uiExports = (code: string): Record<string, UiExport> => {
             ].sort();
           }
         }
-        return;
+        // PropsWithChildren<ContentProps>처럼 풀지 못한 react 타입이면 타입 인자 안쪽을 본다
+        if (!(type.flags & ts.TypeFlags.Any)) return;
       }
       ts.forEachChild(n, visit);
     };
@@ -220,7 +221,10 @@ const uiExports = (code: string): Record<string, UiExport> => {
       .filter((p): p is ts.TypeLiteralNode => ts.isTypeLiteralNode(p))
       .flatMap((l) =>
         l.members.flatMap((m) =>
-          m.name && ts.isIdentifier(m.name) ? [m.name.text] : [],
+          // displayName은 하위 컴포넌트가 아니다
+          m.name && ts.isIdentifier(m.name) && m.name.text !== "displayName"
+            ? [m.name.text]
+            : [],
         ),
       );
     const base = parts.find((p): p is ts.TypeQueryNode =>
@@ -230,7 +234,13 @@ const uiExports = (code: string): Record<string, UiExport> => {
     const props = baseSymbol
       ? propsOf(firstParam(baseSymbol.declarations?.[0]))
       : undefined;
-    if (members.length === 0 && !props) return { kind: "other" };
+    // { (props): JSX.Element; displayName: string } 처럼 호출 시그니처만 있는 객체도 컴포넌트다
+    const callable = parts.some(
+      (p) =>
+        ts.isTypeLiteralNode(p) &&
+        p.members.some(ts.isCallSignatureDeclaration),
+    );
+    if (members.length === 0 && !props && !callable) return { kind: "other" };
     return {
       kind: "component",
       ...(props ? { props } : {}),
@@ -253,24 +263,24 @@ const uiExports = (code: string): Record<string, UiExport> => {
   );
 };
 
-// 제품이 쓰는 버전: crew 2.10.2, playground 2.8.9. 2.8.9의 export는 모두 2.10.2에 같은 모양으로 있어야 한다
-const ui = await fetchDist("@sopt-makers/ui", "2.10.2", "dist/index.d.ts");
+// 제품이 쓰는 버전: crew ^2.10.2(lockfile에서 2.11.0), playground 2.8.9. 이전 버전의 export는 모두 2.11.0에 같은 모양으로 있어야 한다
+const ui = await fetchDist("@sopt-makers/ui", "2.11.0", "dist/index.d.ts");
 const uiTokens = uiExports(ui.code);
-for (const version of ["2.8.9"]) {
+for (const version of ["2.10.2", "2.8.9"]) {
   const other = uiExports(
     (await fetchDist("@sopt-makers/ui", version, "dist/index.d.ts")).code,
   );
   for (const [name, value] of Object.entries(other)) {
     if (JSON.stringify(value) !== JSON.stringify(uiTokens[name])) {
-      throw new Error(`ui ${version}의 ${name}이 2.10.2와 다름`);
+      throw new Error(`ui ${version}의 ${name}이 2.11.0과 다름`);
     }
   }
 }
-write("ui@2.10.2.json", {
+write("ui@2.11.0.json", {
   source: {
     ...ui.source,
-    supersetOf: ["2.8.9"],
-    note: "2.8.9에는 Tooltip이 없고 나머지 export·prop은 같다. HTML 속성은 react 타입을 풀지 않아 빠져 있다",
+    supersetOf: ["2.10.2", "2.8.9"],
+    note: "crew의 ^2.10.2는 lockfile에서 2.11.0으로 풀린다. 이전 버전의 export·prop은 모두 같은 모양으로 들어 있다. HTML 속성은 react 타입을 풀지 않아 빠져 있다",
   },
   exports: uiTokens,
 });

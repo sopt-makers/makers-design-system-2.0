@@ -1,12 +1,12 @@
 {
   "source": {
     "package": "@sopt-makers/ui",
-    "version": "2.10.2",
-    "integrity": "sha512-lXrrlSOaTZn7F+B4jJejVt33F4tu4KKtKNGmq+azDYkMshSagILbpMex7uBpjfrAqnE2b9D7COfRoa2SxoMjZQ==",
+    "version": "2.11.0",
+    "integrity": "sha512-oms4DRjAs/VJ7A+jnHVCnMMjN3sMQWRxpgoE3e3ODwk3/Yk8guCdMgSRjsKDjWvAa7bCOBOJhQ6K4dJ/jAYyvg==",
     "file": "dist/index.d.ts",
     "command": "pnpm --filter @sopt-mds/codemod v1:snapshot",
-    "supersetOf": ["2.8.9"],
-    "note": "2.8.9에는 Tooltip이 없고 나머지 export·prop은 같다. HTML 속성은 react 타입을 풀지 않아 빠져 있다"
+    "supersetOf": ["2.10.2", "2.8.9"],
+    "note": "crew의 ^2.10.2는 lockfile에서 2.11.0으로 풀린다. 이전 버전의 export·prop은 모두 같은 모양으로 들어 있다. HTML 속성은 react 타입을 풀지 않아 빠져 있다"
   },
   "exports": {
     "BottomAddon": {
@@ -15,6 +15,32 @@
         "leftAddon": [],
         "rightAddon": []
       }
+    },
+    "BottomSheetActionButton": {
+      "kind": "component",
+      "props": {}
+    },
+    "BottomSheetBody": {
+      "kind": "component"
+    },
+    "BottomSheetContent": {
+      "kind": "component",
+      "props": {
+        "title": [],
+        "backIcon": []
+      }
+    },
+    "BottomSheetRoot": {
+      "kind": "component",
+      "props": {
+        "open": [],
+        "defaultOpen": [],
+        "onOpenChange": []
+      }
+    },
+    "BottomSheetTrigger": {
+      "kind": "component",
+      "props": {}
     },
     "Button": {
       "kind": "component",
