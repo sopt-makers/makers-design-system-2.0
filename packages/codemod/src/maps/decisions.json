@@ -114,23 +114,14 @@
       "note": "backgroundDimmed와 같은 값의 이름"
     },
     {
-      "id": "c-gray900-gradient",
+      "id": "c-grayalpha700-bg",
       "source": "Q6",
       "kind": "token",
-      "v1": "gray900",
-      "when": { "usage": "bg", "context": "gradient" },
-      "v2": "bg.layer.default",
-      "value": "same"
-    },
-    {
-      "id": "c-gray800-gradient",
-      "source": "Q6",
-      "kind": "token",
-      "v1": "gray800",
-      "when": { "usage": "bg", "context": "gradient" },
-      "v2": "bg.neutral.ghost",
-      "value": "same",
-      "note": "같은 값 후보가 여럿이라 그라데이션 안에서만 쓴다"
+      "v1": "grayAlpha700",
+      "when": { "usage": "bg" },
+      "v2": "bg.dim.default",
+      "value": "changed",
+      "note": "rgba(15,15,18,0.7) → rgba(15,16,18,0.8)"
     }
   ],
   "typography": [
@@ -182,7 +173,7 @@
     }
   ],
   "notes": [
-    "Q5 hover 규칙(기본 배경 토큰과 짝이 되는 hover 토큰)은 판정 규칙이라 classify에서 구현한다",
-    "미결: grayAlpha700, gray700/gray600 글자의 용도, 제목 스타일 6종(Q11), blue400 글자(fg.secondary.default와 fg.information.default가 같은 값)"
+    "Q5 hover 짝 규칙은 미구현. hover 후보가 여럿이면 undecided(many-candidates)로 남는다",
+    "미결: gray700/gray600 글자의 용도, 제목 스타일 6종(Q11), blue400 글자(fg.secondary.default와 fg.information.default가 같은 값)"
   ]
 }

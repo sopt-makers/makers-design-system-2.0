@@ -1,5 +1,6 @@
 import { resolve } from "node:path";
 import { defineConfig } from "vitest/config";
+import { collectRules } from "./src/transforms/collect.ts";
 
 export default defineConfig({
   test: {
@@ -13,6 +14,12 @@ export default defineConfig({
     lib: {
       entry: {
         cli: resolve(import.meta.dirname, "src/cli.ts"),
+        // dist/transforms/<이름>/index.js. cli가 실행할 때 같은 함수로 다시 찾는다
+        ...Object.fromEntries(
+          collectRules(resolve(import.meta.dirname, "src/transforms")).map(
+            ({ name, file }) => [`transforms/${name}/index`, file],
+          ),
+        ),
       },
     },
     rolldownOptions: {
