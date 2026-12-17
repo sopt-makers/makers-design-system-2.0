@@ -1,6 +1,6 @@
 # codemod 계약 (초안)
 
-토큰 명령과 나중에 추가될 수 있는 컴포넌트 명령이 함께 지킬 약속입니다. 아직 구현하지 않았고, **미결**로 표시한 항목은 바뀔 수 있습니다.
+토큰 명령과 나중에 추가될 수 있는 컴포넌트 명령이 함께 지킬 약속입니다. `token` 명령과 리포트는 구현했고, **미결**로 표시한 항목은 바뀔 수 있습니다.
 
 ## 1. 마커 주석 (선택 기능)
 
@@ -24,53 +24,73 @@ mds-migrate(<rule>): <사유 코드> [<결정 id>]
   "repo": "owner/name",
   "commit": "<sha>",
   "generatedAt": "<ISO 8601>",
-  "summary": { "auto": 0, "decision": 0, "blocked": 0, "unresolved": 0 },
+  "dry": true,
+  "summary": { "auto": 0, "decided": 0, "undecided": 0, "manual": 0 },
   "items": [
     {
       "file": "src/Box.tsx",
       "line": 1,
       "rule": "<rule>",
-      "status": "auto | decision | blocked | unresolved",
+      "status": "auto | decided | undecided | manual",
       "reason": "<사유 코드>",
       "v1": "<v1 토큰>",
+      "usage": "<fg | bg | stroke, 읽었을 때만>",
+      "state": "<default | hover | pressed | disabled | focused, 읽었을 때만>",
       "v2": "<v2 토큰, 있을 때만>",
-      "decisionId": "<있을 때만>"
+      "decisionId": "<decided일 때만>",
+      "value": "<decided일 때만: same | changed (decisions.json의 값 변화)>"
     }
   ]
 }
 ```
 
-`status`는 한 지점을 어떻게 처리했는지를 나타내고, 각 규칙이 변환 지점마다 하나씩 기록합니다. `auto`와 `decision`만 소스를 바꿉니다. `blocked`와 `unresolved`는 "어떤 v1 토큰을 어떤 용도로 쓰는지 알아냈는가"로 나눕니다.
+`status`는 한 지점을 어떻게 처리했는지를 나타내고, 각 규칙이 변환 지점마다 하나씩 기록합니다. `auto`와 `decided`만 소스를 바꿉니다. `undecided`와 `manual`은 "다음에 누가 움직이는가"로 나눕니다. 터미널 요약에는 마지막 열의 이름으로 보입니다.
 
-| status | 뜻 | 예 |
-|---|---|---|
-| `auto` | 값이 같다고 증명되어 자동으로 바꿉니다 | 용도에 맞고 값이 같은 semantic 토큰이 하나뿐인 경우 |
-| `decision` | 디자이너가 정한 대로 바꿉니다. 값이 같은 후보 중 선택하거나, 값이 달라지는 것을 디자이너가 승인한 경우입니다 | gray400 글자 → `fg.neutral.subtle` (디자이너 승인) |
-| `blocked` | 토큰과 용도는 알아냈지만 바꿀 값이 정해지지 않았습니다. 디자이너 결정이나 v2 토큰이 필요합니다 | v2에 같은 값이 없는 `orangeAlpha200` |
-| `unresolved` | 토큰이나 용도를 알아내지 못했습니다. 사람이 코드를 확인해야 합니다 | 동적 키 `colors[key]` |
+| status | 뜻 | 예 | 다음에 누가 무엇을 하나 |
+|---|---|---|---|
+| `auto` | 값이 같다고 증명되어 자동으로 바꿨습니다 | 용도와 상태에 맞고 값이 같은 semantic 토큰이 하나뿐인 경우 | 없음 (자동 변환) |
+| `decided` | 디자이너가 정한 대로 바꿨습니다. `value`가 `changed`면 화면 값이 달라집니다 | gray400 글자 → `fg.neutral.subtle` (Q3) | 개발자가 `changed` 항목의 화면을 확인 (디자이너 결정대로 변환) |
+| `undecided` | 토큰과 용도는 알아냈지만 디자이너 결정이 없어서 바꾸지 않았습니다 | v2에 같은 값이 없는 `orangeAlpha100` 배경 | 디자이너가 결정하고 `decisions.json`에 추가 (디자이너 결정 필요) |
+| `manual` | 코드 모양 때문에 도구가 토큰이나 용도를 읽지 못했습니다 | 삼항 안의 토큰, `box-shadow` | 개발자가 코드를 직접 고침 (코드 직접 확인) |
 
+사유 코드(`reason`)
+
+- `auto`: `same-value`
+- `decided`: `decision`(token 결정), `equivalence`(같은 값으로 본 결정)
+- `undecided`: `many-candidates`(같은 값 후보 여럿), `no-candidate`(용도·상태에 맞는 같은 값 없음), `no-counterpart`(v2에 같은 값이 전혀 없음)
+- `manual`: `unknown-token`, `unknown-property`, `ambiguous-property`, `mixed-state`, `dynamic`, `indirect`, `conditional`, `unsupported-position`
 
 - **미결**: `repo`는 git remote origin의 `owner/name`을 쓰고, remote가 없으면 폴더 이름을 씁니다. worktree로 돌리면 폴더 이름이 임의라서, 리포트를 합칠 때 레포를 구분할 수 없기 때문입니다.
 
 ## 3. CLI
 
 ```
-mds-migrate <scan|token> <경로> [--dry] [--print] [--report <파일>] [--only <규칙>] [--list]
+mds-migrate token <경로> [--dry] [--report <파일>]
+mds-migrate --list
 ```
 
 예시
 
 ```
-mds-migrate scan ./src --report ~/mds-report/scan.json
 mds-migrate token ./src --dry --report ~/mds-report/token.json
 ```
 
-터미널 요약은 옵션과 관계없이 항상 출력합니다.
+터미널 요약은 옵션과 관계없이 항상 출력합니다. 규칙별 처리·변경 파일 수, status별 건수와 다음 담당, 값이 바뀌는 decided 건수, undecided/manual 사유별 건수를 보여 줍니다.
+
+Node 22.12 이상이 필요합니다. 빌드된 규칙(`dist/transforms/*/index.js`)이 ES 모듈이고 jscodeshift가 `require`로 읽기 때문입니다(22.11에서는 `require() of ES Module` 오류).
+
+`token`은 `src/transforms`의 규칙을 이름순으로 모두 실행합니다. jscodeshift 기본 옵션은 `--parser=tsx --extensions=js,jsx,ts,tsx`이고, `**/*.d.ts`와 `**/node_modules/**`는 제외합니다.
 
 | 옵션 | 동작 | 상태 |
 |---|---|---|
-| `--dry` | 소스 파일을 쓰지 않습니다. `--report` 파일은 씁니다 | |
-| `--print` | 소스 파일을 쓰지 않고 변환 결과를 출력합니다 | 미결 |
-| `--report <파일>` | 리포트 JSON을 저장합니다 | |
-| `--only <규칙>` | 지정한 규칙만 실행합니다 | |
+| `--dry` | 소스 파일을 쓰지 않습니다. `--report` 파일은 씁니다 | 구현됨 |
+| `--report <파일>` | 리포트 JSON을 저장합니다 | 구현됨 |
 | `--list` | 규칙 목록을 출력합니다 | 구현됨 |
+| `--print` | 소스 파일을 쓰지 않고 변환 결과를 출력합니다 | 필요할 때 추가 |
+| `--only <규칙>` | 지정한 규칙만 실행합니다 | 필요할 때 추가 |
+
+| 종료 코드 | 뜻 |
+|---|---|
+| 0 | 정상. undecided, manual이 있어도 0입니다 |
+| 1 | 규칙 오류(파싱 실패 포함), 처리 파일 수와 기록 수 불일치, 잘못된 명령 |
+| 2 | 경로가 없거나 규칙을 불러오지 못함 |
