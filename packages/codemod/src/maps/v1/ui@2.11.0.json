@@ -1,0 +1,290 @@
+{
+  "source": {
+    "package": "@sopt-makers/ui",
+    "version": "2.11.0",
+    "integrity": "sha512-oms4DRjAs/VJ7A+jnHVCnMMjN3sMQWRxpgoE3e3ODwk3/Yk8guCdMgSRjsKDjWvAa7bCOBOJhQ6K4dJ/jAYyvg==",
+    "file": "dist/index.d.ts",
+    "command": "pnpm --filter @sopt-mds/codemod v1:snapshot",
+    "supersetOf": ["2.10.2", "2.8.9"],
+    "note": "crew의 ^2.10.2는 lockfile에서 2.11.0으로 풀린다. 이전 버전의 export·prop은 모두 같은 모양으로 들어 있다. HTML 속성은 react 타입을 풀지 않아 빠져 있다"
+  },
+  "exports": {
+    "BottomAddon": {
+      "kind": "component",
+      "props": {
+        "leftAddon": [],
+        "rightAddon": []
+      }
+    },
+    "BottomSheetActionButton": {
+      "kind": "component",
+      "props": {}
+    },
+    "BottomSheetBody": {
+      "kind": "component"
+    },
+    "BottomSheetContent": {
+      "kind": "component",
+      "props": {
+        "title": [],
+        "backIcon": []
+      }
+    },
+    "BottomSheetRoot": {
+      "kind": "component",
+      "props": {
+        "open": [],
+        "defaultOpen": [],
+        "onOpenChange": []
+      }
+    },
+    "BottomSheetTrigger": {
+      "kind": "component",
+      "props": {}
+    },
+    "Button": {
+      "kind": "component",
+      "props": {
+        "children": [],
+        "className": [],
+        "size": ["lg", "md", "sm"],
+        "theme": ["black", "blue", "red", "white"],
+        "rounded": ["lg", "md"],
+        "variant": ["fill", "outlined"],
+        "LeftIcon": [],
+        "RightIcon": []
+      }
+    },
+    "Callout": {
+      "kind": "component",
+      "props": {
+        "children": [],
+        "type": ["danger", "information", "warning"],
+        "hasIcon": [],
+        "buttonLabel": [],
+        "isButtonDisabled": [],
+        "onClick": []
+      }
+    },
+    "CheckBox": {
+      "kind": "component",
+      "props": {
+        "label": [],
+        "size": ["lg", "sm"],
+        "checked": [],
+        "color": []
+      }
+    },
+    "Chip": {
+      "kind": "component",
+      "props": {
+        "LeftIcon": [],
+        "children": [],
+        "className": [],
+        "iconColor": [],
+        "size": ["md", "sm"],
+        "active": [],
+        "RightIcon": []
+      }
+    },
+    "desktopVariables": {
+      "kind": "other"
+    },
+    "Dialog": {
+      "kind": "component",
+      "props": {
+        "isOpen": [],
+        "onClose": [],
+        "children": []
+      },
+      "members": ["Title", "Description", "Footer", "Animation"]
+    },
+    "DialogContext": {
+      "kind": "other"
+    },
+    "DialogProvider": {
+      "kind": "component",
+      "props": {
+        "children": []
+      }
+    },
+    "FieldBox": {
+      "kind": "component",
+      "members": ["Label", "TopAddon", "BottomAddon", "ErrorMessage"]
+    },
+    "FieldBoxErrorMessage": {
+      "kind": "component",
+      "props": {
+        "message": []
+      }
+    },
+    "FieldBoxLabel": {
+      "kind": "component",
+      "props": {
+        "label": [],
+        "description": [],
+        "required": []
+      }
+    },
+    "mobileVariables": {
+      "kind": "other"
+    },
+    "Radio": {
+      "kind": "component",
+      "props": {
+        "label": [],
+        "size": ["lg", "sm"],
+        "checked": [],
+        "color": []
+      }
+    },
+    "SearchField": {
+      "kind": "component",
+      "props": {
+        "className": [],
+        "value": [],
+        "onSubmit": [],
+        "onReset": [],
+        "disableEnterSubmit": []
+      }
+    },
+    "Select": {
+      "kind": "component",
+      "props": {
+        "className": [],
+        "placeholder": [],
+        "type": ["text", "textDesc", "textIcon", "userList", "userListDesc"],
+        "options": [],
+        "visibleOptions": [],
+        "defaultValue": [],
+        "onChange": []
+      }
+    },
+    "SelectV2": {
+      "kind": "component",
+      "members": ["Root", "Trigger", "TriggerContent", "Menu", "MenuItem"]
+    },
+    "Skeleton": {
+      "kind": "component",
+      "props": {
+        "width": [],
+        "height": [],
+        "variant": ["circular", "default", "rounded"],
+        "children": []
+      }
+    },
+    "Tab": {
+      "kind": "component",
+      "props": {
+        "style": ["primary", "secondary"],
+        "size": ["lg", "md", "sm"],
+        "tabItems": [],
+        "selectedInitial": [],
+        "translator": [],
+        "className": [],
+        "onChange": []
+      }
+    },
+    "Tag": {
+      "kind": "component",
+      "props": {
+        "children": [],
+        "className": [],
+        "size": ["lg", "md", "sm"],
+        "shape": ["pill", "rect"],
+        "variant": ["default", "primary", "secondary"],
+        "type": ["line", "solid"]
+      }
+    },
+    "Test": {
+      "kind": "component",
+      "props": {
+        "children": [],
+        "text": [],
+        "color": ["black", "blue", "red"],
+        "size": ["big", "normal"]
+      }
+    },
+    "TextArea": {
+      "kind": "component",
+      "props": {
+        "className": [],
+        "topAddon": [],
+        "rightAddon": [],
+        "isError": [],
+        "validationFn": [],
+        "errorMessage": [],
+        "value": [],
+        "disableEnterSubmit": [],
+        "maxLength": [],
+        "fixedHeight": [],
+        "maxHeight": []
+      }
+    },
+    "TextField": {
+      "kind": "component",
+      "props": {
+        "className": [],
+        "topAddon": [],
+        "bottomAddon": [],
+        "rightAddon": [],
+        "labelText": [],
+        "descriptionText": [],
+        "required": [],
+        "errorMessage": [],
+        "value": [],
+        "isError": [],
+        "validationFn": []
+      }
+    },
+    "Toast": {
+      "kind": "component",
+      "props": {
+        "icon": [],
+        "content": [],
+        "action": [],
+        "style": []
+      }
+    },
+    "ToastProvider": {
+      "kind": "component",
+      "props": {
+        "children": []
+      }
+    },
+    "Toggle": {
+      "kind": "component",
+      "props": {
+        "size": ["lg", "sm"]
+      }
+    },
+    "Tooltip": {
+      "kind": "component",
+      "members": ["Root", "Trigger", "Content"]
+    },
+    "TopAddon": {
+      "kind": "component",
+      "props": {
+        "leftAddon": [],
+        "rightAddon": []
+      }
+    },
+    "useDialog": {
+      "kind": "hook"
+    },
+    "UserMention": {
+      "kind": "component",
+      "props": {
+        "className": [],
+        "userOptions": [],
+        "type": ["default", "description"],
+        "visibleOptions": [],
+        "onChange": [],
+        "toggleClose": []
+      }
+    },
+    "useToast": {
+      "kind": "hook"
+    }
+  }
+}

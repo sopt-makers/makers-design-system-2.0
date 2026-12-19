@@ -166,6 +166,9 @@ importers:
       '@sopt-mds/tsconfig':
         specifier: workspace:*
         version: link:../../configs/tsconfig
+      '@sopt-mds/ui':
+        specifier: workspace:*
+        version: link:../ui
       '@types/jscodeshift':
         specifier: ^17.3.0
         version: 17.3.0
@@ -3957,6 +3960,7 @@ packages:
 
   uuid@9.0.1:
     resolution: {integrity: sha512-b+1eJOlsR9K8HJpow9Ok3fiWOWSIcIzXodvv0rQjVoOVNpWMpxf1wZNpt4y9h10odCNrqnYp1OBzRktckBe3sA==}
+    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
     hasBin: true
 
   vfile-message@4.0.3:

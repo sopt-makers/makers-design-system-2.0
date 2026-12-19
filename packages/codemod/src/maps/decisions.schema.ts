@@ -70,6 +70,24 @@ const iconDecision = z.discriminatedUnion("kind", [
   }),
 ]);
 
+/**
+ * 컴포넌트 prop을 디자이너가 정한 v2 prop·값으로 바꾼다. from이 없으면 그 prop의 모든 값에 적용한다.
+ * to가 null이면 prop을 지우고, "keep-v1"이면 그 요소를 v1 컴포넌트로 둔다. component, prop, from은 v1 이름이다
+ */
+const componentDecision = z.strictObject({
+  ...common,
+  kind: z.literal("prop"),
+  component: z.string(),
+  prop: z.string(),
+  from: z.string().optional(),
+  to: z.union([
+    z.strictObject({ prop: z.string(), value: z.string().optional() }),
+    z.null(),
+    z.literal("keep-v1"),
+  ]),
+  value,
+});
+
 const dupes = (keys: string[]) =>
   keys.filter((key, i) => keys.indexOf(key) !== i);
 
@@ -78,12 +96,15 @@ export const decisionsSchema = z
     color: z.array(colorDecision),
     typography: z.array(typographyDecision),
     icon: z.array(iconDecision),
+    component: z.array(componentDecision),
     notes: z.array(z.string()),
   })
   .superRefine((d, ctx) => {
     const issue = (message: string) =>
       ctx.addIssue({ code: "custom", message });
-    const ids = [...d.color, ...d.typography, ...d.icon].map((x) => x.id);
+    const ids = [...d.color, ...d.typography, ...d.icon, ...d.component].map(
+      (x) => x.id,
+    );
     for (const id of dupes(ids)) issue(`id 중복: ${id}`);
     // classify가 (v1, usage, context) 한 번 조회로 결정을 찾을 수 있어야 한다
     const tokenKeys = d.color.flatMap((x) =>
@@ -107,8 +128,22 @@ export const decisionsSchema = z
     }
     const renames = d.icon.flatMap((x) => (x.kind === "rename" ? [x.v1] : []));
     for (const key of dupes(renames)) issue(`아이콘 rename 중복: ${key}`);
+    // 값 결정(from 있음)과 prop 전체 결정(from 없음)이 같은 prop에 있으면 어느 쪽인지 모호하다
+    const propKeys = d.component.map(
+      (x) => `${x.component}|${x.prop}|${x.from ?? "*"}`,
+    );
+    for (const key of dupes(propKeys)) issue(`컴포넌트 결정 중복: ${key}`);
+    for (const x of d.component) {
+      if (
+        x.from !== undefined &&
+        propKeys.includes(`${x.component}|${x.prop}|*`)
+      ) {
+        issue(`컴포넌트 결정이 prop 전체 결정과 겹친다: ${x.id}`);
+      }
+    }
   });
 
 export type Decisions = z.infer<typeof decisionsSchema>;
 export type ColorDecision = Decisions["color"][number];
 export type TypographyDecision = Decisions["typography"][number];
+export type ComponentDecision = Decisions["component"][number];

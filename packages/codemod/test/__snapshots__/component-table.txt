@@ -1,0 +1,119 @@
+BottomAddon  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+BottomSheetActionButton  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+BottomSheetBody  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+BottomSheetContent  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+BottomSheetRoot  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+BottomSheetTrigger  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+Button → ActionButton
+  children               auto       children
+  className              auto       className
+  size=lg                auto       size=large
+  size=md                auto       size=medium  (v1 기본값: v2 기본값과 같아 생략한 요소는 그대로)
+  size=sm                auto       size=small
+  theme=black            decided    variant=secondary [button-theme-black changed]
+  theme=blue             decided    variant=primary [button-theme-blue changed]
+  theme=red              decided    variant=danger [button-theme-red changed]
+  theme=white            decided    variant=primary [button-theme-white changed]  (v1 기본값: v2 기본값과 같아 생략한 요소는 그대로)
+  rounded=lg             decided    (지움) [button-rounded changed]
+  rounded=md             decided    (지움) [button-rounded changed]  (v1 기본값: 지우는 prop이라 생략한 요소는 그대로)
+  variant=fill           decided    (지움) [button-variant changed]  (v1 기본값: 지우는 prop이라 생략한 요소는 그대로)
+  variant=outlined       decided    (지움) [button-variant changed]
+  LeftIcon               auto       leftAddon (요소로 감쌈)
+  RightIcon              auto       rightAddon (요소로 감쌈)
+Callout
+  children               auto       children
+  type=danger            auto       variant=danger
+  type=information       auto       variant=information
+  type=warning           decided    variant=danger [callout-type-warning changed]
+  hasIcon                auto       showIcon
+  buttonLabel            manual     structure  buttonLabel, onClick, isButtonDisabled가 action 객체로 바뀐다
+  isButtonDisabled       manual     structure  buttonLabel, onClick, isButtonDisabled가 action 객체로 바뀐다
+  onClick                manual     structure  buttonLabel, onClick, isButtonDisabled가 action 객체로 바뀐다
+CheckBox → Checkbox
+  label                  auto       label
+  size=lg                auto       size=large
+  size=sm                auto       size=small  (v1 기본값: 생략한 요소에도 prop을 씀)
+  checked                auto       checked
+  color                  decided    (지움) [checkbox-color changed]
+Chip
+  LeftIcon               auto       leftAddon (요소로 감쌈)
+  children               auto       children
+  className              auto       className
+  iconColor              decided    (지움) [chip-iconcolor changed]
+  size=md                auto       size=medium
+  size=sm                auto       size=small  (v1 기본값: 생략한 요소에도 prop을 씀)
+  active                 manual     structure  선택 상태는 v2 Chip.Toggle의 checked로 구조가 바뀐다
+  RightIcon              auto       rightAddon (요소로 감쌈)
+desktopVariables  manual  other  CSS 변수 객체. 글자 토큰으로 옮긴다
+Dialog  manual  compound  isOpen/onClose → open/onOpenChange, Footer → Actions로 구조가 바뀐다
+DialogContext  manual  hook
+DialogProvider  manual  hook  v2 Dialog는 Provider 없이 open 상태로 연다
+FieldBox  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+FieldBoxErrorMessage  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+FieldBoxLabel  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+mobileVariables  manual  other  CSS 변수 객체. 글자 토큰으로 옮긴다
+Radio
+  label                  auto       label
+  size=lg                auto       size=large
+  size=sm                auto       size=small  (v1 기본값: v2 기본값과 같아 생략한 요소는 그대로)
+  checked                auto       checked
+  color                  decided    (지움) [radio-color changed]
+SearchField
+  className              auto       className
+  value                  auto       value
+  onSubmit               auto       onSearch
+  onReset                auto       onClear
+  disableEnterSubmit     manual     logic  v2에 없음. Enter 처리는 onKeyDown으로 제품 코드에서 한다
+Select  manual  compound  v2 Select(#109)로 옮긴다. options 배열이 Select.Item 하위 컴포넌트로 바뀐다
+SelectV2  manual  compound  v2 Select(#109)로 옮긴다. 하위 구성(Root, Trigger, TriggerContent, Menu, MenuItem)이 Select, Trigger, Menu, Item으로 바뀌고 visibleOptions는 maxHeight가 된다
+Skeleton  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+Tab  manual  compound  tabItems 배열이 v2 Tabs의 하위 컴포넌트로 바뀐다
+Tag
+  children               auto       children
+  className              auto       className
+  size=lg                decided    size=medium [tag-size-lg changed]
+  size=md                auto       size=medium
+  size=sm                auto       size=small  (v1 기본값: 생략한 요소에도 prop을 씀)
+  shape=pill             auto       shape=pill
+  shape=rect             auto       shape=rect  (v1 기본값: v2 기본값과 같아 생략한 요소는 그대로)
+  variant=default        auto       variant=default  (v1 기본값: v2 기본값과 같아 생략한 요소는 그대로)
+  variant=primary        auto       variant=primary
+  variant=secondary      auto       variant=secondary
+  type=line              decided    type=subtle [tag-type-line changed]
+  type=solid             auto       type=solid  (v1 기본값: v2 기본값과 같아 생략한 요소는 그대로)
+Test  manual  other  v1 내부 테스트용 export
+TextArea
+  className              auto       className
+  topAddon               manual     structure  { labelText, descriptionText } 객체가 label, description prop으로 바뀐다
+  rightAddon             auto       rightAddon
+  isError                auto       error
+  validationFn           manual     logic  검증 결과를 error로 넘기도록 제품 코드에서 옮긴다
+  errorMessage           manual     structure  v1은 isError일 때만 보인다. v2는 helperText={isError ? errorMessage : undefined}로 옮긴다(Q17)
+  value                  auto       value
+  disableEnterSubmit     manual     logic  v2에 없음. Enter 처리는 onKeyDown으로 제품 코드에서 한다
+  maxLength              manual     structure  v1은 입력을 막고 글자 수를 보여 준다. v2는 maxLength를 그대로 두고 showCount를 붙인다(Q18)
+  fixedHeight            manual     structure  v2에는 전용 prop이 없다. 높이 스타일로 같은 높이를 지정한다(Q19). v2 최대 높이는 170px이라 넘으면 --mds-textarea-max-height도 바꾼다
+  maxHeight=130          decided    (지움) [textarea-maxheight-default changed]  (v1 기본값: 지우는 prop이라 생략한 요소는 그대로)
+  maxHeight              undecided
+TextField
+  className              auto       className
+  topAddon               decided    (지움) [textfield-topaddon changed]
+  bottomAddon            decided    (지움) [textfield-bottomaddon changed]
+  rightAddon             decided    (지움) [textfield-rightaddon changed]
+  labelText              auto       label
+  descriptionText        auto       description
+  required               auto       required
+  errorMessage           auto       errorMessage
+  value                  auto       value
+  isError                manual     structure  v2는 isError 없이 errorMessage로 오류를 표시한다
+  validationFn           manual     logic  검증 결과를 errorMessage로 넘기도록 제품 코드에서 옮긴다
+Toast  manual  hook  v2는 SnackBar
+ToastProvider  manual  hook  v2는 SnackBarProvider
+Toggle
+  size=lg                auto       size=large  (v1 기본값: 생략한 요소에도 prop을 씀)
+  size=sm                auto       size=small
+Tooltip  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+TopAddon  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+useDialog  manual  hook  v2 Dialog는 open 상태로 연다
+UserMention  keep  v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다
+useToast  manual  hook  v2는 useSnackBar
