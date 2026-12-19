@@ -222,7 +222,11 @@ it("판정 표", async () => {
     rows.push(name === c.to ? name : `${name} → ${c.to}`);
     const defaults = new Map(v1Defaults(name).map((d) => [d.prop, d.value]));
     for (const [prop, values] of Object.entries(exp.props ?? {})) {
-      for (const value of values.length ? values : [undefined]) {
+      // 숫자처럼 값 목록이 없는 prop도 v1 기본값은 따로 판정한다
+      const def = defaults.get(prop);
+      for (const value of values.length
+        ? values
+        : [...(def === undefined ? [] : [def]), undefined]) {
         const r = lookupProp(name, prop, value);
         const isDefault = value !== undefined && defaults.get(prop) === value;
         // prop을 생략한 요소도 v1 기본값으로 판정한다

@@ -291,6 +291,17 @@
       "value": "changed"
     },
     {
+      "id": "textarea-maxheight-default",
+      "source": "Q19",
+      "kind": "prop",
+      "component": "TextArea",
+      "prop": "maxHeight",
+      "from": "130",
+      "to": null,
+      "value": "changed",
+      "note": "v1 기본 동작(130px까지 늘어남)을 v2 기본 동작으로 바꾼다. 다른 값을 직접 쓴 곳은 fixedHeight처럼 높이 스타일로 옮긴다"
+    },
+    {
       "id": "textfield-topaddon",
       "source": "Q23",
       "kind": "prop",

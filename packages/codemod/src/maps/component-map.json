@@ -196,13 +196,25 @@
           "manual": "logic",
           "note": "v2에 없음. Enter 처리는 onKeyDown으로 제품 코드에서 한다"
         },
+        "errorMessage": {
+          "manual": "structure",
+          "note": "v1은 isError일 때만 보인다. v2는 helperText={isError ? errorMessage : undefined}로 옮긴다(Q17)"
+        },
+        "maxLength": {
+          "manual": "structure",
+          "note": "v1은 입력을 막고 글자 수를 보여 준다. v2는 maxLength를 그대로 두고 showCount를 붙인다(Q18)"
+        },
         "rightAddon": {
           "note": "v2 TextArea에도 rightAddon이 있다. v1의 객체 형태({ buttonContent, onClick })는 변환할 때 manual로 남긴다"
         },
         "maxHeight": {
           "default": "130",
           "values": {},
-          "note": "v1은 생략하면 130px까지 늘어난다. v2 TextArea에는 maxHeight가 없어 디자이너 결정(Q19)이 필요하다"
+          "note": "v1은 생략하면 130px까지 늘어난다. v2 TextArea에는 maxHeight가 없다"
+        },
+        "fixedHeight": {
+          "manual": "structure",
+          "note": "v2에는 전용 prop이 없다. 높이 스타일로 같은 높이를 지정한다(Q19). v2 최대 높이는 170px이라 넘으면 --mds-textarea-max-height도 바꾼다"
         }
       }
     },
