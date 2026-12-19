@@ -230,9 +230,11 @@ it("판정 표", async () => {
           ? ""
           : r.status === "undecided" || r.status === "manual"
             ? "  (v1 기본값: 생략한 요소도 해당)"
-            : "to" in r && isV2Default(name, r.to)
-              ? "  (v1 기본값: v2 기본값과 같아 생략한 요소는 그대로)"
-              : "  (v1 기본값: 생략한 요소에도 prop을 씀)";
+            : "to" in r && r.to === null
+              ? "  (v1 기본값: 지우는 prop이라 생략한 요소는 그대로)"
+              : "to" in r && isV2Default(name, r.to)
+                ? "  (v1 기본값: v2 기본값과 같아 생략한 요소는 그대로)"
+                : "  (v1 기본값: 생략한 요소에도 prop을 씀)";
         const key = value === undefined ? prop : `${prop}=${value}`;
         rows.push(`  ${key.padEnd(22)} ${cell(r)}${note}`);
       }

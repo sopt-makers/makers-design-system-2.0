@@ -10,21 +10,21 @@ Button → ActionButton
   size=lg                auto       size=large
   size=md                auto       size=medium  (v1 기본값: v2 기본값과 같아 생략한 요소는 그대로)
   size=sm                auto       size=small
-  theme=black            undecided
-  theme=blue             undecided
-  theme=red              undecided
-  theme=white            undecided  (v1 기본값: 생략한 요소도 해당)
-  rounded=lg             undecided
-  rounded=md             undecided  (v1 기본값: 생략한 요소도 해당)
-  variant=fill           undecided  (v1 기본값: 생략한 요소도 해당)
-  variant=outlined       undecided
+  theme=black            decided    variant=secondary [button-theme-black changed]
+  theme=blue             decided    variant=primary [button-theme-blue changed]
+  theme=red              decided    variant=danger [button-theme-red changed]
+  theme=white            decided    variant=primary [button-theme-white changed]  (v1 기본값: v2 기본값과 같아 생략한 요소는 그대로)
+  rounded=lg             decided    (지움) [button-rounded changed]
+  rounded=md             decided    (지움) [button-rounded changed]  (v1 기본값: 지우는 prop이라 생략한 요소는 그대로)
+  variant=fill           decided    (지움) [button-variant changed]  (v1 기본값: 지우는 prop이라 생략한 요소는 그대로)
+  variant=outlined       decided    (지움) [button-variant changed]
   LeftIcon               auto       leftAddon (요소로 감쌈)
   RightIcon              auto       rightAddon (요소로 감쌈)
 Callout
   children               auto       children
   type=danger            auto       variant=danger
   type=information       auto       variant=information
-  type=warning           undecided
+  type=warning           decided    variant=danger [callout-type-warning changed]
   hasIcon                auto       showIcon
   buttonLabel            manual     structure  buttonLabel, onClick, isButtonDisabled가 action 객체로 바뀐다
   isButtonDisabled       manual     structure  buttonLabel, onClick, isButtonDisabled가 action 객체로 바뀐다
@@ -34,12 +34,12 @@ CheckBox → Checkbox
   size=lg                auto       size=large
   size=sm                auto       size=small  (v1 기본값: 생략한 요소에도 prop을 씀)
   checked                auto       checked
-  color                  undecided
+  color                  decided    (지움) [checkbox-color changed]
 Chip
   LeftIcon               auto       leftAddon (요소로 감쌈)
   children               auto       children
   className              auto       className
-  iconColor              undecided
+  iconColor              decided    (지움) [chip-iconcolor changed]
   size=md                auto       size=medium
   size=sm                auto       size=small  (v1 기본값: 생략한 요소에도 prop을 씀)
   active                 manual     structure  선택 상태는 v2 Chip.Toggle의 checked로 구조가 바뀐다
@@ -57,7 +57,7 @@ Radio
   size=lg                auto       size=large
   size=sm                auto       size=small  (v1 기본값: v2 기본값과 같아 생략한 요소는 그대로)
   checked                auto       checked
-  color                  undecided
+  color                  decided    (지움) [radio-color changed]
 SearchField
   className              auto       className
   value                  auto       value
@@ -71,7 +71,7 @@ Tab  manual  compound  tabItems 배열이 v2 Tabs의 하위 컴포넌트로 바�
 Tag
   children               auto       children
   className              auto       className
-  size=lg                undecided
+  size=lg                decided    size=medium [tag-size-lg changed]
   size=md                auto       size=medium
   size=sm                auto       size=small  (v1 기본값: 생략한 요소에도 prop을 씀)
   shape=pill             auto       shape=pill
@@ -79,7 +79,7 @@ Tag
   variant=default        auto       variant=default  (v1 기본값: v2 기본값과 같아 생략한 요소는 그대로)
   variant=primary        auto       variant=primary
   variant=secondary      auto       variant=secondary
-  type=line              undecided
+  type=line              decided    type=subtle [tag-type-line changed]
   type=solid             auto       type=solid  (v1 기본값: v2 기본값과 같아 생략한 요소는 그대로)
 Test  manual  other  v1 내부 테스트용 export
 TextArea
@@ -96,9 +96,9 @@ TextArea
   maxHeight              undecided
 TextField
   className              auto       className
-  topAddon               undecided
-  bottomAddon            undecided
-  rightAddon             undecided
+  topAddon               decided    (지움) [textfield-topaddon changed]
+  bottomAddon            decided    (지움) [textfield-bottomaddon changed]
+  rightAddon             decided    (지움) [textfield-rightaddon changed]
   labelText              auto       label
   descriptionText        auto       description
   required               auto       required

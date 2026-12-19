@@ -172,7 +172,152 @@
       "v2": "IconBirthOutlined"
     }
   ],
-  "component": [],
+  "component": [
+    {
+      "id": "button-theme-white",
+      "source": "Q13",
+      "kind": "prop",
+      "component": "Button",
+      "prop": "theme",
+      "from": "white",
+      "to": { "prop": "variant", "value": "primary" },
+      "value": "changed"
+    },
+    {
+      "id": "button-theme-black",
+      "source": "Q13",
+      "kind": "prop",
+      "component": "Button",
+      "prop": "theme",
+      "from": "black",
+      "to": { "prop": "variant", "value": "secondary" },
+      "value": "changed"
+    },
+    {
+      "id": "button-theme-blue",
+      "source": "Q13",
+      "kind": "prop",
+      "component": "Button",
+      "prop": "theme",
+      "from": "blue",
+      "to": { "prop": "variant", "value": "primary" },
+      "value": "changed"
+    },
+    {
+      "id": "button-theme-red",
+      "source": "Q13",
+      "kind": "prop",
+      "component": "Button",
+      "prop": "theme",
+      "from": "red",
+      "to": { "prop": "variant", "value": "danger" },
+      "value": "changed"
+    },
+    {
+      "id": "button-rounded",
+      "source": "Q14",
+      "kind": "prop",
+      "component": "Button",
+      "prop": "rounded",
+      "to": null,
+      "value": "changed",
+      "note": "v2 모양으로 통일한다"
+    },
+    {
+      "id": "button-variant",
+      "source": "Q15",
+      "kind": "prop",
+      "component": "Button",
+      "prop": "variant",
+      "to": null,
+      "value": "changed",
+      "note": "v1 fill/outlined는 지우고 색은 theme 결정(Q13)을 따른다"
+    },
+    {
+      "id": "tag-type-line",
+      "source": "Q16",
+      "kind": "prop",
+      "component": "Tag",
+      "prop": "type",
+      "from": "line",
+      "to": { "prop": "type", "value": "subtle" },
+      "value": "changed"
+    },
+    {
+      "id": "tag-size-lg",
+      "source": "Q20",
+      "kind": "prop",
+      "component": "Tag",
+      "prop": "size",
+      "from": "lg",
+      "to": { "prop": "size", "value": "medium" },
+      "value": "changed"
+    },
+    {
+      "id": "callout-type-warning",
+      "source": "Q21",
+      "kind": "prop",
+      "component": "Callout",
+      "prop": "type",
+      "from": "warning",
+      "to": { "prop": "variant", "value": "danger" },
+      "value": "changed"
+    },
+    {
+      "id": "checkbox-color",
+      "source": "Q22",
+      "kind": "prop",
+      "component": "CheckBox",
+      "prop": "color",
+      "to": null,
+      "value": "changed"
+    },
+    {
+      "id": "radio-color",
+      "source": "Q22",
+      "kind": "prop",
+      "component": "Radio",
+      "prop": "color",
+      "to": null,
+      "value": "changed"
+    },
+    {
+      "id": "chip-iconcolor",
+      "source": "Q22",
+      "kind": "prop",
+      "component": "Chip",
+      "prop": "iconColor",
+      "to": null,
+      "value": "changed"
+    },
+    {
+      "id": "textfield-topaddon",
+      "source": "Q23",
+      "kind": "prop",
+      "component": "TextField",
+      "prop": "topAddon",
+      "to": null,
+      "value": "changed"
+    },
+    {
+      "id": "textfield-bottomaddon",
+      "source": "Q23",
+      "kind": "prop",
+      "component": "TextField",
+      "prop": "bottomAddon",
+      "to": null,
+      "value": "changed"
+    },
+    {
+      "id": "textfield-rightaddon",
+      "source": "Q23",
+      "kind": "prop",
+      "component": "TextField",
+      "prop": "rightAddon",
+      "to": null,
+      "value": "changed"
+    }
+  ],
   "notes": [
     "Q5 hover 짝 규칙은 미구현. hover 후보가 여럿이면 undecided(many-candidates)로 남는다",
     "미결: gray700/gray600 글자의 용도, 제목 스타일 6종(Q11), blue400 글자(fg.secondary.default와 fg.information.default가 같은 값)"
