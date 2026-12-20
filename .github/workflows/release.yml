@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  id-token: write
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
@@ -20,20 +21,18 @@ jobs:
       - name: Checkout Repo
         uses: actions/checkout@v6
 
+      # Node 24에 포함된 npm 11을 쓴다(OIDC는 11.5.1 이상 필요). npm 12는 changesets 2.x와 info 형식이 맞지 않으니 Node 메이저를 올릴 때 확인
       - name: Setup Node and pnpm
         uses: ./.github/actions/setup-node-pnpm
         with:
-          node-version: 22
+          node-version: 24
           pnpm-version: 10.26.2
 
       - name: Configure npm
         run: |
           cat << EOF > "$HOME/.npmrc"
           auto-install-peers=true
-          //registry.npmjs.org/:_authToken=$NPM_TOKEN
           EOF
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
       # TODO(@wuzoo): recursive가 아닌, 실제 diff 패키지만 빌드
       - name: Build packages
         run: pnpm -r build
@@ -47,4 +46,3 @@ jobs:
           createGithubReleases: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
