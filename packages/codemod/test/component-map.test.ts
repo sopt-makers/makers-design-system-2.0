@@ -126,6 +126,13 @@ describe("v2 대상이 @sopt-mds/ui 타입을 통과한다", () => {
       if ("manual" in p) continue;
       const to = p.to ?? prop;
       if (!p.values) target(v2, { prop: to }, p.element, `${name}.${prop}`);
+      for (const [add, value] of Object.entries(p.add ?? {})) {
+        const P = `React.ComponentProps<typeof ${v2}>`;
+        checks.push({
+          label: `${name}.${prop} add ${add}`,
+          code: `const _a${checks.length}: ${P}[${JSON.stringify(add)}] = ${JSON.stringify(value)};`,
+        });
+      }
       for (const [from, value] of Object.entries(p.values ?? {})) {
         target(v2, { prop: to, value }, false, `${name}.${prop}=${from}`);
       }
@@ -199,7 +206,7 @@ it("판정 표", async () => {
           : `${to.prop}=${to.value}`;
   const cell = (r: PropLookup) => {
     if (r.status === "auto")
-      return `auto       ${show(r.to)}${r.element ? " (요소로 감쌈)" : ""}`;
+      return `auto       ${show(r.to)}${r.element ? " (요소로 감쌈)" : ""}${r.when ? ` (${r.when}일 때만)` : ""}${r.add ? ` (+${Object.keys(r.add).join(", ")})` : ""}`;
     if (r.status === "decided")
       return `decided    ${show(r.to)} [${r.decisionId} ${r.value}]`;
     if (r.status === "manual")

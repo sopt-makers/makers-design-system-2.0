@@ -88,13 +88,13 @@ TextArea
   rightAddon             auto       rightAddon
   isError                auto       error
   validationFn           manual     logic  검증 결과를 error로 넘기도록 제품 코드에서 옮긴다
-  errorMessage           manual     structure  v1은 isError일 때만 보인다. v2는 helperText={isError ? errorMessage : undefined}로 옮긴다(Q17)
+  errorMessage           auto       helperText (isError일 때만)
   value                  auto       value
   disableEnterSubmit     manual     logic  v2에 없음. Enter 처리는 onKeyDown으로 제품 코드에서 한다
-  maxLength              manual     structure  v1은 입력을 막고 글자 수를 보여 준다. v2는 maxLength를 그대로 두고 showCount를 붙인다(Q18)
+  maxLength              auto       maxLength (+showCount)
   fixedHeight            manual     structure  v2에는 전용 prop이 없다. 높이 스타일로 같은 높이를 지정한다(Q19). v2 최대 높이는 170px이라 넘으면 --mds-textarea-max-height도 바꾼다
   maxHeight=130          decided    (지움) [textarea-maxheight-default changed]  (v1 기본값: 지우는 prop이라 생략한 요소는 그대로)
-  maxHeight              undecided
+  maxHeight              manual     structure  v1은 생략하면 130px까지 늘어난다. v2 TextArea에는 maxHeight가 없어 직접 쓴 값은 fixedHeight처럼 높이 스타일로 옮긴다(Q19)
 TextField
   className              auto       className
   topAddon               decided    (지움) [textfield-topaddon changed]

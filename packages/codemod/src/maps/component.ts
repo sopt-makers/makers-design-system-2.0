@@ -1,7 +1,7 @@
 // 컴포넌트 조회: (v1 컴포넌트, prop, 값) → status. 맵과 디자이너 결정만 본다(ADR 006).
 // (1) component-map.json에 있으면 auto(manual로 적은 것은 manual)
 // (2) 없으면 조건이 맞는 디자이너 결정(decided)
-// (3) 둘 다 없으면 undecided
+// (3) 둘 다 없으면 undecided(맵에 rest를 적은 prop은 manual)
 // v2에 대응이 없는 컴포넌트는 keep(v1 유지)이다
 
 import mapJson from "./component-map.json" with { type: "json" };
@@ -25,7 +25,13 @@ export type ComponentLookup =
   | { status: "undecided" };
 
 export type PropLookup =
-  | { status: "auto"; to: PropTarget; element?: true }
+  | {
+      status: "auto";
+      to: PropTarget;
+      element?: true;
+      when?: string;
+      add?: Record<string, true | string>;
+    }
   | {
       status: "decided";
       to: PropTarget;
@@ -59,6 +65,8 @@ export const lookupProp = (
       status: "auto",
       to: { prop: p.to ?? prop },
       ...(p.element ? { element: true } : {}),
+      ...(p.when ? { when: p.when } : {}),
+      ...(p.add ? { add: p.add } : {}),
     };
   }
   const mapped = value === undefined ? undefined : p?.values?.[value];
@@ -73,6 +81,7 @@ export const lookupProp = (
   );
   if (d)
     return { status: "decided", to: d.to, decisionId: d.id, value: d.value };
+  if (p?.rest) return { status: "manual", reason: p.rest, note: p.note };
   return { status: "undecided" };
 };
 

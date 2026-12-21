@@ -197,11 +197,14 @@
           "note": "v2에 없음. Enter 처리는 onKeyDown으로 제품 코드에서 한다"
         },
         "errorMessage": {
-          "manual": "structure",
-          "note": "v1은 isError일 때만 보인다. v2는 helperText={isError ? errorMessage : undefined}로 옮긴다(Q17)"
+          "to": "helperText",
+          "when": "isError",
+          "note": "v1은 isError일 때만 보인다. v2 helperText는 항상 보여서 isError일 때만 넘긴다(Q17)"
         },
         "maxLength": {
-          "manual": "structure",
+          "add": {
+            "showCount": true
+          },
           "note": "v1은 입력을 막고 글자 수를 보여 준다. v2는 maxLength를 그대로 두고 showCount를 붙인다(Q18)"
         },
         "rightAddon": {
@@ -210,7 +213,8 @@
         "maxHeight": {
           "default": "130",
           "values": {},
-          "note": "v1은 생략하면 130px까지 늘어난다. v2 TextArea에는 maxHeight가 없다"
+          "rest": "structure",
+          "note": "v1은 생략하면 130px까지 늘어난다. v2 TextArea에는 maxHeight가 없어 직접 쓴 값은 fixedHeight처럼 높이 스타일로 옮긴다(Q19)"
         },
         "fixedHeight": {
           "manual": "structure",

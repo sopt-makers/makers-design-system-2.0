@@ -24,6 +24,14 @@ const prop = z.union([
     default: z.string().optional(),
     /** `LeftIcon={IconX}` → `leftAddon={<IconX />}`. 값이 식별자일 때만 바꾼다 */
     element: z.literal(true).optional(),
+    /** 이 v1 prop이 참일 때만 값을 넘긴다: `helperText={isError ? errorMessage : undefined}`. 그 prop이 없으면 manual */
+    when: z.string().optional(),
+    /** 이 prop이 있으면 같이 쓰는 v2 prop. true는 `showCount`처럼 값 없이 쓴다 */
+    add: z
+      .record(z.string(), z.union([z.literal(true), z.string()]))
+      .optional(),
+    /** values에 없는 v1 값을 undecided 대신 이 사유의 manual로 본다(디자이너가 정할 것이 아닐 때) */
+    rest: z.enum(COMPONENT_MANUAL).optional(),
     note,
   }),
   manual,
