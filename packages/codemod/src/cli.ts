@@ -1,16 +1,17 @@
 #!/usr/bin/env node
-import { parseArgs } from "node:util";
 import { resolve } from "node:path";
-import { runToken } from "./run.ts";
+import { parseArgs } from "node:util";
+import { runCommand } from "./run.ts";
 import { collectRules, loadRule } from "./transforms/collect.ts";
 
 const TRANSFORMS = resolve(import.meta.dirname, "transforms");
 
 const COMMANDS: Record<string, string> = {
   token: "v1 색 토큰을 판정해 v2로 바꾸고 결과를 요약해요",
+  component: "v1 컴포넌트를 판정해 v2로 바꾸고 결과를 요약해요",
 };
 
-const HELP = `사용법: mds-migrate token <경로> [--dry] [--report <파일>]
+const HELP = `사용법: mds-migrate <명령> <경로> [--dry] [--report <파일>]
        mds-migrate --list
 
 명령
@@ -49,7 +50,10 @@ const main = (args: string[]): number => {
       rules.length === 0
         ? "등록된 규칙이 없어요."
         : rules
-            .map(({ name, description }) => `${name}  ${description}`)
+            .map(
+              ({ name, command, description }) =>
+                `${name}  [${command}] ${description}`,
+            )
             .join("\n"),
     );
     return 0;
@@ -60,15 +64,15 @@ const main = (args: string[]): number => {
     console.error(HELP);
     return 1;
   }
-  if (command !== "token") {
+  if (!Object.hasOwn(COMMANDS, command)) {
     console.error(`알 수 없는 명령이에요: ${command}`);
     return 1;
   }
   if (!target) {
-    console.error("경로를 지정해 주세요: mds-migrate token <경로>");
+    console.error(`경로를 지정해 주세요: mds-migrate ${command} <경로>`);
     return 1;
   }
-  return runToken(target, {
+  return runCommand(command, target, {
     dry: values.dry ?? false,
     report: values.report,
     transforms: TRANSFORMS,

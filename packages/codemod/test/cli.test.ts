@@ -42,7 +42,7 @@ describe("mds-migrate", () => {
   it("--help는 사용법을 출력하고 0으로 끝난다", () => {
     const { status, stdout } = run("--help");
     expect(status).toBe(0);
-    expect(stdout).toContain("mds-migrate token <경로>");
+    expect(stdout).toContain("mds-migrate <명령> <경로>");
   });
 
   it("--list는 src/transforms의 규칙 폴더를 모두 출력하고 0으로 끝난다", () => {
