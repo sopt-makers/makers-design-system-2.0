@@ -1,5 +1,6 @@
 // 어댑터(규칙)와 공통 판정 사이의 약속. 어댑터는 사용처를 Site로 넘기고, 판정 결과(Item)를 받아 소스를 바꾼다.
 import type { Usage } from "../maps/build.ts";
+import type { ComponentManual } from "../maps/component-map.schema.ts";
 
 export type { Usage };
 export const STATES = [
@@ -21,7 +22,13 @@ export type ManualReason =
   | "dynamic" // colors[key], 동적 키
   | "indirect" // 변수, 함수 인자, 함수 보간을 거침
   | "conditional" // 삼항, 논리식 안
-  | "unsupported-position"; // JSX prop, 기본 인자 등 스타일 밖
+  | "unsupported-position" // JSX prop, 기본 인자 등 스타일 밖
+  // 컴포넌트
+  | ComponentManual // 맵에 manual로 적은 사유
+  | "spread" // {...props}
+  | "dynamic-value" // 값별로 바꾸는 prop에 식을 넘김
+  | "non-jsx" // JSX 요소가 아닌 곳에서 참조
+  | "shared-wrapper"; // 같은 styled 래퍼를 쓰는 다른 요소가 막힘
 
 /** 어댑터가 넘기는 사용처. manual이 있으면 판정하지 않는다 */
 export type Site = {
@@ -52,10 +59,21 @@ export const REASON_LABEL: Record<
   indirect: "변수나 함수 인자를 거쳐서 읽을 수 없어요",
   conditional: "삼항·논리식 안이라 바꾸지 않았어요",
   "unsupported-position": "JSX prop, 기본 인자 등 스타일 밖에 쓰였어요",
+  "no-mapping": "대응표와 디자이너 결정에 없는 prop이나 값이에요",
+  hook: "훅이나 Provider로 쓰는 방식이 바뀌었어요",
+  compound: "하위 컴포넌트 구조가 바뀌었어요",
+  structure: "prop 구조가 바뀌었어요",
+  logic: "동작을 제품 코드로 옮겨야 해요",
+  other: "컴포넌트가 아닌 export예요",
+  spread: "{...props}로 넘겨서 어떤 prop인지 알 수 없어요",
+  "dynamic-value": "값별로 바꾸는 prop에 식을 넘겨서 값을 알 수 없어요",
+  "non-jsx": "JSX 요소가 아닌 곳(styled(), 타입, 변수 등)에서 참조했어요",
+  "shared-wrapper":
+    "같은 styled 래퍼를 쓰는 다른 요소를 바꿀 수 없어서 같이 뒀어요",
 };
 
 export type Verdict =
-  | { status: "auto"; reason: "same-value"; v2: string }
+  | { status: "auto"; reason: "same-value" | "mapped"; v2: string }
   | {
       status: "decided";
       reason: "decision" | "equivalence";
@@ -65,7 +83,11 @@ export type Verdict =
     }
   | {
       status: "undecided";
-      reason: "many-candidates" | "no-candidate" | "no-counterpart";
+      reason:
+        | "many-candidates"
+        | "no-candidate"
+        | "no-counterpart"
+        | "no-mapping";
     }
   | { status: "manual"; reason: ManualReason };
 

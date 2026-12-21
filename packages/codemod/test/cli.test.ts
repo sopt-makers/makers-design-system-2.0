@@ -139,6 +139,55 @@ describe("mds-migrate token", () => {
   });
 });
 
+/** component fixture 3개: 바뀌는 것, 바뀌면 안 되는 것(v1 유지 Skeleton 포함), manual */
+const makeComponentTarget = () => {
+  const dir = mkdtempSync(join(tmpdir(), "mds-cli-component-"));
+  mkdirSync(join(dir, "src"));
+  for (const name of ["decided", "keep", "manual"])
+    copyFileSync(
+      FIXTURE("component-jsx", `${name}.input.tsx`),
+      join(dir, `src/${name}.tsx`),
+    );
+  return dir;
+};
+
+describe("mds-migrate component", () => {
+  it("--dry --report는 소스를 쓰지 않고, component 규칙만 실행한다", () => {
+    const dir = makeComponentTarget();
+    const before = readFileSync(join(dir, "src/decided.tsx"), "utf8");
+    const report = join(dir, "out/report.json");
+    const { status, stdout } = run(
+      "component",
+      join(dir, "src"),
+      "--dry",
+      "--report",
+      report,
+    );
+    expect(status).toBe(0);
+    expect(stdout).toContain("mds-migrate component");
+    expect(stdout).toContain("component-jsx  검사한 파일 3개");
+    expect(stdout).not.toContain("color-import");
+    expect(stdout).toContain("v1 유지 1곳(Skeleton 등)");
+    expect(stdout).toContain("@sopt-mds/ui/index.css");
+    expect(readFileSync(join(dir, "src/decided.tsx"), "utf8")).toBe(before);
+    expect(JSON.parse(readFileSync(report, "utf8")).summary).toEqual({
+      auto: 0,
+      decided: 4,
+      undecided: 0,
+      manual: 6,
+    });
+  });
+
+  it("적용 결과가 fixture output과 같다", () => {
+    const dir = makeComponentTarget();
+    expect(run("component", join(dir, "src")).status).toBe(0);
+    for (const name of ["decided", "keep", "manual"])
+      expect(readFileSync(join(dir, `src/${name}.tsx`), "utf8")).toBe(
+        readFileSync(FIXTURE("component-jsx", `${name}.output.tsx`), "utf8"),
+      );
+  });
+});
+
 // 제품에서는 빌드 산출물(dist/cli.js)을 쓴다. 산출물이 있을 때만 src 실행과 결과가 같은지 본다.
 // 실패하면 dist가 src보다 오래된 것일 수 있으니 pnpm --filter @sopt-mds/codemod build 뒤 다시 돌린다
 const DIST = resolve(import.meta.dirname, "../dist/cli.js");
@@ -175,13 +224,27 @@ describe.skipIf(!existsSync(DIST))("dist/cli.js 스모크", () => {
     expect(dryB.status).toBe(0);
     const report = (dir: string) =>
       strip(JSON.parse(readFileSync(join(dir, "r.json"), "utf8")));
+    // 워커가 파일 결과를 쓰는 순서는 매번 다르므로 파일, 줄 순으로 맞춘다
     const items = (dir: string) =>
-      (report(dir).items as { file: string }[]).map((i) => ({
-        ...i,
-        file: i.file.split("/src/").at(-1),
-      }));
+      (report(dir).items as { file: string; line: number }[])
+        .map((i) => ({ ...i, file: i.file.split("/src/").at(-1) ?? "" }))
+        .sort((x, y) => x.file.localeCompare(y.file) || x.line - y.line);
     expect(items(a)).toEqual(items(b));
     expect(report(a).summary).toEqual(report(b).summary);
+
+    const component = (cli: string) => {
+      const dir = makeComponentTarget();
+      runWith(
+        cli,
+        "component",
+        join(dir, "src"),
+        "--dry",
+        "--report",
+        join(dir, "r.json"),
+      );
+      return items(dir);
+    };
+    expect(component(DIST)).toEqual(component(CLI));
 
     expect(runWith(DIST, "token", join(a, "src")).status).toBe(0);
     expect(runWith(CLI, "token", join(b, "src")).status).toBe(0);

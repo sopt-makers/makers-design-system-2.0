@@ -6,11 +6,11 @@ import { applyTransform } from "jscodeshift/src/testUtils.js";
 import type { FileRecord } from "../src/core/report.ts";
 import type { Item } from "../src/core/site.ts";
 
-export const itemsOf = (
+export const recordsOf = (
   module: Parameters<typeof applyTransform>[0],
   testsDir: string,
   fixture: string,
-): Item[] => {
+): FileRecord[] => {
   const log = join(mkdtempSync(join(tmpdir(), "mds-log-")), "log.jsonl");
   const path = join(testsDir, "..", "__testfixtures__", `${fixture}.input.tsx`);
   process.env.MDS_LOG = log;
@@ -27,8 +27,11 @@ export const itemsOf = (
   return readFileSync(log, "utf8")
     .trim()
     .split("\n")
-    .flatMap((line) => (JSON.parse(line) as FileRecord).items);
+    .map((line) => JSON.parse(line) as FileRecord);
 };
+
+export const itemsOf = (...args: Parameters<typeof recordsOf>): Item[] =>
+  recordsOf(...args).flatMap((r) => r.items);
 
 /** 리뷰용 한 줄 요약: "줄 v1 status reason [v2] [결정 value]" */
 export const brief = (items: Item[]): string[] =>

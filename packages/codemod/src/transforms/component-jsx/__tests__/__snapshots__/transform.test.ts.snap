@@ -1,0 +1,85 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`addon 판정 1`] = `
+[
+  "7 Button decided decision ActionButton button-theme-white,button-rounded,button-variant changed",
+  "8 Chip auto mapped Chip size=small",
+  "10 Button LeftIcon manual dynamic-value",
+]
+`;
+
+exports[`alias 판정 1`] = `
+[
+  "7 Tag auto mapped Tag size=medium",
+  "8 Tag {...} manual spread",
+]
+`;
+
+exports[`decided 판정 1`] = `
+[
+  "6 Button decided decision ActionButton variant=secondary button-theme-black,button-rounded,button-variant changed",
+  "9 Button decided decision ActionButton variant=danger button-theme-red,button-rounded,button-variant changed",
+  "10 Tag decided decision Tag type=subtle size=medium tag-type-line,tag-size-lg changed",
+  "13 Callout decided decision Callout variant=danger callout-type-warning changed",
+]
+`;
+
+exports[`defaults 판정 1`] = `
+[
+  "7 Toggle auto mapped Toggle size=large",
+  "8 Tag auto mapped Tag size=small",
+  "9 Chip auto mapped Chip size=small",
+  "10 Radio auto mapped Radio",
+]
+`;
+
+exports[`imports 판정 1`] = `
+[
+  "14 Toggle auto mapped Toggle size=large",
+  "15 Button decided decision ActionButton size=medium button-theme-white,button-rounded,button-variant changed",
+]
+`;
+
+exports[`keep 판정 1`] = `
+[
+  "9 Button {...} manual spread",
+  "10 Button theme manual dynamic-value",
+]
+`;
+
+exports[`manual 판정 1`] = `
+[
+  "7 Button manual non-jsx",
+  "8 useToast() manual hook",
+  "10 Dialog manual compound",
+  "13 Button {...} (Wide) manual spread",
+]
+`;
+
+exports[`rename-props 판정 1`] = `
+[
+  "6 Button decided decision ActionButton size=small button-theme-white,button-rounded,button-variant changed",
+  "9 TextField auto mapped TextField",
+  "10 SearchField auto mapped SearchField",
+  "11 CheckBox auto mapped Checkbox size=small",
+]
+`;
+
+exports[`textarea 판정 1`] = `
+[
+  "8 TextArea decided decision TextArea showCount=true textarea-maxheight-default changed",
+  "9 TextArea decided decision TextArea textarea-maxheight-default changed",
+  "10 TextArea decided decision TextArea textarea-maxheight-default changed",
+  "12 TextArea errorMessage (isError 없음) manual structure",
+  "14 TextArea maxHeight=52 manual structure",
+]
+`;
+
+exports[`wrapper 판정 1`] = `
+[
+  "8 Button (Wide) decided decision ActionButton size=large variant=secondary button-theme-black,button-rounded,button-variant changed",
+  "11 Button (Wide) decided decision ActionButton size=large button-theme-white,button-rounded,button-variant changed",
+  "13 Tag (Pill) manual shared-wrapper",
+  "14 Tag size (Pill) manual dynamic-value",
+]
+`;
