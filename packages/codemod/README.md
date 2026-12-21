@@ -1,6 +1,6 @@
 # @sopt-mds/codemod
 
-v1 색 토큰을 v2로 바꾸는 마이그레이션 도구
+v1 색 토큰과 컴포넌트를 v2로 바꾸는 마이그레이션 도구
 
 제품 레포에서 실행해요. Node 22.12 이상이 필요해요.
 
@@ -9,18 +9,26 @@ npx @sopt-mds/codemod@latest --list
 ```
 
 ```shell
-npx @sopt-mds/codemod@latest token <경로> <옵션>
+npx @sopt-mds/codemod@latest <명령> <경로> <옵션>
 ```
+
+| 명령 | 바꾸는 것 |
+|---|---|
+| `token` | v1 색 토큰(`@sopt-makers/colors`) → v2 `@sopt-mds/design-tokens` |
+| `component` | v1 컴포넌트(`@sopt-makers/ui`) → v2 `@sopt-mds/ui` |
 
 `<경로>`는 파일이나 폴더 하나예요.
 
 ## 사용 순서
 
-1. `@sopt-mds/design-tokens`를 설치해요. 도구는 import만 추가하고 설치하지 않아요.
+1. v2 패키지를 설치해요. 도구는 import만 추가하고 설치하지 않아요.
 
    ```shell
-   pnpm add @sopt-mds/design-tokens
+   pnpm add @sopt-mds/design-tokens   # token
+   pnpm add @sopt-mds/ui              # component
    ```
+
+   `component`를 쓰면 앱 진입점에서 `@sopt-mds/ui/index.css`도 import해 주세요.
 
 2. `--dry`로 먼저 결과를 확인해요.
 
@@ -52,23 +60,25 @@ npx @sopt-mds/codemod@latest token <경로> <옵션>
 
 ## 규칙
 
-`token`은 아래 규칙을 모두 실행해요.
+명령은 자기 규칙을 모두 실행해요.
 
-| 규칙 | 바꾸는 것 |
-|---|---|
-| [`color-import`](./src/transforms/color-import/README.md) | v1 `colors` import 참조 (`colors.gray10`) |
-| [`color-stitches-token`](./src/transforms/color-stitches-token/README.md) | stitches 테마 토큰 문자열 (`"$gray10"`) |
+| 명령 | 규칙 | 바꾸는 것 |
+|---|---|---|
+| `token` | [`color-import`](./src/transforms/color-import/README.md) | v1 `colors` import 참조 (`colors.gray10`) |
+| `token` | [`color-stitches-token`](./src/transforms/color-stitches-token/README.md) | stitches 테마 토큰 문자열 (`"$gray10"`) |
+| `component` | [`component-jsx`](./src/transforms/component-jsx/README.md) | v1 컴포넌트 JSX 요소 (`<Button size="lg">`) |
 
-`var(--colors-*)`, hex 값, 테마 정의(`stitches.config.ts`)는 바꾸지 않아요. 글자 토큰은 아직 지원하지 않아요.
+`token`은 `var(--colors-*)`, hex 값, 테마 정의(`stitches.config.ts`)를 바꾸지 않아요. 글자 토큰은 아직 지원하지 않아요.
+`component`는 훅(`useToast`), Provider, 하위 컴포넌트(`Dialog.Title`)를 바꾸지 않고 직접 고칠 곳으로 알려 줘요. `styled(Button)`으로 감싼 래퍼는 그 래퍼를 쓰는 요소가 모두 바뀔 수 있을 때만 바꿔요. v2에 대응이 없는 컴포넌트(Skeleton 등)는 v1 그대로 둬요.
 
 ## 결과 읽기
 
 | status | 뜻 | 할 일 |
 |---|---|---|
-| `auto` | 값이 같은 v2 토큰으로 바꿨어요 | 없어요 |
+| `auto` | 값이 같은 v2 토큰이나 1:1로 대응하는 v2 컴포넌트로 바꿨어요 | 없어요 |
 | `decided` | 디자이너 결정대로 바꿨어요 | 값이 바뀐 항목은 화면을 확인해요 |
 | `undecided` | 결정이 없어서 바꾸지 않았어요 | 디자이너 결정이 필요해요 |
-| `manual` | 코드를 읽지 못해서 바꾸지 않았어요 | 직접 고쳐요 |
+| `manual` | 코드를 읽지 못했거나 구조가 바뀌어서 바꾸지 않았어요 | 직접 고쳐요 |
 
 ## 더 보기
 

@@ -11,6 +11,7 @@
 `src/maps/component-map.json`은 개발자가 씁니다. 이름, prop, 값이 1:1로 대응하는 것(auto)과 코드를 직접 고쳐야 하는 것(manual: hook, compound, structure, logic)을 적습니다.
 `decisions.json`의 `component`에는 디자이너가 정한 prop·값 대응(decided)을 적습니다.
 v2에 대응이 없고 당분간 만들지 않는 컴포넌트(Skeleton, Tooltip 등)는 맵에 `keep`으로 적고 v1을 그대로 씁니다. 디자이너 결정에서도 `to: "keep-v1"`로 "이 요소는 v1으로 둔다"고 답할 수 있습니다.
+prop 하나를 바꾸는 것으로 끝나지 않는 결정은 맵의 `when`(다른 prop이 참일 때만 값을 넘김), `add`(prop을 함께 씀), `rest`(적지 않은 값을 undecided 대신 manual로)로 적습니다.
 판정 순서는 맵 → 결정 → undecided입니다. 스냅샷에 있는데 둘 다 없으면 디자이너 결정이 필요한 것으로 봅니다. prop을 생략한 요소도 v1 기본값으로 판정하고, 옮긴 값이 v2 기본값과 다르면 prop을 씁니다.
 
 ## 검토한 대안
