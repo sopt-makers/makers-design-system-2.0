@@ -166,6 +166,9 @@ importers:
       '@sopt-mds/tsconfig':
         specifier: workspace:*
         version: link:../../configs/tsconfig
+      '@sopt-mds/ui':
+        specifier: workspace:*
+        version: link:../ui
       '@types/jscodeshift':
         specifier: ^17.3.0
         version: 17.3.0

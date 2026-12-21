@@ -1,0 +1,368 @@
+{
+  "components": {
+    "Button": {
+      "to": "ActionButton",
+      "v2Defaults": {
+        "size": "medium",
+        "variant": "primary"
+      },
+      "props": {
+        "children": {},
+        "className": {},
+        "size": {
+          "default": "md",
+          "values": {
+            "sm": "small",
+            "md": "medium",
+            "lg": "large"
+          }
+        },
+        "theme": {
+          "default": "white",
+          "values": {},
+          "note": "v2 variant(primary, secondary, danger)와의 대응은 디자이너 결정"
+        },
+        "rounded": {
+          "default": "md",
+          "values": {},
+          "note": "v2에 없음"
+        },
+        "variant": {
+          "default": "fill",
+          "values": {},
+          "note": "v1 fill/outlined는 v2 variant와 뜻이 다르다"
+        },
+        "LeftIcon": {
+          "to": "leftAddon",
+          "element": true
+        },
+        "RightIcon": {
+          "to": "rightAddon",
+          "element": true
+        }
+      }
+    },
+    "CheckBox": {
+      "to": "Checkbox",
+      "props": {
+        "label": {},
+        "checked": {},
+        "size": {
+          "default": "sm",
+          "values": {
+            "sm": "small",
+            "lg": "large"
+          },
+          "note": "v2는 size를 생략하면 조상 값을 물려받아서 항상 쓴다"
+        }
+      }
+    },
+    "Radio": {
+      "v2Defaults": {
+        "size": "small"
+      },
+      "props": {
+        "label": {},
+        "checked": {},
+        "size": {
+          "default": "sm",
+          "values": {
+            "sm": "small",
+            "lg": "large"
+          }
+        }
+      }
+    },
+    "Toggle": {
+      "v2Defaults": {
+        "size": "small"
+      },
+      "props": {
+        "size": {
+          "default": "lg",
+          "values": {
+            "sm": "small",
+            "lg": "large"
+          }
+        }
+      }
+    },
+    "Tag": {
+      "v2Defaults": {
+        "size": "medium",
+        "shape": "rect",
+        "variant": "default",
+        "type": "solid"
+      },
+      "props": {
+        "children": {},
+        "className": {},
+        "size": {
+          "default": "sm",
+          "values": {
+            "sm": "small",
+            "md": "medium"
+          }
+        },
+        "shape": {
+          "default": "rect",
+          "values": {
+            "rect": "rect",
+            "pill": "pill"
+          }
+        },
+        "variant": {
+          "default": "default",
+          "values": {
+            "default": "default",
+            "primary": "primary",
+            "secondary": "secondary"
+          }
+        },
+        "type": {
+          "default": "solid",
+          "values": {
+            "solid": "solid"
+          }
+        }
+      }
+    },
+    "Chip": {
+      "v2Defaults": {
+        "size": "medium"
+      },
+      "props": {
+        "children": {},
+        "className": {},
+        "size": {
+          "default": "sm",
+          "values": {
+            "sm": "small",
+            "md": "medium"
+          }
+        },
+        "LeftIcon": {
+          "to": "leftAddon",
+          "element": true
+        },
+        "RightIcon": {
+          "to": "rightAddon",
+          "element": true
+        },
+        "active": {
+          "manual": "structure",
+          "note": "선택 상태는 v2 Chip.Toggle의 checked로 구조가 바뀐다"
+        }
+      }
+    },
+    "TextField": {
+      "props": {
+        "className": {},
+        "labelText": {
+          "to": "label"
+        },
+        "descriptionText": {
+          "to": "description"
+        },
+        "required": {},
+        "errorMessage": {},
+        "value": {},
+        "isError": {
+          "manual": "structure",
+          "note": "v2는 isError 없이 errorMessage로 오류를 표시한다"
+        },
+        "validationFn": {
+          "manual": "logic",
+          "note": "검증 결과를 errorMessage로 넘기도록 제품 코드에서 옮긴다"
+        }
+      }
+    },
+    "TextArea": {
+      "props": {
+        "className": {},
+        "value": {},
+        "isError": {
+          "to": "error"
+        },
+        "topAddon": {
+          "manual": "structure",
+          "note": "{ labelText, descriptionText } 객체가 label, description prop으로 바뀐다"
+        },
+        "validationFn": {
+          "manual": "logic",
+          "note": "검증 결과를 error로 넘기도록 제품 코드에서 옮긴다"
+        },
+        "disableEnterSubmit": {
+          "manual": "logic",
+          "note": "v2에 없음. Enter 처리는 onKeyDown으로 제품 코드에서 한다"
+        },
+        "errorMessage": {
+          "manual": "structure",
+          "note": "v1은 isError일 때만 보인다. v2는 helperText={isError ? errorMessage : undefined}로 옮긴다(Q17)"
+        },
+        "maxLength": {
+          "manual": "structure",
+          "note": "v1은 입력을 막고 글자 수를 보여 준다. v2는 maxLength를 그대로 두고 showCount를 붙인다(Q18)"
+        },
+        "rightAddon": {
+          "note": "v2 TextArea에도 rightAddon이 있다. v1의 객체 형태({ buttonContent, onClick })는 변환할 때 manual로 남긴다"
+        },
+        "maxHeight": {
+          "default": "130",
+          "values": {},
+          "note": "v1은 생략하면 130px까지 늘어난다. v2 TextArea에는 maxHeight가 없다"
+        },
+        "fixedHeight": {
+          "manual": "structure",
+          "note": "v2에는 전용 prop이 없다. 높이 스타일로 같은 높이를 지정한다(Q19). v2 최대 높이는 170px이라 넘으면 --mds-textarea-max-height도 바꾼다"
+        }
+      }
+    },
+    "SearchField": {
+      "props": {
+        "className": {},
+        "value": {},
+        "onSubmit": {
+          "to": "onSearch"
+        },
+        "onReset": {
+          "to": "onClear"
+        },
+        "disableEnterSubmit": {
+          "manual": "logic",
+          "note": "v2에 없음. Enter 처리는 onKeyDown으로 제품 코드에서 한다"
+        }
+      }
+    },
+    "Callout": {
+      "props": {
+        "children": {},
+        "type": {
+          "to": "variant",
+          "values": {
+            "danger": "danger",
+            "information": "information"
+          }
+        },
+        "hasIcon": {
+          "to": "showIcon"
+        },
+        "buttonLabel": {
+          "manual": "structure",
+          "note": "buttonLabel, onClick, isButtonDisabled가 action 객체로 바뀐다"
+        },
+        "onClick": {
+          "manual": "structure",
+          "note": "buttonLabel, onClick, isButtonDisabled가 action 객체로 바뀐다"
+        },
+        "isButtonDisabled": {
+          "manual": "structure",
+          "note": "buttonLabel, onClick, isButtonDisabled가 action 객체로 바뀐다"
+        }
+      }
+    },
+    "Dialog": {
+      "manual": "compound",
+      "note": "isOpen/onClose → open/onOpenChange, Footer → Actions로 구조가 바뀐다"
+    },
+    "DialogProvider": {
+      "manual": "hook",
+      "note": "v2 Dialog는 Provider 없이 open 상태로 연다"
+    },
+    "DialogContext": {
+      "manual": "hook"
+    },
+    "useDialog": {
+      "manual": "hook",
+      "note": "v2 Dialog는 open 상태로 연다"
+    },
+    "ToastProvider": {
+      "manual": "hook",
+      "note": "v2는 SnackBarProvider"
+    },
+    "Toast": {
+      "manual": "hook",
+      "note": "v2는 SnackBar"
+    },
+    "useToast": {
+      "manual": "hook",
+      "note": "v2는 useSnackBar"
+    },
+    "Tab": {
+      "manual": "compound",
+      "note": "tabItems 배열이 v2 Tabs의 하위 컴포넌트로 바뀐다"
+    },
+    "desktopVariables": {
+      "manual": "other",
+      "note": "CSS 변수 객체. 글자 토큰으로 옮긴다"
+    },
+    "mobileVariables": {
+      "manual": "other",
+      "note": "CSS 변수 객체. 글자 토큰으로 옮긴다"
+    },
+    "Test": {
+      "manual": "other",
+      "note": "v1 내부 테스트용 export"
+    },
+    "SelectV2": {
+      "manual": "compound",
+      "note": "v2 Select(#109)로 옮긴다. 하위 구성(Root, Trigger, TriggerContent, Menu, MenuItem)이 Select, Trigger, Menu, Item으로 바뀌고 visibleOptions는 maxHeight가 된다"
+    },
+    "Select": {
+      "manual": "compound",
+      "note": "v2 Select(#109)로 옮긴다. options 배열이 Select.Item 하위 컴포넌트로 바뀐다"
+    },
+    "Skeleton": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "Tooltip": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "UserMention": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "FieldBox": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "FieldBoxLabel": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "FieldBoxErrorMessage": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "TopAddon": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "BottomAddon": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "BottomSheetRoot": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "BottomSheetTrigger": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "BottomSheetContent": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "BottomSheetBody": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    },
+    "BottomSheetActionButton": {
+      "keep": true,
+      "note": "v2에 대응이 없고 당분간 만들지 않는다. v1을 그대로 쓴다"
+    }
+  }
+}
