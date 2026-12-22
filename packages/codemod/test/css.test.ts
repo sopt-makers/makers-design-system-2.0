@@ -34,6 +34,8 @@ describe("stateOf", () => {
     [["&[aria-disabled='true']"], "disabled"],
     [["&:focus-visible"], "focused"],
     [["@media (max-width: 768px)", "& > span"], "default"],
+    [["@media (hover:hover)"], "default"],
+    [["@media (hover:hover)", "&:hover"], "hover"],
     [["&:hover", "&:disabled"], null],
     [["&:not(:disabled):hover"], null],
   ])("%j → %s", (selectors, state) => {
