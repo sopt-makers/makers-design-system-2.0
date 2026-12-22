@@ -31,6 +31,8 @@ export type Site = {
   state?: State;
   context?: Context;
   manual?: ManualReason;
+  /** 삼항·논리식의 값 쪽. 조건이 상태(disabled 등)일 수 있지만 도구는 셀렉터로만 상태를 읽는다 */
+  branch?: true;
 };
 
 export const STATUSES = ["auto", "decided", "undecided", "manual"] as const;
@@ -69,5 +71,8 @@ export type Verdict =
     }
   | { status: "manual"; reason: ManualReason };
 
-/** 리포트 items[] 한 칸 (file, rule은 기록할 때 붙인다) */
-export type Item = Site & Verdict;
+/**
+ * 리포트 items[] 한 칸 (file, rule은 기록할 때 붙인다).
+ * check: 바꿨지만 사람이 볼 곳. conditional-state는 조건식 값인데 같은 값의 다른 상태 토큰이 있거나 기본 상태용 결정을 쓴 경우
+ */
+export type Item = Site & Verdict & { check?: "conditional-state" };

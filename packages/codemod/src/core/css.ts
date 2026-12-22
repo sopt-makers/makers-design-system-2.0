@@ -54,7 +54,8 @@ export const stateOf = (selectors: string[]): State | null => {
   // :not(:disabled)는 "disabled가 아닐 때"라 상태를 정할 수 없다
   if (selectors.some((s) => s.includes(":not("))) return null;
   const found = new Set<State>();
-  for (const s of selectors) {
+  // @media (hover:hover) 같은 at-rule은 상태가 아니다
+  for (const s of selectors.filter((s) => !s.trimStart().startsWith("@"))) {
     for (const [re, state] of STATE_PATTERNS) if (re.test(s)) found.add(state);
   }
   if (found.size > 1) return null;

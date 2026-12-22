@@ -40,9 +40,10 @@ export const brief = (items: Item[]): string[] =>
       i.reason,
       "v2" in i ? i.v2 : "",
       i.status === "decided" ? `${i.decisionId} ${i.value}` : "",
+      i.check ?? "",
     ]
-      .join(" ")
-      .trim(),
+      .filter((x) => x !== "")
+      .join(" "),
   );
 
 /** fixture마다 네 status가 모두 나와야 한다 */
