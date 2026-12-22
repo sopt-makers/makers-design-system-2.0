@@ -54,6 +54,7 @@ const positionOf = (start: ASTPath<MemberExpression>): Position => {
     if (!isBranch) break;
     path = path.parent;
   }
+  const branch = path !== start;
   // 템플릿 보간의 화살표 함수 `${(p) => ...}`는 함수가 놓인 자리로 본다
   const fn = path.parent.node as AnyNode;
   if (
@@ -63,7 +64,8 @@ const positionOf = (start: ASTPath<MemberExpression>): Position => {
   ) {
     path = path.parent;
   }
-  return positionAt(path);
+  const position = positionAt(path);
+  return branch && !position.manual ? { ...position, branch } : position;
 };
 
 const positionAt = (path: ASTPath): Position => {

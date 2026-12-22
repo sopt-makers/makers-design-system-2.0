@@ -90,13 +90,30 @@ export const judge = (site: Site): Item => {
   if (!site.usage) {
     return { ...site, status: "manual", reason: "unknown-property" };
   }
+  const verdict = classify({
+    v1: site.v1,
+    usage: site.usage,
+    state: site.state ?? "default",
+    context: site.context,
+  });
   return {
     ...site,
-    ...classify({
-      v1: site.v1,
-      usage: site.usage,
-      state: site.state ?? "default",
-      context: site.context,
-    }),
+    ...verdict,
+    ...(site.branch && stateMayDiffer(site.v1, site.usage, verdict)
+      ? { check: "conditional-state" as const }
+      : {}),
   };
+};
+
+/**
+ * 조건식 값을 바꿨는데 조건이 상태일 때 다른 토큰이 맞을 수 있는지.
+ * 같은 값·용도의 기본 아닌 상태 토큰이 있거나, 기본 상태용 결정(decided)을 썼으면 true
+ */
+const stateMayDiffer = (v1: string, usage: Usage, verdict: Verdict) => {
+  if (verdict.status === "decided") return true;
+  if (verdict.status !== "auto") return false;
+  const value = v1Colors[v1]?.value;
+  return v2Colors.some(
+    (t) => t.value === value && t.usage === usage && t.state !== "default",
+  );
 };

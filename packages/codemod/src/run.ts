@@ -174,6 +174,7 @@ export const runToken = (
   const changed = items.filter(
     (i) => i.status === "decided" && i.value === "changed",
   );
+  const stateChecks = items.filter((i) => i.check === "conditional-state");
   const lines = [
     `mds-migrate token ${targetArg}${options.dry ? dim("  (--dry: 파일은 바뀌지 않음)") : ""}`,
     "",
@@ -198,6 +199,10 @@ export const runToken = (
     if (changed.length)
       lines.push(
         `    ⚠ 이 중 ${changed.length}건은 화면 색이 바뀌어요. 눈으로 확인하세요`,
+      );
+    if (stateChecks.length)
+      lines.push(
+        `    ⚠ 이 중 ${stateChecks.length}건은 삼항·논리식 값이라 기본 상태로 판정했어요. 조건이 disabled 등 상태면 토큰을 고치세요`,
       );
   }
 
@@ -228,7 +233,9 @@ export const runToken = (
   const todo = items
     .filter(
       (i) =>
-        (i.status === "undecided" || i.status === "manual") &&
+        (i.status === "undecided" ||
+          i.status === "manual" ||
+          i.check !== undefined) &&
         !(i.v1 === "colors" && /(^|\/)stitches\.config\.[jt]sx?$/.test(i.file)),
     )
     .sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
@@ -238,7 +245,12 @@ export const runToken = (
       `확인할 곳 (${todo.length}건 중 ${Math.min(SHOWN, todo.length)}건)`,
     );
     for (const i of todo.slice(0, SHOWN)) {
-      const tag = i.status === "undecided" ? "결정 필요" : "직접 수정";
+      const tag =
+        i.status === "undecided"
+          ? "결정 필요"
+          : i.status === "manual"
+            ? "직접 수정"
+            : "상태 확인";
       lines.push(`    ${i.file}:${i.line}  ${i.v1}  ${dim(tag)}`);
     }
   }
