@@ -1,12 +1,12 @@
-// mds-migrate token: 규칙마다 jscodeshift CLI를 자식 프로세스로 실행하고(ADR 001),
+// mds-migrate <명령>: 그 명령의 규칙마다 jscodeshift CLI를 자식 프로세스로 실행하고(ADR 001),
 // 규칙이 MDS_LOG에 남긴 파일별 결과를 모아 터미널 요약, 리포트 JSON, 종료 코드를 정한다.
 import { spawnSync } from "node:child_process";
 import {
   existsSync,
   mkdirSync,
   mkdtempSync,
-  rmSync,
   readFileSync,
+  rmSync,
   statSync,
   writeFileSync,
 } from "node:fs";
@@ -15,7 +15,12 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import pkg from "../package.json" with { type: "json" };
 import type { FileRecord } from "./core/report.ts";
-import { REASON_LABEL, STATUSES, type Status } from "./core/site.ts";
+import {
+  CHECK_LABEL,
+  REASON_LABEL,
+  STATUSES,
+  type Status,
+} from "./core/site.ts";
 import {
   collectRules,
   type LoadedRule,
@@ -109,10 +114,27 @@ const repoOf = (dir: string, root: string) => {
   return url?.match(/[:/]([^/:]+\/[^/]+?)(?:\.git)?$/)?.[1] ?? basename(root);
 };
 
-export const runToken = (
+/** 명령마다 다른 터미널 문구 */
+type Text = { changed: string; footer: string; next?: string };
+const TEXT: Record<"token" | "component", Text> = {
+  token: {
+    changed: "화면 색이 바뀌어요",
+    footer: "var(--colors-*)와 hex 값은 이 도구가 보지 않아요",
+  },
+  component: {
+    changed: "화면이 바뀌어요",
+    footer: "훅, Provider, 하위 컴포넌트(Dialog.Title 등)는 직접 옮겨요",
+    next: "@sopt-mds/ui를 설치하고 앱 진입점에서 @sopt-mds/ui/index.css를 import해요",
+  },
+};
+
+export const runCommand = (
+  command: string,
   targetArg: string,
   options: { dry: boolean; report?: string; transforms: string },
 ): number => {
+  const text =
+    (TEXT as Record<string, Text | undefined>)[command] ?? TEXT.token;
   const target = resolve(targetArg);
   if (!existsSync(target)) {
     console.error(`경로가 없어요: ${targetArg}`);
@@ -120,7 +142,9 @@ export const runToken = (
   }
   let rules: LoadedRule[];
   try {
-    rules = collectRules(options.transforms).map(loadRule);
+    rules = collectRules(options.transforms)
+      .map(loadRule)
+      .filter((r) => r.command === command);
   } catch (error) {
     console.error(
       `규칙을 불러오지 못했어요: ${error instanceof Error ? error.message : error}`,
@@ -174,9 +198,8 @@ export const runToken = (
   const changed = items.filter(
     (i) => i.status === "decided" && i.value === "changed",
   );
-  const stateChecks = items.filter((i) => i.check === "conditional-state");
   const lines = [
-    `mds-migrate token ${targetArg}${options.dry ? dim("  (--dry: 파일은 바뀌지 않음)") : ""}`,
+    `mds-migrate ${command} ${targetArg}${options.dry ? dim("  (--dry: 파일은 바뀌지 않음)") : ""}`,
     "",
     "규칙별 파일 처리",
     ...runs.map(
@@ -198,12 +221,12 @@ export const runToken = (
     );
     if (changed.length)
       lines.push(
-        `    ⚠ 이 중 ${changed.length}건은 화면 색이 바뀌어요. 눈으로 확인하세요`,
+        `    ⚠ 이 중 ${changed.length}건은 ${text.changed}. 눈으로 확인하세요`,
       );
-    if (stateChecks.length)
-      lines.push(
-        `    ⚠ 이 중 ${stateChecks.length}건은 삼항·논리식 값이라 기본 상태로 판정했어요. 조건이 disabled 등 상태면 토큰을 고치세요`,
-      );
+    for (const [check, { text }] of Object.entries(CHECK_LABEL)) {
+      const n = items.filter((i) => i.check === check).length;
+      if (n) lines.push(`    ⚠ 이 중 ${n}건은 ${text}`);
+    }
   }
 
   // 사람이 처리할 사유: status별로 묶고 건수 많은 순, 위 3개만
@@ -250,12 +273,24 @@ export const runToken = (
           ? "결정 필요"
           : i.status === "manual"
             ? "직접 수정"
-            : "상태 확인";
-      lines.push(`    ${i.file}:${i.line}  ${i.v1}  ${dim(tag)}`);
+            : i.check && CHECK_LABEL[i.check].tag;
+      lines.push(`    ${i.file}:${i.line}  ${i.v1}  ${dim(tag ?? "")}`);
     }
   }
 
+  const kept = runs.flatMap((r) => r.records.flatMap((rec) => rec.kept ?? []));
+  if (kept.length) {
+    const names = [...new Set(kept)].sort().slice(0, 3).join(", ");
+    lines.push(
+      "",
+      dim(
+        `v1 유지 ${kept.length}곳(${names} 등)은 v2에 대응이 없어 바꾸지 않아요`,
+      ),
+    );
+  }
+
   const next = [
+    ...(text.next ? [text.next] : []),
     ...(options.report
       ? []
       : [
@@ -265,7 +300,7 @@ export const runToken = (
   ];
   if (next.length)
     lines.push("", "다음 단계", ...next.map((n, k) => `    ${k + 1}. ${n}`));
-  lines.push("", dim("var(--colors-*)와 hex 값은 이 도구가 보지 않아요"));
+  lines.push("", dim(text.footer));
 
   // 실패: 규칙 오류(exit≠0), 파일별 오류, 처리 수와 기록 수 불일치(로드 실패, 워커 급사)
   const failures = runs.flatMap((r) => [

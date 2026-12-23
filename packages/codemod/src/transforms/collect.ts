@@ -1,4 +1,4 @@
-// 규칙은 transforms/<이름>/index.{ts,js} 폴더 하나다. 빌드 엔트리, --list, token 실행이 모두 이 함수의 결과를 쓴다.
+// 규칙은 transforms/<이름>/index.{ts,js} 폴더 하나다. 빌드 엔트리, --list, 명령 실행이 모두 이 함수의 결과를 쓴다.
 // src에서는 index.ts, dist에서는 index.js를 찾는다(빌드가 같은 폴더 구조로 내보낸다).
 import { existsSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -18,7 +18,8 @@ export const collectRules = (dir: string): RuleFile[] =>
     })
     .sort((a, b) => a.name.localeCompare(b.name));
 
-export type LoadedRule = RuleFile & { description: string };
+/** command: 규칙이 속한 명령(token, component). 없으면 token */
+export type LoadedRule = RuleFile & { description: string; command: string };
 
 /**
  * jscodeshift는 규칙 로드 실패도 exit 0으로 끝내므로(ADR 001) 실행 전에 require로 확인한다.
@@ -32,5 +33,6 @@ export const loadRule = (rule: RuleFile): LoadedRule => {
   return {
     ...rule,
     description: typeof mod.description === "string" ? mod.description : "",
+    command: typeof mod.command === "string" ? mod.command : "token",
   };
 };

@@ -7,6 +7,8 @@ export type FileRecord = {
   file: string;
   rule: string;
   items: Item[];
+  /** v2에 대응이 없어 v1으로 두는 컴포넌트(component 명령). 비율에 넣지 않는다 */
+  kept?: string[];
   error?: string;
 };
 

@@ -1,6 +1,6 @@
 # codemod 계약 (초안)
 
-토큰 명령과 나중에 추가될 수 있는 컴포넌트 명령이 함께 지킬 약속입니다. `token` 명령과 리포트는 구현했고, **미결**로 표시한 항목은 바뀔 수 있습니다.
+`token`과 `component` 명령이 함께 지킬 약속입니다. 두 명령과 리포트는 구현했고, **미결**로 표시한 항목은 바뀔 수 있습니다.
 
 ## 1. 마커 주석 (선택 기능)
 
@@ -38,7 +38,8 @@ mds-migrate(<rule>): <사유 코드> [<결정 id>]
       "state": "<default | hover | pressed | disabled | focused, 읽었을 때만>",
       "v2": "<v2 토큰, 있을 때만>",
       "decisionId": "<decided일 때만>",
-      "value": "<decided일 때만: same | changed (decisions.json의 값 변화)>"
+      "value": "<decided일 때만: same | changed (decisions.json의 값 변화)>",
+      "check": "<바꿨지만 사람이 확인할 때만: 확인 코드>"
     }
   ]
 }
@@ -60,12 +61,28 @@ mds-migrate(<rule>): <사유 코드> [<결정 id>]
 - `undecided`: `many-candidates`(같은 값 후보 여럿), `no-candidate`(용도·상태에 맞는 같은 값 없음), `no-counterpart`(v2에 같은 값이 전혀 없음)
 - `manual`: `unknown-token`, `unknown-property`, `ambiguous-property`, `mixed-state`, `dynamic`, `indirect`, `conditional`, `unsupported-position`
 
+확인 코드(`check`): 소스는 바꿨지만 사람이 볼 곳입니다. status와 건수는 그대로입니다.
+
+- `conditional-state`: 조건식 값이라 기본 상태로 판정했습니다(token)
+- `wrapper-state`: `styled()` 래퍼에 직접 쓴 `:hover`, `:active` 스타일이 v2 스타일에 밀릴 수 있습니다(component)
+- `search-click`: v2 SearchField는 돋보기를 눌러 검색할 수 없고 Enter로만 검색합니다(component)
+
+component 명령(`component-jsx`)
+
+- 항목은 JSX 요소, 하위 컴포넌트 요소, 훅 호출, JSX 밖 참조 하나씩입니다. 하위 컴포넌트가 같은 컴포넌트 요소 안에 있으면 바깥 요소 한 건으로 셉니다.
+- `v1`: 컴포넌트 이름(`Button`, `Dialog.Title`, `useToast()`). 막힌 요소는 막힌 prop을 붙입니다(`Button theme=white`, `Button {...}`, 생략한 prop은 `Button theme=white (생략)`). 래퍼 요소는 래퍼 이름을 붙입니다(`Button (Wide)`).
+- `v2`: v2 컴포넌트와 새로 쓰거나 값이 바뀐 prop(`ActionButton size=large variant=secondary`).
+- `decisionId`: 쓰인 결정 id를 쉼표로 잇습니다. 하나라도 `changed`면 `value`는 `changed`입니다.
+- 사유 코드: `auto`는 `mapped`, `decided`는 `decision`, `undecided`는 `no-mapping`, `manual`은 대응표의 사유(`hook`, `compound`, `structure`, `logic`, `other`)와 `spread`, `dynamic-value`(값별로 바꾸는 prop에 식), `non-jsx`(JSX 밖 참조), `shared-wrapper`(같은 styled 래퍼의 다른 요소가 막힘)입니다.
+- v2에 대응이 없어 v1을 그대로 쓰는 요소는 항목을 만들지 않고 파일 기록의 `kept`(컴포넌트 이름 목록)에 남깁니다. `summary`와 `items`에는 들어가지 않습니다.
+
 - **미결**: `repo`는 git remote origin의 `owner/name`을 쓰고, remote가 없으면 폴더 이름을 씁니다. worktree로 돌리면 폴더 이름이 임의라서, 리포트를 합칠 때 레포를 구분할 수 없기 때문입니다.
 
 ## 3. CLI
 
 ```
 mds-migrate token <경로> [--dry] [--report <파일>]
+mds-migrate component <경로> [--dry] [--report <파일>]
 mds-migrate --list
 ```
 
@@ -79,7 +96,7 @@ mds-migrate token ./src --dry --report ~/mds-report/token.json
 
 Node 22.12 이상이 필요합니다. 빌드된 규칙(`dist/transforms/*/index.js`)이 ES 모듈이고 jscodeshift가 `require`로 읽기 때문입니다(22.11에서는 `require() of ES Module` 오류).
 
-`token`은 `src/transforms`의 규칙을 이름순으로 모두 실행합니다. jscodeshift 기본 옵션은 `--parser=tsx --extensions=js,jsx,ts,tsx`이고, `**/*.d.ts`와 `**/node_modules/**`는 제외합니다.
+각 명령은 `src/transforms`에서 그 명령의 규칙(모듈의 `command`, 없으면 `token`)을 이름순으로 모두 실행합니다. jscodeshift 기본 옵션은 `--parser=tsx --extensions=js,jsx,ts,tsx`이고, `**/*.d.ts`와 `**/node_modules/**`는 제외합니다.
 
 | 옵션 | 동작 | 상태 |
 |---|---|---|

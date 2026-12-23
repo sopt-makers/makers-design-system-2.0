@@ -65,11 +65,16 @@ export const memberOf = (
 export const withRecord = (
   rule: string,
   file: string,
-  run: () => { items: Item[]; source: string },
+  run: () => { items: Item[]; source: string; kept?: string[] },
 ): string => {
   try {
-    const { items, source } = run();
-    record({ file, rule, items: items.sort(byLine) });
+    const { items, source, kept } = run();
+    record({
+      file,
+      rule,
+      items: items.sort(byLine),
+      ...(kept?.length ? { kept } : {}),
+    });
     return source;
   } catch (error) {
     record({
