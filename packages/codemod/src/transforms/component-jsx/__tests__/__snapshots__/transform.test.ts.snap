@@ -60,7 +60,7 @@ exports[`rename-props 판정 1`] = `
 [
   "6 Button decided decision ActionButton size=small button-theme-white,button-rounded,button-variant changed",
   "9 TextField auto mapped TextField",
-  "10 SearchField auto mapped SearchField",
+  "10 SearchField auto mapped SearchField search-click",
   "11 CheckBox auto mapped Checkbox size=small",
 ]
 `;
@@ -79,7 +79,8 @@ exports[`wrapper 판정 1`] = `
 [
   "8 Button (Wide) decided decision ActionButton size=large variant=secondary button-theme-black,button-rounded,button-variant changed",
   "11 Button (Wide) decided decision ActionButton size=large button-theme-white,button-rounded,button-variant changed",
-  "13 Tag (Pill) manual shared-wrapper",
-  "14 Tag size (Pill) manual dynamic-value",
+  "13 Button (Hover) decided decision ActionButton size=small button-theme-white,button-rounded,button-variant changed wrapper-state",
+  "15 Tag (Pill) manual shared-wrapper",
+  "16 Tag size (Pill) manual dynamic-value",
 ]
 `;

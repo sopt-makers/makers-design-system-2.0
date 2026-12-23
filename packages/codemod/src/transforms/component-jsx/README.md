@@ -15,6 +15,8 @@ v1 `@sopt-makers/ui`에서 import한 컴포넌트의 참조를 판정하고, 바
 생략한 prop은 v1 기본값으로 판정합니다. 옮긴 값이 v2 기본값과 다르면 prop을 써 줍니다(예: Toggle 생략 → `size="large"`).
 대응표의 `when`은 다른 prop이 참일 때만 값을 넘기고(`helperText={isError ? errorMessage : undefined}`, 그 prop이 없으면 manual), `add`는 prop을 함께 씁니다(`maxLength` → `maxLength showCount`).
 
+바꾸지만 결과를 확인해야 하는 곳에는 `check`를 붙입니다. 래퍼에 `:hover`나 `:active` 스타일이 있으면 `wrapper-state`(v2 셀렉터의 우선순위가 더 높아 래퍼 색이 밀릴 수 있음), 대응표에 `check`를 적은 prop은 그 사유(`onSubmit` → `search-click`)입니다.
+
 JSX는 원본 문자열에서 바뀌는 위치만 고칩니다. recast로 다시 찍으면 `return ( <JSX> )` 안의 빈 줄이 사라지기 때문입니다.
 
 import 처리(`src/core/imports.ts`)

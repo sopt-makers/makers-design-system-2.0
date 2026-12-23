@@ -10,6 +10,8 @@ export const Wrapped = ({ size }: { size: 'sm' | 'md' }) => (
       취소
     </Wide>
     <Wide size='large'>확인</Wide>
+    {/* 래퍼에 직접 쓴 hover 색은 v2 스타일에 밀릴 수 있어 확인할 곳으로 올린다 */}
+    <Hover size='small'>메시지</Hover>
     {/* 하나라도 막히면 래퍼 전체를 그대로 둔다 */}
     <Pill type='line'>새 글</Pill>
     <Pill size={size}>식</Pill>
@@ -18,6 +20,12 @@ export const Wrapped = ({ size }: { size: 'sm' | 'md' }) => (
 
 const Wide = styled(ActionButton)`
   width: 100%;
+`;
+
+const Hover = styled(ActionButton)`
+  &:hover {
+    background-color: gray;
+  }
 `;
 
 // stitches 모양도 같다

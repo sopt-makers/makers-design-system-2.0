@@ -1,6 +1,9 @@
 // 어댑터(규칙)와 공통 판정 사이의 약속. 어댑터는 사용처를 Site로 넘기고, 판정 결과(Item)를 받아 소스를 바꾼다.
 import type { Usage } from "../maps/build.ts";
-import type { ComponentManual } from "../maps/component-map.schema.ts";
+import type {
+  ComponentCheck,
+  ComponentManual,
+} from "../maps/component-map.schema.ts";
 
 export type { Usage };
 export const STATES = [
@@ -74,6 +77,28 @@ export const REASON_LABEL: Record<
     "같은 styled 래퍼를 쓰는 다른 요소를 바꿀 수 없어서 같이 뒀어요",
 };
 
+/** 바꿨지만 사람이 볼 이유 */
+export type Check =
+  | "conditional-state" // 조건식 값인데 같은 값의 다른 상태 토큰이 있거나 기본 상태용 결정을 쓴 경우
+  | "wrapper-state" // styled 래퍼에 직접 쓴 :hover, :active 스타일이 v2 셀렉터에 밀릴 수 있음
+  | ComponentCheck; // 맵에 check로 적은 동작 차이
+
+/** 터미널 요약의 "이 중 n건은 ..." 문구와 목록에 붙는 이름 */
+export const CHECK_LABEL: Record<Check, { text: string; tag: string }> = {
+  "conditional-state": {
+    text: "삼항·논리식 값이라 기본 상태로 판정했어요. 조건이 disabled 등 상태면 토큰을 고치세요",
+    tag: "상태 확인",
+  },
+  "wrapper-state": {
+    text: "styled 래퍼에 :hover나 :active 스타일이 있어요. v2 스타일에 밀릴 수 있으니 확인하세요",
+    tag: "래퍼 스타일 확인",
+  },
+  "search-click": {
+    text: "SearchField라 돋보기를 눌러 검색할 수 없어요. v2는 Enter로만 검색해요",
+    tag: "동작 확인",
+  },
+};
+
 export type Verdict =
   | { status: "auto"; reason: "same-value" | "mapped"; v2: string }
   | {
@@ -93,8 +118,5 @@ export type Verdict =
     }
   | { status: "manual"; reason: ManualReason };
 
-/**
- * 리포트 items[] 한 칸 (file, rule은 기록할 때 붙인다).
- * check: 바꿨지만 사람이 볼 곳. conditional-state는 조건식 값인데 같은 값의 다른 상태 토큰이 있거나 기본 상태용 결정을 쓴 경우
- */
-export type Item = Site & Verdict & { check?: "conditional-state" };
+/** 리포트 items[] 한 칸 (file, rule은 기록할 때 붙인다). check는 바꿨지만 사람이 볼 곳 */
+export type Item = Site & Verdict & { check?: Check };

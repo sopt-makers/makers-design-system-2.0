@@ -15,7 +15,12 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import pkg from "../package.json" with { type: "json" };
 import type { FileRecord } from "./core/report.ts";
-import { REASON_LABEL, STATUSES, type Status } from "./core/site.ts";
+import {
+  CHECK_LABEL,
+  REASON_LABEL,
+  STATUSES,
+  type Status,
+} from "./core/site.ts";
 import {
   collectRules,
   type LoadedRule,
@@ -193,7 +198,6 @@ export const runCommand = (
   const changed = items.filter(
     (i) => i.status === "decided" && i.value === "changed",
   );
-  const stateChecks = items.filter((i) => i.check === "conditional-state");
   const lines = [
     `mds-migrate ${command} ${targetArg}${options.dry ? dim("  (--dry: 파일은 바뀌지 않음)") : ""}`,
     "",
@@ -219,10 +223,10 @@ export const runCommand = (
       lines.push(
         `    ⚠ 이 중 ${changed.length}건은 ${text.changed}. 눈으로 확인하세요`,
       );
-    if (stateChecks.length)
-      lines.push(
-        `    ⚠ 이 중 ${stateChecks.length}건은 삼항·논리식 값이라 기본 상태로 판정했어요. 조건이 disabled 등 상태면 토큰을 고치세요`,
-      );
+    for (const [check, { text }] of Object.entries(CHECK_LABEL)) {
+      const n = items.filter((i) => i.check === check).length;
+      if (n) lines.push(`    ⚠ 이 중 ${n}건은 ${text}`);
+    }
   }
 
   // 사람이 처리할 사유: status별로 묶고 건수 많은 순, 위 3개만
@@ -269,8 +273,8 @@ export const runCommand = (
           ? "결정 필요"
           : i.status === "manual"
             ? "직접 수정"
-            : "상태 확인";
-      lines.push(`    ${i.file}:${i.line}  ${i.v1}  ${dim(tag)}`);
+            : i.check && CHECK_LABEL[i.check].tag;
+      lines.push(`    ${i.file}:${i.line}  ${i.v1}  ${dim(tag ?? "")}`);
     }
   }
 

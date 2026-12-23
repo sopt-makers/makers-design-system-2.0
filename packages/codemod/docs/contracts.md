@@ -38,7 +38,8 @@ mds-migrate(<rule>): <사유 코드> [<결정 id>]
       "state": "<default | hover | pressed | disabled | focused, 읽었을 때만>",
       "v2": "<v2 토큰, 있을 때만>",
       "decisionId": "<decided일 때만>",
-      "value": "<decided일 때만: same | changed (decisions.json의 값 변화)>"
+      "value": "<decided일 때만: same | changed (decisions.json의 값 변화)>",
+      "check": "<바꿨지만 사람이 확인할 때만: 확인 코드>"
     }
   ]
 }
@@ -59,6 +60,12 @@ mds-migrate(<rule>): <사유 코드> [<결정 id>]
 - `decided`: `decision`(token 결정), `equivalence`(같은 값으로 본 결정)
 - `undecided`: `many-candidates`(같은 값 후보 여럿), `no-candidate`(용도·상태에 맞는 같은 값 없음), `no-counterpart`(v2에 같은 값이 전혀 없음)
 - `manual`: `unknown-token`, `unknown-property`, `ambiguous-property`, `mixed-state`, `dynamic`, `indirect`, `conditional`, `unsupported-position`
+
+확인 코드(`check`): 소스는 바꿨지만 사람이 볼 곳입니다. status와 건수는 그대로입니다.
+
+- `conditional-state`: 조건식 값이라 기본 상태로 판정했습니다(token)
+- `wrapper-state`: `styled()` 래퍼에 직접 쓴 `:hover`, `:active` 스타일이 v2 스타일에 밀릴 수 있습니다(component)
+- `search-click`: v2 SearchField는 돋보기를 눌러 검색할 수 없고 Enter로만 검색합니다(component)
 
 component 명령(`component-jsx`)
 

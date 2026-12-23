@@ -6,6 +6,7 @@
 
 import mapJson from "./component-map.json" with { type: "json" };
 import {
+  type ComponentCheck,
   type ComponentManual,
   componentMapSchema,
 } from "./component-map.schema.ts";
@@ -31,6 +32,7 @@ export type PropLookup =
       element?: true;
       when?: string;
       add?: Record<string, true | string>;
+      check?: ComponentCheck;
     }
   | {
       status: "decided";
@@ -67,6 +69,7 @@ export const lookupProp = (
       ...(p.element ? { element: true } : {}),
       ...(p.when ? { when: p.when } : {}),
       ...(p.add ? { add: p.add } : {}),
+      ...(p.check ? { check: p.check } : {}),
     };
   }
   const mapped = value === undefined ? undefined : p?.values?.[value];

@@ -227,7 +227,9 @@
         "className": {},
         "value": {},
         "onSubmit": {
-          "to": "onSearch"
+          "to": "onSearch",
+          "check": "search-click",
+          "note": "v1은 돋보기 버튼을 눌러도 검색하지만 v2는 Enter로만 검색한다"
         },
         "onReset": {
           "to": "onClear"

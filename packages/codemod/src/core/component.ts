@@ -10,7 +10,7 @@ import {
   v1Defaults,
 } from "../maps/component.ts";
 import v1Json from "../maps/v1/ui@2.11.0.json" with { type: "json" };
-import type { Verdict } from "./site.ts";
+import type { Check, Verdict } from "./site.ts";
 
 const v1Props = (component: string): Record<string, string[]> =>
   (v1Json.exports as Record<string, { props?: Record<string, string[]> }>)[
@@ -46,6 +46,7 @@ export type ElementResult =
       v1: string;
       verdict: Verdict;
       change?: Change;
+      check?: Check;
     };
 
 /** 값마다 다르게 바꾸는 prop인지. 그렇다면 식으로 넘긴 값은 판정할 수 없다 */
@@ -85,6 +86,7 @@ export const judgeElement = (
   const edits = new Map<string, Edit>();
   const added: Change["added"] = [];
   const decisions: { id: string; value: "same" | "changed" }[] = [];
+  let check: Check | undefined;
   const use = (r: PropLookup) => {
     if (r.status === "decided")
       decisions.push({ id: r.decisionId, value: r.value });
@@ -108,6 +110,7 @@ export const judgeElement = (
     if (r.status === "auto" && r.element && attr.kind !== "identifier")
       return manual(label, "dynamic-value");
     use(r);
+    if (r.status === "auto" && r.check) check = r.check;
     let when: string | undefined;
     if (r.status === "auto" && r.when) {
       const cond = attrs.find(
@@ -170,6 +173,7 @@ export const judgeElement = (
       v1: component,
       verdict: { status: "auto", reason: "mapped", v2 },
       change,
+      check,
     };
   return {
     v1: component,
@@ -181,5 +185,6 @@ export const judgeElement = (
       value: decisions.some((d) => d.value === "changed") ? "changed" : "same",
     },
     change,
+    check,
   };
 };

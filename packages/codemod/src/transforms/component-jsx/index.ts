@@ -156,9 +156,9 @@ const applyEdits = (source: string, edits: TextEdit[]) =>
 
 /**
  * `const W = styled(X)`...``, `styled(X)({})`, `styled(X, {})`의 W. p는 X 식별자.
- * export한 래퍼는 다른 파일에서 쓸 수 있어 보지 않는다
+ * export한 래퍼는 다른 파일에서 쓸 수 있어 보지 않는다. init은 스타일까지 포함한 styled() 식
  */
-const wrapperOf = (p: ASTPath): string | undefined => {
+const wrapperOf = (p: ASTPath): { name: string; init: unknown } | undefined => {
   const call = p.parent.node as AnyNode;
   const callee = call.callee as AnyNode | undefined;
   if (
@@ -189,7 +189,7 @@ const wrapperOf = (p: ASTPath): string | undefined => {
     (q.parent.parent.parent?.node as AnyNode)?.type === "ExportNamedDeclaration"
   )
     return undefined;
-  return id.name as string;
+  return { name: id.name as string, init: q.node };
 };
 
 /** name을 JSX 태그 말고 다른 곳에서 참조하는지(선언, 속성 이름 제외) */
@@ -255,7 +255,12 @@ export default function transform(file: FileInfo, api: API): string {
       uses: Use[];
       ref?: ASTPath;
     }[] = [];
-    const wrappers: { binding: Binding; name: string; ref: ASTPath }[] = [];
+    const wrappers: {
+      binding: Binding;
+      name: string;
+      init: unknown;
+      ref: ASTPath;
+    }[] = [];
     const attrsOf = (path: ASTPath<JSXOpeningElement>) =>
       (path.node.attributes ?? []).map(attrOf(file.source));
     // 바꾸지 못한 참조가 남는 바인딩. 남으면 v1 import 지정자를 지우지 않는다
@@ -307,7 +312,12 @@ export default function transform(file: FileInfo, api: API): string {
           kept.push(b.imported);
           return;
         }
-        items.push({ line: lineOf(path.node), v1: r.v1, ...r.verdict });
+        items.push({
+          line: lineOf(path.node),
+          v1: r.v1,
+          ...r.verdict,
+          ...(r.check ? { check: r.check } : {}),
+        });
         if (r.change)
           pending.push({
             binding: b,
@@ -341,7 +351,7 @@ export default function transform(file: FileInfo, api: API): string {
             ? wrapperOf(p)
             : undefined;
         if (wrapper) {
-          wrappers.push({ binding: b, name: wrapper, ref: p });
+          wrappers.push({ binding: b, ...wrapper, ref: p });
           return;
         }
         const call =
@@ -361,7 +371,7 @@ export default function transform(file: FileInfo, api: API): string {
     }
 
     // 래퍼는 같은 래퍼를 쓰는 요소가 모두 바뀔 수 있을 때만 함께 바꾼다(styled() 인자가 하나라서)
-    for (const { binding: b, name, ref } of wrappers) {
+    for (const { binding: b, name, init, ref } of wrappers) {
       const line = lineOf(ref.node as { loc?: { start: { line: number } } });
       const uses = root
         .find(j.JSXOpeningElement)
@@ -377,13 +387,23 @@ export default function transform(file: FileInfo, api: API): string {
         continue;
       }
       const ok = uses.every(({ r }) => !r.keep && r.change);
+      // v2의 상태 셀렉터(:not(:disabled):not([aria-disabled]):hover)가 래퍼의 &:hover보다 우선순위가 높다
+      const styled = /:(hover|active)\b/.test(textOf(file.source, init))
+        ? ("wrapper-state" as const)
+        : undefined;
       for (const { path, r } of uses) {
         if (r.keep) continue;
         const label = `${r.v1} (${name})`;
         const useLine = lineOf(path.node);
-        if (ok || !r.change)
-          items.push({ line: useLine, v1: label, ...r.verdict });
-        else
+        if (ok || !r.change) {
+          const check = ok ? (r.check ?? styled) : undefined;
+          items.push({
+            line: useLine,
+            v1: label,
+            ...r.verdict,
+            ...(check ? { check } : {}),
+          });
+        } else
           items.push({
             line: useLine,
             v1: label,
