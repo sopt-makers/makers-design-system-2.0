@@ -1,8 +1,13 @@
 // 어댑터들이 같이 쓰는 AST 도우미
-import type { ASTPath, JSCodeshift, MemberExpression } from "jscodeshift";
+import type {
+  ASTPath,
+  Collection,
+  JSCodeshift,
+  MemberExpression,
+} from "jscodeshift";
 import { stateOf } from "./css.ts";
 import { record } from "./report.ts";
-import type { Item, State } from "./site.ts";
+import type { Item, ManualReason, State } from "./site.ts";
 
 const byLine = (a: Item, b: Item) => a.line - b.line;
 
@@ -86,3 +91,64 @@ export const withRecord = (
     throw error;
   }
 };
+
+/**
+ * import한 이름을 찾은 Identifier가 진짜 참조인지. import 지정자, `obj.colors` 같은 속성 이름,
+ * `{ colors: ... }` 키, 안쪽 스코프가 다시 선언한 같은 이름은 아니다
+ */
+export const isReference = (path: ASTPath): boolean => {
+  const node = path.node as AnyNode;
+  const parent = path.parent.node as AnyNode;
+  if (parent.type === "ImportSpecifier") return false;
+  if (parent.type === "ExportSpecifier" && parent.local !== node) return false;
+  if (parent.type === "JSXAttribute") return false;
+  if ((parent.property === node || parent.key === node) && !parent.computed)
+    return false;
+  try {
+    const scope = path.scope?.lookup(node.name as string);
+    return !scope || scope.isGlobal;
+  } catch {
+    // ast-types는 `const [, x] = ...`처럼 빈칸이 있는 배열 구조분해에서 던진다. 스코프를 모르면 참조로 본다
+    return true;
+  }
+};
+
+export type MemberRef = { line: number; v1: string } & (
+  | { member: ASTPath<MemberExpression> }
+  | { manual: ManualReason }
+);
+
+/** import한 객체(locals)의 참조를 모두 찾는다. `colors.gray10`이 아니면(변수로 넘김, 동적 키) manual */
+export const memberRefs = (
+  j: JSCodeshift,
+  root: Collection,
+  locals: string[],
+): MemberRef[] =>
+  root
+    .find(j.Identifier)
+    .filter((p) => locals.includes(p.node.name) && isReference(p))
+    .paths()
+    .map((p) => {
+      const line = p.node.loc?.start.line ?? 0;
+      const parent = p.parent.node as AnyNode;
+      if (parent.type !== "MemberExpression" || parent.object !== p.node)
+        return { line, v1: p.node.name, manual: "indirect" };
+      const member = p.parent as ASTPath<MemberExpression>;
+      const property = member.node.property as AnyNode;
+      const name = !member.node.computed
+        ? (property.name as string)
+        : property.type === "StringLiteral"
+          ? (property.value as string)
+          : undefined;
+      return name === undefined
+        ? { line, v1: j(member.node as never).toSource(), manual: "dynamic" }
+        : { line, v1: name, member };
+    });
+
+export type TextEdit = { start: number; end: number; text: string };
+
+/** 원본 문자열에서 바뀌는 위치만 고친다. recast로 JSX를 다시 찍으면 형제 사이 빈 줄이 사라진다(ADR 007) */
+export const applyEdits = (source: string, edits: TextEdit[]): string =>
+  [...edits]
+    .sort((a, b) => b.start - a.start)
+    .reduce((s, e) => s.slice(0, e.start) + e.text + s.slice(e.end), source);

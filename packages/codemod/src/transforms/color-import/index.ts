@@ -5,6 +5,7 @@ import {
   isProperty,
   keyName,
   memberOf,
+  memberRefs,
   objectState,
   withRecord,
 } from "../../core/ast.ts";
@@ -142,50 +143,18 @@ export default function transform(file: FileInfo, api: API): string {
     if (locals.length === 0) return { items, source: file.source };
 
     const changes: [ASTPath<MemberExpression>, string][] = [];
-    root
-      .find(j.Identifier)
-      .filter((p) => locals.includes(p.node.name))
-      .forEach((p) => {
-        const parent = p.parent.node as AnyNode;
-        // import 지정자, obj.colors 같은 속성 이름, { colors: ... } 키는 참조가 아니다
-        if (parent.type === "ImportSpecifier") return;
-        if (
-          parent.type === "MemberExpression" &&
-          parent.property === p.node &&
-          !parent.computed
-        )
-          return;
-        if (isProperty(parent) && parent.key === p.node && !parent.computed)
-          return;
-        const line = p.node.loc?.start.line ?? 0;
-
-        if (parent.type !== "MemberExpression" || parent.object !== p.node) {
-          items.push(judge({ line, v1: p.node.name, manual: "indirect" }));
-          return;
-        }
-        const member = p.parent as ASTPath<MemberExpression>;
-        const property = member.node.property as AnyNode;
-        const name = !member.node.computed
-          ? (property.name as string)
-          : property.type === "StringLiteral"
-            ? (property.value as string)
-            : undefined;
-        if (name === undefined) {
-          items.push(
-            judge({
-              line,
-              v1: j(member.node as never).toSource(),
-              manual: "dynamic",
-            }),
-          );
-          return;
-        }
-        const item = judge({ line, v1: name, ...positionOf(member) });
-        items.push(item);
-        if (item.status === "auto" || item.status === "decided") {
-          changes.push([member, item.v2]);
-        }
-      });
+    for (const ref of memberRefs(j, root, locals)) {
+      if ("manual" in ref) {
+        items.push(judge(ref));
+        continue;
+      }
+      const { member, ...site } = ref;
+      const item = judge({ ...site, ...positionOf(member) });
+      items.push(item);
+      if (item.status === "auto" || item.status === "decided") {
+        changes.push([member, item.v2]);
+      }
+    }
 
     if (changes.length === 0) return { items, source: file.source };
     // 바꾸지 못한 참조가 있으면 v1 colors import가 남는다
