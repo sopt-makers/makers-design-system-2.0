@@ -1,6 +1,6 @@
 # @sopt-mds/codemod
 
-v1 색 토큰과 컴포넌트를 v2로 바꾸는 마이그레이션 도구
+v1 토큰(색, 아이콘)과 컴포넌트를 v2로 바꾸는 마이그레이션 도구
 
 제품 레포에서 실행해요. Node 22.12 이상이 필요해요.
 
@@ -14,7 +14,7 @@ npx @sopt-mds/codemod@latest <명령> <경로> <옵션>
 
 | 명령 | 바꾸는 것 |
 |---|---|
-| `token` | v1 색 토큰(`@sopt-makers/colors`) → v2 `@sopt-mds/design-tokens` |
+| `token` | v1 색 토큰(`@sopt-makers/colors`) → v2 `@sopt-mds/design-tokens`<br>v1 아이콘(`@sopt-makers/icons`) → v2 `@sopt-mds/icons` |
 | `component` | v1 컴포넌트(`@sopt-makers/ui`) → v2 `@sopt-mds/ui` |
 
 `<경로>`는 파일이나 폴더 하나예요.
@@ -24,10 +24,11 @@ npx @sopt-mds/codemod@latest <명령> <경로> <옵션>
 1. v2 패키지를 설치해요. 도구는 import만 추가하고 설치하지 않아요.
 
    ```shell
-   pnpm add @sopt-mds/design-tokens   # token
+   pnpm add @sopt-mds/design-tokens @sopt-mds/icons   # token
    pnpm add @sopt-mds/ui              # component
    ```
 
+   `component`와 `token`을 모두 쓴다면 `component`를 먼저 실행해요. v1 컴포넌트의 prop으로 넘긴 아이콘(`<Button RightIcon={IconX}>`)은 컴포넌트가 v2로 바뀐 뒤에 바꿀 수 있어요.
    `component`를 쓰면 앱 진입점에서 `@sopt-mds/ui/index.css`도 import해 주세요.
 
 2. `--dry`로 먼저 결과를 확인해요.
@@ -66,6 +67,7 @@ npx @sopt-mds/codemod@latest <명령> <경로> <옵션>
 |---|---|---|
 | `token` | [`color-import`](./src/transforms/color-import/README.md) | v1 `colors` import 참조 (`colors.gray10`) |
 | `token` | [`color-stitches-token`](./src/transforms/color-stitches-token/README.md) | stitches 테마 토큰 문자열 (`"$gray10"`) |
+| `token` | [`icon-import`](./src/transforms/icon-import/README.md) | v1 아이콘 (`IconTrash`) |
 | `component` | [`component-jsx`](./src/transforms/component-jsx/README.md) | v1 컴포넌트 JSX 요소 (`<Button size="lg">`) |
 
 `token`은 `var(--colors-*)`, hex 값, 테마 정의(`stitches.config.ts`)를 바꾸지 않아요. 글자 토큰은 아직 지원하지 않아요.

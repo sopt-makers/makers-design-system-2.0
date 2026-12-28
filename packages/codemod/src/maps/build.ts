@@ -2,6 +2,8 @@
 // 생성과 검사는 test/maps.test.ts 한 곳에서 한다. 갱신: pnpm --filter @sopt-mds/codemod maps:update
 // CLI 번들에는 들어가지 않는다(cli.ts가 import하지 않음).
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import {
   colors,
   semanticTypography,
@@ -211,15 +213,26 @@ const buildTypographyMap = () => {
   };
 };
 
+/** 아이콘은 이름으로만 짝지어 v2 이름만 있으면 된다. packages/icons가 export하는 목록이다 */
+const buildIconMap = () => ({
+  v2: [
+    ...readFileSync(
+      resolve(import.meta.dirname, "../../../icons/src/index.ts"),
+      "utf8",
+    ).matchAll(/default as (Icon\w+) \}/g),
+  ].map((m) => m[1] as string),
+});
+
 export const buildTokenMap = () => ({
   sources: {
     v1: [v1Colors, v1Fonts1, v1Fonts2].map(
       ({ source }) => `${source.package}@${source.version}`,
     ),
-    v2: "@sopt-mds/design-tokens (workspace src)",
+    v2: "@sopt-mds/design-tokens, @sopt-mds/icons (workspace src)",
   },
   color: buildColorMap(),
   typography: buildTypographyMap(),
+  icon: buildIconMap(),
 });
 
 export type TokenMap = ReturnType<typeof buildTokenMap>;

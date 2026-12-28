@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`basic 판정 1`] = `
+[
+  "15 IconTrash decided decision IconTrashOutlined i-outlined same",
+  "16 IconTrash decided decision IconTrashOutlined i-outlined same icon-size",
+  "22 IconCheck auto mapped IconCheck",
+  "22 IconTrash decided decision IconTrashOutlined i-outlined same",
+  "29 IconTrash decided decision IconTrashOutlined i-outlined same",
+  "30 IconCheck auto mapped IconCheck icon-size",
+  "32 IconBirthdaySecondary decided decision IconBirthOutlined i-birthday-secondary same",
+  "33 IconCheck auto mapped IconCheck icon-stroke",
+  "34 IconChevronRight manual v1-component",
+  "34 IconUnlocked undecided no-icon",
+  "35 IconLink manual v1-component",
+  "37 IconSearch decided decision IconSearchOutlined i-outlined same",
+  "44 IconEye manual indirect",
+]
+`;
+
+exports[`path-stroke 판정 1`] = `
+[
+  "6 IconInfoCircle decided decision IconInfoCircleOutlined i-outlined same icon-stroke",
+]
+`;

@@ -120,6 +120,7 @@ const TEXT: Record<"token" | "component", Text> = {
   token: {
     changed: "화면 색이 바뀌어요",
     footer: "var(--colors-*)와 hex 값은 이 도구가 보지 않아요",
+    next: "@sopt-mds/design-tokens와 @sopt-mds/icons를 설치해요",
   },
   component: {
     changed: "화면이 바뀌어요",

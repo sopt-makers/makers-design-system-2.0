@@ -117,3 +117,27 @@ const stateMayDiffer = (v1: string, usage: Usage, verdict: Verdict) => {
     (t) => t.value === value && t.usage === usage && t.state !== "default",
   );
 };
+
+const v2Icons = new Set(tokenMap.icon.v2);
+
+/** 아이콘: 이름 결정 → 같은 이름 → 스타일 결정(Outlined)을 붙인 이름 */
+export const classifyIcon = (name: string): Verdict => {
+  const rename = decisions.icon.find(
+    (d) => d.kind === "rename" && d.v1 === name,
+  );
+  const style = decisions.icon.find((d) => d.kind === "style");
+  if (!rename && v2Icons.has(name))
+    return { status: "auto", reason: "mapped", v2: name };
+  const decision = rename ?? style;
+  const v2 =
+    decision?.kind === "rename" ? decision.v2 : `${name}${decision?.to ?? ""}`;
+  if (!decision || !v2Icons.has(v2))
+    return { status: "undecided", reason: "no-icon" };
+  return {
+    status: "decided",
+    reason: "decision",
+    v2,
+    decisionId: decision.id,
+    value: "same",
+  };
+};
