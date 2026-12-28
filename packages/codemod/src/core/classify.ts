@@ -3,7 +3,7 @@
 // (2) 없으면 조건이 맞는 결정(token 결정은 기본 상태에서만, equivalence는 값을 바꿔 (1)을 다시 본다)
 // (3) 둘 다 없으면 undecided
 import decisionsJson from "../maps/decisions.json" with { type: "json" };
-import { decisionsSchema } from "../maps/decisions.schema.ts";
+import { decisionsSchema, TYPO_ATTRS } from "../maps/decisions.schema.ts";
 import tokenMap from "../maps/token-map.json" with { type: "json" };
 import type { Context, Item, Site, State, Usage, Verdict } from "./site.ts";
 
@@ -116,6 +116,52 @@ const stateMayDiffer = (v1: string, usage: Usage, verdict: Verdict) => {
   return v2Colors.some(
     (t) => t.value === value && t.usage === usage && t.state !== "default",
   );
+};
+
+type Typo = Record<(typeof TYPO_ATTRS)[number], number>;
+// fonts@1(BODY_16_M)과 fonts@2(BODY_2_16_M)는 키 이름이 겹치지 않아 한 표로 본다(maps.test.ts가 검사)
+const v1Typos: Record<string, Typo> = Object.assign(
+  {},
+  ...Object.values(tokenMap.typography.v1),
+);
+const v2Typo = (style: Typo) =>
+  tokenMap.typography.v2.find((t) => TYPO_ATTRS.every((a) => t[a] === style[a]))
+    ?.token;
+
+/** 글자 스타일: 네 속성이 모두 같으면 auto, 스타일 결정이 있거나 속성 결정을 적용한 뒤 모두 같으면 decided */
+export const classifyTypography = (name: string): Verdict => {
+  const v1 = Object.hasOwn(v1Typos, name) ? v1Typos[name] : undefined;
+  if (!v1) return { status: "manual", reason: "unknown-token" };
+  const same = v2Typo(v1);
+  if (same) return { status: "auto", reason: "same-value", v2: same };
+
+  const style = decisions.typography.find(
+    (d) => d.kind === "style" && d.v1.includes(name),
+  );
+  if (style?.kind === "style") {
+    return {
+      status: "decided",
+      reason: "decision",
+      v2: style.v2,
+      decisionId: style.id,
+      value: style.value,
+    };
+  }
+
+  const rules = decisions.typography
+    .filter((d) => d.kind === "attribute")
+    .filter((d) => v1[d.attribute] === d.from);
+  const to = { ...v1 };
+  for (const d of rules) to[d.attribute] = d.to;
+  const decided = v2Typo(to);
+  if (!decided) return { status: "undecided", reason: "no-style" };
+  return {
+    status: "decided",
+    reason: "decision",
+    v2: decided,
+    decisionId: rules.map((d) => d.id).join(","),
+    value: rules.some((d) => d.value === "changed") ? "changed" : "same",
+  };
 };
 
 const v2Icons = new Set(tokenMap.icon.v2);

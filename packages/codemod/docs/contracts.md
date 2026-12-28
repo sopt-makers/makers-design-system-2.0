@@ -58,7 +58,7 @@ mds-migrate(<rule>): <사유 코드> [<결정 id>]
 
 - `auto`: `same-value`, `mapped`(이름이 같은 v2 아이콘)
 - `decided`: `decision`(token 결정), `equivalence`(같은 값으로 본 결정)
-- `undecided`: `many-candidates`(같은 값 후보 여럿), `no-candidate`(용도·상태에 맞는 같은 값 없음), `no-counterpart`(v2에 같은 값이 전혀 없음), `no-icon`(대응하는 v2 아이콘 없음)
+- `undecided`: `many-candidates`(같은 값 후보 여럿), `no-candidate`(용도·상태에 맞는 같은 값 없음), `no-counterpart`(v2에 같은 값이 전혀 없음), `no-style`(같은 모양의 v2 글자 스타일 없음), `no-icon`(대응하는 v2 아이콘 없음)
 - `manual`: `unknown-token`, `unknown-property`, `ambiguous-property`, `mixed-state`, `dynamic`, `indirect`, `conditional`, `unsupported-position`, `v1-component`(v1 컴포넌트의 prop으로 넘긴 아이콘)
 
 확인 코드(`check`): 소스는 바꿨지만 사람이 볼 곳입니다. status와 건수는 그대로입니다.

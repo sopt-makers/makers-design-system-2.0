@@ -57,8 +57,9 @@ export const REASON_LABEL: Record<
   "many-candidates": "같은 값의 v2 색이 여러 개라 고를 수 없어요",
   "no-candidate": "이 용도·상태에 맞는 같은 값의 v2 색이 없어요",
   "no-counterpart": "v2에 같은 값의 색이 전혀 없어요",
+  "no-style": "같은 모양의 v2 글자 스타일이 없어요",
   "no-icon": "대응하는 v2 아이콘이 없어요",
-  "unknown-token": "v1에 없는 색 이름이에요",
+  "unknown-token": "v1에 없는 이름이에요",
   "unknown-property": "색 속성이 아니거나 속성을 찾지 못했어요",
   "ambiguous-property": "fill, box-shadow처럼 용도를 정할 수 없는 속성이에요",
   "mixed-state": "셀렉터에 상태(hover 등)가 둘 이상 섞여 있어요",
@@ -128,6 +129,7 @@ export type Verdict =
         | "many-candidates"
         | "no-candidate"
         | "no-counterpart"
+        | "no-style" // 네 속성이 모두 같은 v2 글자 스타일이 없음
         | "no-icon" // 대응하는 이름의 v2 아이콘이 없음
         | "no-mapping";
     }

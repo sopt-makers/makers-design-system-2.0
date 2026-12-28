@@ -1,6 +1,6 @@
 # @sopt-mds/codemod
 
-v1 토큰(색, 아이콘)과 컴포넌트를 v2로 바꾸는 마이그레이션 도구
+v1 토큰(색, 글자, 아이콘)과 컴포넌트를 v2로 바꾸는 마이그레이션 도구
 
 제품 레포에서 실행해요. Node 22.12 이상이 필요해요.
 
@@ -14,7 +14,7 @@ npx @sopt-mds/codemod@latest <명령> <경로> <옵션>
 
 | 명령 | 바꾸는 것 |
 |---|---|
-| `token` | v1 색 토큰(`@sopt-makers/colors`) → v2 `@sopt-mds/design-tokens`<br>v1 아이콘(`@sopt-makers/icons`) → v2 `@sopt-mds/icons` |
+| `token` | v1 색과 글자 토큰(`@sopt-makers/colors`, `@sopt-makers/fonts`) → v2 `@sopt-mds/design-tokens`<br>v1 아이콘(`@sopt-makers/icons`) → v2 `@sopt-mds/icons` |
 | `component` | v1 컴포넌트(`@sopt-makers/ui`) → v2 `@sopt-mds/ui` |
 
 `<경로>`는 파일이나 폴더 하나예요.
@@ -67,10 +67,11 @@ npx @sopt-mds/codemod@latest <명령> <경로> <옵션>
 |---|---|---|
 | `token` | [`color-import`](./src/transforms/color-import/README.md) | v1 `colors` import 참조 (`colors.gray10`) |
 | `token` | [`color-stitches-token`](./src/transforms/color-stitches-token/README.md) | stitches 테마 토큰 문자열 (`"$gray10"`) |
+| `token` | [`typography-import`](./src/transforms/typography-import/README.md) | v1 글자 스타일 (`fontsObject.BODY_2_16_R`, `fonts.BODY_16_R`) |
 | `token` | [`icon-import`](./src/transforms/icon-import/README.md) | v1 아이콘 (`IconTrash`) |
 | `component` | [`component-jsx`](./src/transforms/component-jsx/README.md) | v1 컴포넌트 JSX 요소 (`<Button size="lg">`) |
 
-`token`은 `var(--colors-*)`, hex 값, 테마 정의(`stitches.config.ts`)를 바꾸지 않아요. 글자 토큰은 아직 지원하지 않아요.
+`token`은 `var(--colors-*)`, hex 값, 테마 정의(`stitches.config.ts`)를 바꾸지 않아요.
 `component`는 훅(`useToast`), Provider, 하위 컴포넌트(`Dialog.Title`)를 바꾸지 않고 직접 고칠 곳으로 알려 줘요. `styled(Button)`으로 감싼 래퍼는 그 래퍼를 쓰는 요소가 모두 바뀔 수 있을 때만 바꿔요. v2에 대응이 없는 컴포넌트(Skeleton 등)는 v1 그대로 둬요.
 
 ## 결과 읽기
