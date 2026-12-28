@@ -11,7 +11,12 @@ import type {
   JSXOpeningElement,
   JSXSpreadAttribute,
 } from "jscodeshift";
-import { withRecord } from "../../core/ast.ts";
+import {
+  applyEdits,
+  isReference,
+  type TextEdit,
+  withRecord,
+} from "../../core/ast.ts";
 import { type Attr, type Change, judgeElement } from "../../core/component.ts";
 import {
   ensureImport,
@@ -34,7 +39,6 @@ const V2_UI = "@sopt-mds/ui";
 type AnyNode = { type: string; [key: string]: unknown };
 type Binding = { local: string; imported: string };
 
-type TextEdit = { start: number; end: number; text: string };
 type Ranged = { start?: number | null; end?: number | null };
 const at = (node: unknown) => node as Ranged & AnyNode;
 const textOf = (source: string, node: unknown) =>
@@ -148,11 +152,6 @@ const editsOf = (
     });
   return out;
 };
-
-const applyEdits = (source: string, edits: TextEdit[]) =>
-  [...edits]
-    .sort((a, b) => b.start - a.start)
-    .reduce((s, e) => s.slice(0, e.start) + e.text + s.slice(e.end), source);
 
 /**
  * `const W = styled(X)`...``, `styled(X)({})`, `styled(X, {})`의 W. p는 X 식별자.
@@ -330,22 +329,8 @@ export default function transform(file: FileInfo, api: API): string {
       root.find(j.Identifier, { name: b.local }).forEach((p) => {
         // ast-types에서 JSXIdentifier도 Identifier라서 같이 찾힌다. JSX는 위에서 봤다
         if ((p.node as unknown as AnyNode).type === "JSXIdentifier") return;
+        if (!isReference(p)) return;
         const parent = p.parent.node as AnyNode;
-        // import 지정자, obj.Button 같은 속성 이름, { Button: ... } 키는 참조가 아니다
-        if (parent.type === "ImportSpecifier") return;
-        if (
-          (parent.type === "MemberExpression" ||
-            parent.type === "OptionalMemberExpression") &&
-          parent.property === p.node &&
-          !parent.computed
-        )
-          return;
-        if (
-          (parent.type === "ObjectProperty" || parent.type === "Property") &&
-          parent.key === p.node &&
-          !parent.computed
-        )
-          return;
         const wrapper =
           lookupComponent(b.imported).status === "auto"
             ? wrapperOf(p)

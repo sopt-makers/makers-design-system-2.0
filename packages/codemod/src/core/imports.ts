@@ -189,6 +189,6 @@ export const print = (
   root
     .toSource({ quote })
     .replace(
-      /;\n\n(import \{[^}\n]*\} from ['"]@sopt-mds\/(?:design-tokens|ui)['"];\n)/,
+      /;\n\n(import \{[^}\n]*\} from ['"]@sopt-mds\/(?:design-tokens|icons|ui)['"];\n)/,
       ";\n$1",
     );

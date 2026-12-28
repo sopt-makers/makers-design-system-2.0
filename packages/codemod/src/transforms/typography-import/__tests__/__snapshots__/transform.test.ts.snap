@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`emotion-template 판정 1`] = `
+[
+  "9 BODY_16_R auto same-value body1",
+  "13 TITLE_24_SB auto same-value title2",
+  "18 BODY_14_M decided decision body2 t-weight-500 changed",
+  "23 HEADING_28_B decided decision title1 t-heading-28 changed",
+  "27 LABEL_14_SB manual unsupported-position",
+  "30 LABEL_14_SB manual unsupported-position",
+  "32 LABEL_14_SB manual unsupported-position",
+]
+`;
+
+exports[`manual 판정 1`] = `
+[
+  "5 fontsObject[key] manual dynamic",
+  "6 fontsObject manual indirect",
+  "8 HEADING_1_48_B undecided no-style",
+  "9 NOPE manual unknown-token",
+]
+`;
+
+exports[`object-spread 판정 1`] = `
+[
+  "6 HEADING_4_24_B auto same-value heading2",
+  "8 BODY_2_16_M decided decision body1 t-weight-500 changed",
+  "11 BODY_4_13_R decided decision body2 t-body-13 changed",
+  "14 LABEL_3_14_SB auto same-value label3",
+]
+`;

@@ -153,6 +153,96 @@
       "to": 12,
       "value": "changed",
       "note": "값이 달라지는 것을 승인함. 어색한 곳은 적용 후 따로 고친다"
+    },
+    {
+      "id": "t-body-13",
+      "source": "figma",
+      "kind": "style",
+      "v1": ["BODY_13_M", "BODY_13_R", "BODY_4_13_M", "BODY_4_13_R"],
+      "v2": "body2",
+      "value": "changed",
+      "note": "Q8, Q9 답에 행간 20→22를 더함"
+    },
+    {
+      "id": "t-label-11",
+      "source": "figma",
+      "kind": "style",
+      "v1": ["LABEL_11_SB", "LABEL_5_11_SB"],
+      "v2": "label4",
+      "value": "changed",
+      "note": "Q9 답에 행간 14→16을 더함"
+    },
+    {
+      "id": "t-heading-16",
+      "source": "figma",
+      "kind": "style",
+      "v1": ["HEADING_16_B", "HEADING_7_16_B"],
+      "v2": "heading4",
+      "value": "changed",
+      "note": "자간만 다름"
+    },
+    {
+      "id": "t-title-18",
+      "source": "figma",
+      "kind": "style",
+      "v1": ["TITLE_18_SB", "TITLE_5_18_SB"],
+      "v2": "title4",
+      "value": "changed",
+      "note": "행간만 28→26"
+    },
+    {
+      "id": "t-title-14",
+      "source": "figma",
+      "kind": "style",
+      "v1": ["TITLE_14_SB", "TITLE_7_14_SB"],
+      "v2": "label3",
+      "value": "changed",
+      "note": "행간 20→18, 자간"
+    },
+    {
+      "id": "t-heading-28",
+      "source": "figma",
+      "kind": "style",
+      "v1": ["HEADING_28_B", "HEADING_3_28_B"],
+      "v2": "title1",
+      "value": "changed",
+      "note": "굵기 700→600. 예외: crew 행사 배너 제목은 지면이 24 Bold라 직접 고친다"
+    },
+    {
+      "id": "t-heading-18",
+      "source": "figma",
+      "kind": "style",
+      "v1": ["HEADING_18_B", "HEADING_6_18_B"],
+      "v2": "title4",
+      "value": "changed",
+      "note": "굵기 700→600, 행간 28→26. 예외: crew 모바일 행사 배너 제목은 지면이 16 Bold라 직접 고친다"
+    },
+    {
+      "id": "t-body-18",
+      "source": "figma",
+      "kind": "style",
+      "v1": ["BODY_18_M", "BODY_1_18_M"],
+      "v2": "body1",
+      "value": "changed",
+      "note": "크기 18→16, 굵기 500→400, 행간 30→26"
+    },
+    {
+      "id": "t-light",
+      "source": "figma",
+      "kind": "style",
+      "v1": ["BODY_13_L", "BODY_4_13_L", "BODY_14_L", "BODY_3_14_L"],
+      "v2": "body2",
+      "value": "changed",
+      "note": "굵기 300→400. 지면 근거 없이 정함"
+    },
+    {
+      "id": "t-label-19",
+      "source": "figma",
+      "kind": "style",
+      "v1": ["LABEL_1_18_SB"],
+      "v2": "label1",
+      "value": "changed",
+      "note": "이름은 18, 실제 값은 19. 지면 근거 없이 정함"
     }
   ],
   "icon": [

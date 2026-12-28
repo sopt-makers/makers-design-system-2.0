@@ -56,14 +56,16 @@ mds-migrate(<rule>): <사유 코드> [<결정 id>]
 
 사유 코드(`reason`)
 
-- `auto`: `same-value`
+- `auto`: `same-value`, `mapped`(이름이 같은 v2 아이콘)
 - `decided`: `decision`(token 결정), `equivalence`(같은 값으로 본 결정)
-- `undecided`: `many-candidates`(같은 값 후보 여럿), `no-candidate`(용도·상태에 맞는 같은 값 없음), `no-counterpart`(v2에 같은 값이 전혀 없음)
-- `manual`: `unknown-token`, `unknown-property`, `ambiguous-property`, `mixed-state`, `dynamic`, `indirect`, `conditional`, `unsupported-position`
+- `undecided`: `many-candidates`(같은 값 후보 여럿), `no-candidate`(용도·상태에 맞는 같은 값 없음), `no-counterpart`(v2에 같은 값이 전혀 없음), `no-style`(같은 모양의 v2 글자 스타일 없음), `no-icon`(대응하는 v2 아이콘 없음)
+- `manual`: `unknown-token`, `unknown-property`, `ambiguous-property`, `mixed-state`, `dynamic`, `indirect`, `conditional`, `unsupported-position`, `v1-component`(v1 컴포넌트의 prop으로 넘긴 아이콘)
 
 확인 코드(`check`): 소스는 바꿨지만 사람이 볼 곳입니다. status와 건수는 그대로입니다.
 
 - `conditional-state`: 조건식 값이라 기본 상태로 판정했습니다(token)
+- `icon-stroke`: v2 아이콘은 선이 아니라 면으로 그려서 `stroke`를 주면 두꺼워집니다(token)
+- `icon-size`: 크기를 안 정한 v1 아이콘은 부모 폭을 채우고 v2는 24px입니다(token)
 - `wrapper-state`: `styled()` 래퍼에 직접 쓴 `:hover`, `:active` 스타일이 v2 스타일에 밀릴 수 있습니다(component)
 - `search-click`: v2 SearchField는 돋보기를 눌러 검색할 수 없고 Enter로만 검색합니다(component)
 

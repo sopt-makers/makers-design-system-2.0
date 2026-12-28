@@ -40,6 +40,17 @@ exports[`emotion-template 판정 1`] = `
 ]
 `;
 
+exports[`shared-text 판정 1`] = `
+[
+  "8 gray10 auto same-value fg.neutral.bold",
+  "9 gray10 auto same-value fg.neutral.bold",
+  "9 gray400 decided decision fg.neutral.subtle c-gray400-fg changed conditional-state",
+  "10 gray600 undecided no-candidate",
+  "11 gray10 manual unsupported-position",
+  "12 gray10 manual unsupported-position",
+]
+`;
+
 exports[`stitches-object 판정 1`] = `
 [
   "6 blue400 auto same-value bg.secondary.default",

@@ -9,7 +9,7 @@ import {
   renderTokenMap,
   stateOf,
 } from "../src/maps/build.ts";
-import { classify } from "../src/core/classify.ts";
+import { classify, classifyTypography } from "../src/core/classify.ts";
 import decisionsJson from "../src/maps/decisions.json";
 import { decisionsSchema } from "../src/maps/decisions.schema.ts";
 
@@ -84,6 +84,17 @@ it("값으로 묶은 v1 별칭 그룹이 알려진 7개와 같다", () => {
   );
 });
 
+describe("글자 판정", () => {
+  it("fonts@1과 fonts@2의 키 이름이 겹치지 않는다", () => {
+    const [a = {}, b = {}] = Object.values(buildTokenMap().typography.v1);
+    expect(Object.keys(a).filter((key) => key in b)).toEqual([]);
+  });
+
+  it.each(["toString", "NOPE"])("v1에 없는 이름 %s는 manual이다", (name) => {
+    expect(classifyTypography(name).status).toBe("manual");
+  });
+});
+
 describe("normalizeTypoValue", () => {
   it.each([
     ["fontWeight", "500", 500],
@@ -144,6 +155,14 @@ describe("decisions.json", () => {
   });
 
   it.each(decisions.typography.map((d) => [d.id, d] as const))("%s", (_, d) => {
+    if (d.kind === "style") {
+      // 짝지은 이름이 실제로 있고, 값이 같아 auto가 되는 스타일이 아니어야 한다
+      expect(map.typography.v2.map((t) => t.token)).toContain(d.v2);
+      for (const name of d.v1)
+        expect(classifyTypography(name)).toMatchObject({ decisionId: d.id });
+      expect(d.value).toBe("changed");
+      return;
+    }
     const v1Values = Object.values(map.typography.v1).flatMap((styles) =>
       Object.values(styles).map((s) => s[d.attribute]),
     );
@@ -202,6 +221,15 @@ describe("decisions.json", () => {
         typography: [
           decisionsJson.typography[1],
           { ...decisionsJson.typography[1], id: "t-dup", from: 14, to: 16 },
+        ],
+      },
+    ],
+    [
+      "글자 스타일 결정 중복",
+      {
+        typography: [
+          decisionsJson.typography[3],
+          { ...decisionsJson.typography[3], id: "t-dup" },
         ],
       },
     ],

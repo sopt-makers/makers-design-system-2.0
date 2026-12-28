@@ -11,8 +11,8 @@ export const TYPO_ATTRS = [
 
 const common = {
   id: z.string().regex(/^[a-z][a-z0-9-]*$/),
-  /** 디자이너 질문 번호 */
-  source: z.string().regex(/^Q\d+$/),
+  /** 디자이너 질문 번호. "figma"는 v2 지면을 보고 정했고 디자이너 확인 전인 것 */
+  source: z.string().regex(/^(Q\d+|figma)$/),
   note: z.string().optional(),
 };
 /** 실제 픽셀 값이 그대로인지(same) 바뀌는지(changed) */
@@ -46,15 +46,25 @@ const colorDecision = z.discriminatedUnion("kind", [
   }),
 ]);
 
-/** 속성 하나를 바꾸는 규칙. 적용 뒤 4개 속성이 v2 스타일과 정확히 같을 때만 decision이다 */
-const typographyDecision = z.strictObject({
-  ...common,
-  kind: z.literal("attribute"),
-  attribute: z.enum(TYPO_ATTRS),
-  from: z.number(),
-  to: z.number(),
-  value,
-});
+const typographyDecision = z.discriminatedUnion("kind", [
+  /** 속성 하나를 바꾸는 규칙. 적용 뒤 4개 속성이 v2 스타일과 정확히 같을 때만 decision이다 */
+  z.strictObject({
+    ...common,
+    kind: z.literal("attribute"),
+    attribute: z.enum(TYPO_ATTRS),
+    from: z.number(),
+    to: z.number(),
+    value,
+  }),
+  /** v1 스타일을 v2 스타일로 직접 짝짓는다. 속성 규칙보다 먼저 본다 */
+  z.strictObject({
+    ...common,
+    kind: z.literal("style"),
+    v1: z.array(z.string()).min(1),
+    v2: z.string(),
+    value,
+  }),
+]);
 
 const iconDecision = z.discriminatedUnion("kind", [
   z.strictObject({
@@ -119,9 +129,14 @@ export const decisionsSchema = z
     for (const key of dupes(equivFrom)) issue(`equivalence from 중복: ${key}`);
     // 속성 규칙은 한꺼번에 적용한다. 같은 (속성, from)이 둘이거나
     // 한 규칙의 to가 다른 규칙의 from이면 적용 순서가 결과를 바꾸므로 막는다
-    const ruleKeys = d.typography.map((x) => `${x.attribute}|${x.from}`);
+    const attributes = d.typography.filter((x) => x.kind === "attribute");
+    const ruleKeys = attributes.map((x) => `${x.attribute}|${x.from}`);
     for (const key of dupes(ruleKeys)) issue(`속성 규칙 중복: ${key}`);
-    for (const x of d.typography) {
+    const styles = d.typography.flatMap((x) =>
+      x.kind === "style" ? x.v1 : [],
+    );
+    for (const key of dupes(styles)) issue(`글자 스타일 결정 중복: ${key}`);
+    for (const x of attributes) {
       if (ruleKeys.includes(`${x.attribute}|${x.to}`)) {
         issue(`속성 규칙이 이어진다: ${x.id}`);
       }

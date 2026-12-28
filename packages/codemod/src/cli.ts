@@ -7,7 +7,7 @@ import { collectRules, loadRule } from "./transforms/collect.ts";
 const TRANSFORMS = resolve(import.meta.dirname, "transforms");
 
 const COMMANDS: Record<string, string> = {
-  token: "v1 색 토큰을 판정해 v2로 바꾸고 결과를 요약해요",
+  token: "v1 색, 글자, 아이콘을 판정해 v2로 바꾸고 결과를 요약해요",
   component: "v1 컴포넌트를 판정해 v2로 바꾸고 결과를 요약해요",
 };
 

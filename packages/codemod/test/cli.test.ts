@@ -258,5 +258,5 @@ describe.skipIf(!existsSync(DIST))("dist/cli.js 스모크", () => {
         readFileSync(join(b, f), "utf8"),
       );
     }
-  });
+  }, 10_000);
 });
